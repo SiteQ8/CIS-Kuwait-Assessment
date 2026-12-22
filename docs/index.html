@@ -1,2257 +1,951 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>أداة التقييم الذاتي لضوابط إطار CIS - Kuwait Government</title>
-    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='10.67' fill='%23007A3D'/><rect y='10.67' width='32' height='10.67' fill='%23FFFFFF'/><rect y='21.33' width='32' height='10.67' fill='%23CE1126'/><path d='M 0,0 L 9.6,10.67 L 9.6,21.33 L 0,32 Z' fill='%23000000'/></svg>">
-    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;500;600;700&family=Open+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.6.1/dist/chart.umd.min.js" integrity="sha384-Emf5ZVIUiarAdhkgtqK+5/Z5qIvM6QoVrS+qAVtfyZVuD5lIHrac0me485+Antp0" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
-    <script src="https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js" integrity="sha384-EnyY0/GSHQGSxSgMwaIPzSESbqoOLSexfnSMN2AP+39Ckmn92stwABZynq1JyzdT" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
-    <style>
-        /* Design System CSS */
-        :root {
-            /* Kuwait Government Colors */
-            --color-kuwait-blue: #003366;
-            --color-kuwait-gold: #D4AF37;
-            --color-kuwait-light: #f8f9fa;
-            
-            /* Primitive Color Tokens */
-            --color-white: rgba(255, 255, 255, 1);
-            --color-black: rgba(0, 0, 0, 1);
-            --color-cream-50: rgba(252, 252, 249, 1);
-            --color-cream-100: rgba(255, 255, 253, 1);
-            --color-gray-200: rgba(245, 245, 245, 1);
-            --color-gray-300: rgba(167, 169, 169, 1);
-            --color-gray-400: rgba(119, 124, 124, 1);
-            --color-slate-500: rgba(98, 108, 113, 1);
-            --color-brown-600: rgba(94, 82, 64, 1);
-            --color-charcoal-700: rgba(31, 33, 33, 1);
-            --color-charcoal-800: rgba(38, 40, 40, 1);
-            --color-slate-900: rgba(19, 52, 59, 1);
-            --color-teal-300: rgba(50, 184, 198, 1);
-            --color-teal-400: rgba(45, 166, 178, 1);
-            --color-teal-500: rgba(33, 128, 141, 1);
-            --color-teal-600: rgba(29, 116, 128, 1);
-            --color-teal-700: rgba(26, 104, 115, 1);
-            --color-teal-800: rgba(41, 150, 161, 1);
-            --color-red-400: rgba(255, 84, 89, 1);
-            --color-red-500: rgba(192, 21, 47, 1);
-            --color-orange-400: rgba(230, 129, 97, 1);
-            --color-orange-500: rgba(168, 75, 47, 1);
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>التقييم الذاتي لضوابط CIS للجهات الحكومية في الكويت</title>
+<meta name="description" content="أداة بالعربية والإنجليزية تقيس بها الجهة الحكومية في الكويت موقعها من ضوابط CIS الثمانية عشر، في 72 سؤالا ونتيجة لكل ضابط.">
+<link rel="icon" type="image/svg+xml" href="about/mark.svg">
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.6.1/dist/chart.umd.min.js" integrity="sha384-Emf5ZVIUiarAdhkgtqK+5/Z5qIvM6QoVrS+qAVtfyZVuD5lIHrac0me485+Antp0" crossorigin="anonymous" referrerpolicy="no-referrer" defer></script>
+<script src="https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js" integrity="sha384-EnyY0/GSHQGSxSgMwaIPzSESbqoOLSexfnSMN2AP+39Ckmn92stwABZynq1JyzdT" crossorigin="anonymous" referrerpolicy="no-referrer" defer></script>
+<style>
+@font-face { font-family: 'Alexandria'; font-weight: 400; font-display: swap; src: url('about/fonts/alexandria-arabic-400.woff2') format('woff2'); unicode-range: U+0600-06FF, U+0750-077F, U+FB50-FDFF, U+FE70-FEFF; }
+@font-face { font-family: 'Alexandria'; font-weight: 600; font-display: swap; src: url('about/fonts/alexandria-arabic-600.woff2') format('woff2'); unicode-range: U+0600-06FF, U+0750-077F, U+FB50-FDFF, U+FE70-FEFF; }
+@font-face { font-family: 'Alexandria'; font-weight: 400; font-display: swap; src: url('about/fonts/alexandria-latin-400.woff2') format('woff2'); unicode-range: U+0000-00FF, U+2000-206F, U+20AC; }
+@font-face { font-family: 'Alexandria'; font-weight: 600; font-display: swap; src: url('about/fonts/alexandria-latin-600.woff2') format('woff2'); unicode-range: U+0000-00FF, U+2000-206F, U+20AC; }
 
-            /* Semantic Colors - Kuwait Theme */
-            --color-primary: var(--color-kuwait-blue);
-            --color-primary-hover: #002244;
-            --color-secondary: var(--color-kuwait-gold);
-            --color-secondary-hover: #b8951f;
-            --color-background: var(--color-cream-50);
-            --color-surface: var(--color-white);
-            --color-text: var(--color-slate-900);
-            --color-text-secondary: var(--color-slate-500);
-            --color-border: rgba(0, 51, 102, 0.2);
-            --color-success: #28a745;
-            --color-warning: #ffc107;
-            --color-error: #dc3545;
-            
-            /* Typography */
-            --font-family-arabic: "Cairo", "Tajawal", sans-serif;
-            --font-family-english: "Open Sans", sans-serif;
-            --font-size-xs: 11px;
-            --font-size-sm: 12px;
-            --font-size-base: 14px;
-            --font-size-md: 16px;
-            --font-size-lg: 18px;
-            --font-size-xl: 20px;
-            --font-size-2xl: 24px;
-            --font-size-3xl: 30px;
-            --font-size-4xl: 36px;
-            
-            /* Spacing */
-            --space-2: 2px;
-            --space-4: 4px;
-            --space-8: 8px;
-            --space-12: 12px;
-            --space-16: 16px;
-            --space-20: 20px;
-            --space-24: 24px;
-            --space-32: 32px;
-            --space-48: 48px;
-            
-            /* Border Radius */
-            --radius-sm: 6px;
-            --radius-base: 8px;
-            --radius-lg: 12px;
-            
-            /* Shadows */
-            --shadow-sm: 0 2px 4px rgba(0,0,0,0.1);
-            --shadow-md: 0 4px 12px rgba(0,0,0,0.15);
-            --shadow-lg: 0 8px 24px rgba(0,0,0,0.15);
-        }
-        
-        [data-lang="en"] {
-            direction: ltr;
-            --font-family-primary: var(--font-family-english);
-        }
-        
-        [data-lang="ar"] {
-            direction: rtl;
-            --font-family-primary: var(--font-family-arabic);
-        }
-        
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-        
-        html, body {
-            font-family: var(--font-family-primary, var(--font-family-arabic));
-            background-color: var(--color-background);
-            color: var(--color-text);
-            line-height: 1.6;
-            height: 100%;
-        }
-        
-        .container {
-            max-width: 1200px;
-            margin: 0 auto;
-            padding: 0 var(--space-20);
-        }
-        
-        /* Header Styles */
-        .header {
-            background: linear-gradient(135deg, var(--color-primary), #004080);
-            color: white;
-            padding: var(--space-20) 0;
-            box-shadow: var(--shadow-md);
-        }
-        
-        .header-content {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            flex-wrap: wrap;
-            gap: var(--space-16);
-        }
-        
-        .logo-section h1 {
-            font-size: var(--font-size-2xl);
-            font-weight: 700;
-            margin-bottom: var(--space-4);
-        }
-        
-        .logo-section p {
-            opacity: 0.9;
-            font-size: var(--font-size-md);
-        }
-        
-        .lang-toggle {
-            background: rgba(255,255,255,0.1);
-            border: 1px solid rgba(255,255,255,0.3);
-            color: white;
-            padding: var(--space-8) var(--space-16);
-            border-radius: var(--radius-base);
-            cursor: pointer;
-            transition: all 0.3s ease;
-            font-size: var(--font-size-sm);
-        }
-        
-        .lang-toggle:hover {
-            background: rgba(255,255,255,0.2);
-        }
-        
-        /* Navigation */
-        .nav-tabs {
-            background: var(--color-surface);
-            border-bottom: 1px solid var(--color-border);
-            padding: 0 var(--space-20);
-        }
-        
-        .nav-tabs-list {
-            display: flex;
-            list-style: none;
-            max-width: 1200px;
-            margin: 0 auto;
-        }
-        
-        .nav-tab {
-            padding: var(--space-16) var(--space-24);
-            cursor: pointer;
-            border-bottom: 3px solid transparent;
-            transition: all 0.3s ease;
-            font-weight: 500;
-        }
-        
-        .nav-tab.active {
-            border-bottom-color: var(--color-secondary);
-            color: var(--color-primary);
-            background: rgba(0,51,102,0.05);
-        }
-        
-        .nav-tab:hover {
-            background: rgba(0,51,102,0.03);
-        }
-        
-        /* Main Content */
-        .main-content {
-            min-height: 70vh;
-            padding: var(--space-32) 0;
-        }
-        
-        .section {
-            display: none;
-        }
-        
-        .section.active {
-            display: block;
-        }
-        
-        /* Welcome Section */
-        .welcome-hero {
-            text-align: center;
-            padding: var(--space-48) 0;
-            background: linear-gradient(135deg, rgba(0,51,102,0.03), rgba(212,175,55,0.03));
-            border-radius: var(--radius-lg);
-            margin-bottom: var(--space-32);
-        }
-        
-        .welcome-hero h2 {
-            font-size: var(--font-size-3xl);
-            color: var(--color-primary);
-            margin-bottom: var(--space-16);
-            font-weight: 700;
-        }
-        
-        .welcome-hero p {
-            font-size: var(--font-size-lg);
-            color: var(--color-text-secondary);
-            margin-bottom: var(--space-24);
-            max-width: 800px;
-            margin-left: auto;
-            margin-right: auto;
-        }
-        
-        .stats-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-            gap: var(--space-24);
-            margin: var(--space-32) 0;
-        }
-        
-        .stat-card {
-            background: var(--color-surface);
-            padding: var(--space-24);
-            border-radius: var(--radius-lg);
-            text-align: center;
-            box-shadow: var(--shadow-sm);
-            border: 1px solid var(--color-border);
-        }
-        
-        .stat-number {
-            font-size: var(--font-size-3xl);
-            font-weight: 700;
-            color: var(--color-secondary);
-            display: block;
-        }
-        
-        .stat-label {
-            color: var(--color-text-secondary);
-            font-size: var(--font-size-sm);
-            margin-top: var(--space-8);
-        }
-        
-        /* Buttons */
-        .btn {
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            padding: var(--space-12) var(--space-24);
-            border-radius: var(--radius-base);
-            font-weight: 600;
-            text-decoration: none;
-            border: none;
-            cursor: pointer;
-            transition: all 0.3s ease;
-            gap: var(--space-8);
-            font-size: var(--font-size-base);
-        }
-        
-        .btn-primary {
-            background: var(--color-primary);
-            color: white;
-        }
-        
-        .btn-primary:hover {
-            background: var(--color-primary-hover);
-            transform: translateY(-2px);
-            box-shadow: var(--shadow-md);
-        }
-        
-        .btn-secondary {
-            background: var(--color-secondary);
-            color: white;
-        }
-        
-        .btn-secondary:hover {
-            background: var(--color-secondary-hover);
-        }
-        
-        .btn-outline {
-            background: transparent;
-            color: var(--color-primary);
-            border: 2px solid var(--color-primary);
-        }
-        
-        .btn-outline:hover {
-            background: var(--color-primary);
-            color: white;
-        }
-        
-        .btn-lg {
-            padding: var(--space-16) var(--space-32);
-            font-size: var(--font-size-lg);
-        }
-        
-        /* Form Styles */
-        .form-group {
-            margin-bottom: var(--space-20);
-        }
-        
-        .form-label {
-            display: block;
-            margin-bottom: var(--space-8);
-            font-weight: 600;
-            color: var(--color-text);
-        }
-        
-        .form-input {
-            width: 100%;
-            padding: var(--space-12);
-            border: 1px solid var(--color-border);
-            border-radius: var(--radius-base);
-            font-size: var(--font-size-base);
-            transition: all 0.3s ease;
-        }
-        
-        .form-input:focus {
-            outline: none;
-            border-color: var(--color-primary);
-            box-shadow: 0 0 0 3px rgba(0,51,102,0.1);
-        }
-        
-        .form-select {
-            width: 100%;
-            padding: var(--space-12);
-            border: 1px solid var(--color-border);
-            border-radius: var(--radius-base);
-            font-size: var(--font-size-base);
-            background: white;
-        }
-        
-        /* Cards */
-        .card {
-            background: var(--color-surface);
-            border-radius: var(--radius-lg);
-            padding: var(--space-24);
-            box-shadow: var(--shadow-sm);
-            border: 1px solid var(--color-border);
-            transition: all 0.3s ease;
-        }
-        
-        .card:hover {
-            box-shadow: var(--shadow-md);
-            transform: translateY(-2px);
-        }
-        
-        .card-title {
-            font-size: var(--font-size-xl);
-            font-weight: 600;
-            color: var(--color-primary);
-            margin-bottom: var(--space-12);
-        }
-        
-        /* Implementation Group Cards */
-        .ig-selector {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-            gap: var(--space-24);
-            margin: var(--space-32) 0;
-        }
-        
-        .ig-card {
-            padding: var(--space-32);
-            position: relative;
-            cursor: pointer;
-            border: 2px solid transparent;
-        }
-        
-        .ig-card.selected {
-            border-color: var(--color-secondary);
-            background: rgba(212,175,55,0.05);
-        }
-        
-        .ig-badge {
-            display: inline-block;
-            background: var(--color-secondary);
-            color: white;
-            padding: var(--space-4) var(--space-12);
-            border-radius: var(--radius-base);
-            font-size: var(--font-size-sm);
-            font-weight: 600;
-            margin-bottom: var(--space-16);
-        }
-        
-        .safeguards-count {
-            font-size: var(--font-size-2xl);
-            font-weight: 700;
-            color: var(--color-primary);
-            margin: var(--space-12) 0;
-        }
-        
-        /* Assessment Interface */
-        .assessment-container {
-            display: grid;
-            grid-template-columns: 300px 1fr;
-            gap: var(--space-32);
-            min-height: 600px;
-        }
-        
-        .controls-sidebar {
-            background: var(--color-surface);
-            border-radius: var(--radius-lg);
-            padding: var(--space-24);
-            box-shadow: var(--shadow-sm);
-            max-height: 80vh;
-            overflow-y: auto;
-        }
-        
-        .control-item {
-            padding: var(--space-12);
-            margin-bottom: var(--space-8);
-            border-radius: var(--radius-base);
-            cursor: pointer;
-            border-left: 4px solid transparent;
-            transition: all 0.3s ease;
-            font-size: var(--font-size-sm);
-        }
-        
-        .control-item:hover {
-            background: rgba(0,51,102,0.05);
-        }
-        
-        .control-item.active {
-            background: rgba(0,51,102,0.1);
-            border-left-color: var(--color-secondary);
-        }
-        
-        .control-item.completed {
-            border-left-color: var(--color-success);
-        }
-        
-        .control-assessment {
-            background: var(--color-surface);
-            border-radius: var(--radius-lg);
-            padding: var(--space-32);
-            box-shadow: var(--shadow-sm);
-        }
-        
-        .control-header {
-            margin-bottom: var(--space-24);
-            padding-bottom: var(--space-24);
-            border-bottom: 1px solid var(--color-border);
-        }
-        
-        .control-title {
-            font-size: var(--font-size-2xl);
-            color: var(--color-primary);
-            margin-bottom: var(--space-12);
-        }
-        
-        .why-critical {
-            background: rgba(212,175,55,0.1);
-            padding: var(--space-20);
-            border-radius: var(--radius-base);
-            margin: var(--space-20) 0;
-        }
-        
-        .why-critical h4 {
-            color: var(--color-secondary);
-            margin-bottom: var(--space-8);
-        }
-        
-        .safeguard-badges {
-            display: flex;
-            gap: var(--space-8);
-            margin: var(--space-16) 0;
-            flex-wrap: wrap;
-        }
-        
-        .badge {
-            padding: var(--space-4) var(--space-12);
-            background: var(--color-primary);
-            color: white;
-            border-radius: var(--radius-base);
-            font-size: var(--font-size-sm);
-        }
-        
-        .question-group {
-            margin-bottom: var(--space-24);
-            padding: var(--space-20);
-            background: rgba(0,51,102,0.02);
-            border-radius: var(--radius-base);
-        }
-        
-        .question-title {
-            font-weight: 600;
-            margin-bottom: var(--space-16);
-        }
-        
-        .radio-options {
-            display: flex;
-            flex-direction: column;
-            gap: var(--space-12);
-        }
-        
-        .radio-option {
-            display: flex;
-            align-items: center;
-            gap: var(--space-8);
-            padding: var(--space-8);
-            border-radius: var(--radius-base);
-            cursor: pointer;
-            transition: background 0.3s ease;
-        }
-        
-        .radio-option:hover {
-            background: rgba(0,51,102,0.05);
-        }
-        
-        .radio-option input[type="radio"] {
-            margin-right: var(--space-8);
-        }
-        
-        [dir="ltr"] .radio-option input[type="radio"] {
-            margin-right: 0;
-            margin-left: var(--space-8);
-        }
-        
-        .notes-textarea {
-            width: 100%;
-            min-height: 100px;
-            padding: var(--space-12);
-            border: 1px solid var(--color-border);
-            border-radius: var(--radius-base);
-            font-family: inherit;
-            resize: vertical;
-        }
-        
-        /* Progress Bar */
-        .progress-container {
-            background: var(--color-surface);
-            padding: var(--space-20);
-            border-radius: var(--radius-lg);
-            margin-bottom: var(--space-32);
-            box-shadow: var(--shadow-sm);
-        }
-        
-        .progress-bar {
-            width: 100%;
-            height: 8px;
-            background: #e0e0e0;
-            border-radius: 4px;
-            overflow: hidden;
-            margin-bottom: var(--space-12);
-        }
-        
-        .progress-fill {
-            height: 100%;
-            background: var(--color-secondary);
-            transition: width 0.3s ease;
-        }
-        
-        .progress-text {
-            text-align: center;
-            font-weight: 600;
-            color: var(--color-primary);
-        }
-        
-        /* Results Dashboard */
-        .results-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-            gap: var(--space-24);
-            margin-bottom: var(--space-32);
-        }
-        
-        .result-card {
-            text-align: center;
-            padding: var(--space-24);
-        }
-        
-        .score-display {
-            font-size: var(--font-size-4xl);
-            font-weight: 700;
-            color: var(--color-secondary);
-            margin-bottom: var(--space-8);
-        }
-        
-        .maturity-level {
-            font-size: var(--font-size-lg);
-            font-weight: 600;
-            color: var(--color-primary);
-            padding: var(--space-8) var(--space-16);
-            background: rgba(0,51,102,0.1);
-            border-radius: var(--radius-base);
-            display: inline-block;
-        }
-        
-        .chart-container {
-            background: var(--color-surface);
-            padding: var(--space-24);
-            border-radius: var(--radius-lg);
-            margin-bottom: var(--space-24);
-            box-shadow: var(--shadow-sm);
-        }
-        
-        .chart-wrapper {
-            position: relative;
-            height: 400px;
-        }
-        
-        .findings-table {
-            width: 100%;
-            border-collapse: collapse;
-            background: var(--color-surface);
-            border-radius: var(--radius-lg);
-            overflow: hidden;
-            box-shadow: var(--shadow-sm);
-        }
-        
-        .findings-table th {
-            background: var(--color-primary);
-            color: white;
-            padding: var(--space-16);
-            text-align: center;
-            font-weight: 600;
-        }
-        
-        .findings-table td {
-            padding: var(--space-12) var(--space-16);
-            border-bottom: 1px solid var(--color-border);
-            text-align: center;
-        }
-        
-        .status-indicator {
-            width: 12px;
-            height: 12px;
-            border-radius: 50%;
-            display: inline-block;
-            margin-right: var(--space-8);
-        }
-        
-        .status-high { background: var(--color-success); }
-        .status-medium { background: var(--color-warning); }
-        .status-low { background: var(--color-error); }
-        
-        /* Export Section */
-        .export-actions {
-            display: flex;
-            gap: var(--space-16);
-            flex-wrap: wrap;
-            justify-content: center;
-            margin-top: var(--space-32);
-            padding: var(--space-24);
-            background: var(--color-surface);
-            border-radius: var(--radius-lg);
-            box-shadow: var(--shadow-sm);
-        }
-        
-        /* Footer */
-        .footer {
-            background: var(--color-primary);
-            color: white;
-            padding: var(--space-32) 0;
-            text-align: center;
-            margin-top: var(--space-48);
-        }
-        
-        .footer p {
-            margin-bottom: var(--space-8);
-        }
-        
-        /* Responsive Design */
-        @media (max-width: 768px) {
-            .header-content {
-                flex-direction: column;
-                text-align: center;
-            }
-            
-            .assessment-container {
-                grid-template-columns: 1fr;
-            }
-            
-            .controls-sidebar {
-                order: 2;
-                max-height: 300px;
-            }
-            
-            .control-assessment {
-                order: 1;
-            }
-            
-            .container {
-                padding: 0 var(--space-16);
-            }
-            
-            .nav-tabs-list {
-                flex-wrap: wrap;
-                justify-content: center;
-            }
-            
-            .nav-tab {
-                flex: 1;
-                min-width: 120px;
-                text-align: center;
-            }
-        }
-        
-        /* Hide sections by default */
-        .hidden {
-            display: none !important;
-        }
-        
-        /* Utility Classes */
-        .text-center { text-align: center; }
-        .mt-16 { margin-top: var(--space-16); }
-        .mt-24 { margin-top: var(--space-24); }
-        .mb-16 { margin-bottom: var(--space-16); }
-        .mb-24 { margin-bottom: var(--space-24); }
-        .text-primary { color: var(--color-primary); }
-        .text-secondary { color: var(--color-text-secondary); }
-    </style>
+:root {
+  --brand: #0a4d68;
+  --brand-dark: #083e54;
+  --on-brand: #f7fbfc;
+  --on-brand-soft: #c3d8e0;
+  --on-brand-line: #4d8198;
+  --gold: #f2b84b;
+  --paper: #f8f7f2;
+  --sheet: #fffefb;
+  --ink: #14262e;
+  --soft: #4c5d66;
+  --line: #d8dbd5;
+  --tint: #e6eef0;
+  --high: #a3281f;
+  --mid: #855600;
+  --low: #1d6b45;
+  --chart-fill: rgba(10, 77, 104, .16);
+  --font: 'Alexandria', system-ui, 'Segoe UI', Tahoma, sans-serif;
+  --radius: 6px;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { background: var(--paper); -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+html, body { overflow-x: clip; }
+body { min-height: 100vh; display: flex; flex-direction: column; background: var(--paper); color: var(--ink); font: 400 1rem/1.65 var(--font); }
+html[lang='ar'] body { line-height: 1.85; }
+html[lang='ar'] .en, html[lang='en'] .ar { display: none !important; }
+button, input, select, textarea { font: inherit; color: inherit; }
+ol, ul { list-style: none; }
+h1, h2, h3 { font-weight: 600; line-height: 1.4; text-wrap: balance; overflow-wrap: break-word; min-width: 0; }
+html[lang='ar'] :is(h1, h2, h3) { line-height: 1.55; }
+p { text-wrap: pretty; }
+a { color: var(--brand); text-decoration-thickness: 1px; text-underline-offset: .3em; }
+:focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; }
+.wrap { width: min(1120px, 100% - 40px); margin-inline: auto; }
+
+/* ---------- header and steps ---------- */
+.header { background: var(--brand); color: var(--on-brand); }
+.header .wrap { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 24px; padding-block: 16px; }
+.title { display: flex; align-items: center; gap: 16px; min-width: 0; }
+.title img { width: 52px; height: 52px; flex: none; }
+.title h1 { font-size: 1.25rem; }
+.title p { color: var(--on-brand-soft); font-size: .875rem; line-height: 1.6; }
+.tools { display: flex; flex-wrap: wrap; gap: 8px; }
+.tool { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 4px 16px; border: 1px solid var(--on-brand-line); border-radius: var(--radius); background: none; color: var(--on-brand); font-size: .9375rem; line-height: 1.4; text-decoration: none; cursor: pointer; }
+.tool:active { background: var(--brand-dark); }
+.nav { background: var(--sheet); border-bottom: 1px solid var(--line); }
+.nav .wrap { display: flex; flex-wrap: wrap; }
+.tab { min-height: 56px; padding: 8px 20px; border: 0; border-bottom: 3px solid transparent; background: none; color: var(--soft); cursor: pointer; }
+.tab[aria-current] { border-bottom-color: var(--gold); color: var(--brand); font-weight: 600; }
+.tab:active { background: var(--tint); }
+
+/* ---------- shared pieces ---------- */
+.main { flex: 1; padding-block: 48px 72px; }
+.section { display: none; }
+.section.active { display: block; }
+.section > h2 { font-size: 1.75rem; }
+.under { max-width: 68ch; margin-top: 8px; color: var(--soft); }
+.btn { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 8px 24px; border: 1px solid var(--brand); border-radius: var(--radius); background: none; color: var(--brand); font-weight: 600; line-height: 1.4; text-decoration: none; cursor: pointer; }
+.btn.main-action { background: var(--brand); color: var(--on-brand); }
+.btn:active { background: var(--brand-dark); color: var(--on-brand); }
+.btn:disabled { border-color: var(--line); background: var(--line); color: var(--soft); cursor: not-allowed; }
+.actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 32px; }
+.empty { margin-top: 24px; padding: 32px; border: 1px solid var(--line); background: var(--sheet); }
+.empty .btn { margin-top: 16px; }
+
+/* ---------- opening ---------- */
+.opening { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr); gap: 64px; align-items: start; }
+.opening h2 { font-size: clamp(1.875rem, 1.4rem + 1.8vw, 2.75rem); }
+.lead { margin-top: 20px; font-size: 1.1875rem; }
+.opening .btn { margin-top: 32px; min-height: 56px; padding-inline: 32px; font-size: 1.0625rem; }
+.note { margin-top: 16px; color: var(--soft); font-size: .9375rem; }
+.index { padding: 24px 28px; border: 1px solid var(--line); border-top: 4px solid var(--brand); background: var(--sheet); }
+.index h3 { font-size: 1.125rem; }
+.index p { margin-top: 2px; color: var(--soft); font-size: .875rem; }
+.index ol { margin-top: 12px; columns: 2; column-gap: 36px; }
+.index li { display: grid; grid-template-columns: 1.75rem minmax(0, 1fr) auto; gap: 4px; align-items: baseline; padding-block: 8px; border-top: 1px solid var(--line); break-inside: avoid; font-size: .9375rem; line-height: 1.6; }
+.index .no { color: var(--brand); font-weight: 600; }
+.index .count { color: var(--soft); font-size: .875rem; }
+.way { margin-top: 64px; }
+.way h3, .origin h3 { font-size: 1.375rem; }
+.way ol { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 32px; margin-top: 20px; }
+.way li { padding-top: 16px; border-top: 2px solid var(--brand); }
+.way .no { display: block; color: var(--brand); font-size: 1.75rem; font-weight: 600; line-height: 1.3; }
+.way b { display: block; font-weight: 600; }
+.way p { color: var(--soft); font-size: .9375rem; }
+.origin { margin-top: 64px; padding: 28px 32px; background: var(--tint); }
+.origin p { max-width: 78ch; margin-top: 8px; }
+
+/* ---------- entity form ---------- */
+.form { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px 32px; margin-top: 28px; padding: 32px; border: 1px solid var(--line); background: var(--sheet); }
+.field label { display: block; margin-bottom: 6px; font-weight: 600; font-size: .9375rem; }
+.field input, .field select, .notes { width: 100%; min-height: 48px; padding: 8px 14px; border: 1px solid var(--soft); border-radius: var(--radius); background: var(--sheet); }
+.field input[readonly] { border-color: var(--line); background: var(--paper); color: var(--soft); }
+.form .actions { grid-column: 1 / -1; margin-top: 0; }
+
+/* ---------- implementation groups ---------- */
+.groups { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); margin-top: 28px; border: 1px solid var(--line); background: var(--sheet); }
+.group { display: grid; align-content: start; gap: 8px; padding: 28px; border: 0; border-inline-start: 1px solid var(--line); background: none; text-align: start; cursor: pointer; }
+.group:first-child { border-inline-start: 0; }
+.group b { font-size: 1.125rem; font-weight: 600; }
+.group .count { font-size: 2.25rem; font-weight: 600; line-height: 1.3; color: var(--brand); }
+.group .count small { font-size: 1rem; font-weight: 400; color: var(--soft); }
+.group .why { color: var(--soft); font-size: .9375rem; }
+.group .pick { display: inline-flex; align-items: center; gap: 8px; margin-top: 8px; font-weight: 600; color: var(--brand); }
+.group .pick i { width: 20px; height: 20px; border: 2px solid var(--soft); border-radius: 50%; }
+.group[aria-pressed='true'] { background: var(--tint); }
+.group[aria-pressed='true'] .pick i { border: 6px solid var(--brand); }
+
+/* ---------- assessment ---------- */
+.progress { display: flex; align-items: center; gap: 20px; margin-block: 16px 28px; }
+.progress .track { flex: 1; height: 8px; background: var(--line); }
+.progress .fill { height: 100%; background: var(--brand); transform-origin: right; transform: scaleX(0); }
+html[lang='en'] .progress .fill { transform-origin: left; }
+.progress p { font-weight: 600; font-size: .9375rem; white-space: nowrap; }
+.desk { display: grid; grid-template-columns: 300px minmax(0, 1fr); gap: 32px; align-items: start; }
+.list { max-height: calc(100vh - 48px); overflow-y: auto; position: sticky; top: 24px; border: 1px solid var(--line); background: var(--sheet); }
+.list button { display: grid; grid-template-columns: 1.75rem minmax(0, 1fr) 20px; gap: 4px; align-items: center; width: 100%; min-height: 48px; padding: 8px 16px; border: 0; border-bottom: 1px solid var(--line); background: none; text-align: start; font-size: .9375rem; line-height: 1.5; cursor: pointer; }
+.list .no { color: var(--soft); }
+.list button[aria-current] { background: var(--tint); font-weight: 600; }
+.list svg { width: 18px; height: 18px; visibility: hidden; fill: none; stroke: var(--low); stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+.list .done svg { visibility: visible; }
+.sheet { padding: 32px; border: 1px solid var(--line); background: var(--sheet); }
+.sheet h2 { font-size: 1.5rem; }
+.sheet .meta { color: var(--soft); font-size: .9375rem; }
+.sheet .why { margin-top: 20px; padding: 16px 20px; background: var(--tint); }
+.ask { margin-top: 24px; padding-top: 20px; border: 0; border-top: 1px solid var(--line); }
+.ask legend { float: inline-start; width: 100%; font-weight: 600; }
+.answers { clear: both; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; padding-top: 12px; }
+.answers label { display: flex; align-items: center; gap: 8px; min-height: 48px; padding: 6px 12px; border: 1px solid var(--line); border-radius: var(--radius); font-size: .9375rem; line-height: 1.4; cursor: pointer; }
+.answers label:has(:checked) { border-color: var(--brand); background: var(--tint); font-weight: 600; }
+.answers input { width: 18px; height: 18px; flex: none; accent-color: var(--brand); }
+.notes-label { display: block; margin: 28px 0 6px; font-weight: 600; }
+.notes { min-height: 96px; resize: vertical; }
+
+/* ---------- results ---------- */
+.score { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 12px 48px; align-items: center; margin-top: 24px; padding: 32px; border: 1px solid var(--line); background: var(--sheet); }
+.score .big { font-size: 4rem; font-weight: 600; line-height: 1.1; color: var(--brand); }
+.score .level { font-size: 1.125rem; font-weight: 600; }
+.score dl { display: grid; gap: 12px; }
+.score dl div { display: flex; justify-content: space-between; gap: 24px; padding-top: 12px; border-top: 1px solid var(--line); }
+.score dd { font-weight: 600; }
+.pair { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 32px; margin-top: 32px; align-items: start; }
+.panel { padding: 28px; border: 1px solid var(--line); background: var(--sheet); }
+.panel h3 { font-size: 1.1875rem; }
+.panel h3 + ul, .panel ul + h3 { margin-top: 12px; }
+.panel ul + h3 { margin-top: 28px; }
+.panel li { padding-block: 10px; border-top: 1px solid var(--line); }
+.radar { position: relative; height: 420px; margin-top: 12px; }
+.scores { width: 100%; margin-top: 32px; border-collapse: collapse; border: 1px solid var(--line); background: var(--sheet); }
+.scores caption { padding-bottom: 12px; font-size: 1.1875rem; font-weight: 600; text-align: start; }
+.scores th, .scores td { padding: 12px 20px; border-bottom: 1px solid var(--line); text-align: start; vertical-align: middle; }
+.scores thead th { background: var(--tint); font-weight: 600; font-size: .9375rem; }
+.scores tbody th { font-weight: 400; }
+.bar { display: grid; grid-template-columns: 3.25rem minmax(80px, 1fr); gap: 12px; align-items: center; }
+.bar i { height: 8px; background: var(--line); }
+.bar i::before { content: ''; display: block; width: var(--p); height: 100%; background: var(--brand); }
+.p-high { color: var(--high); font-weight: 600; }
+.p-mid { color: var(--mid); font-weight: 600; }
+.p-low { color: var(--low); font-weight: 600; }
+
+/* ---------- sources and footer ---------- */
+.sources { margin-top: 24px; border-top: 1px solid var(--line); }
+.sources li { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.6fr); gap: 4px 32px; padding-block: 18px; border-bottom: 1px solid var(--line); }
+.sources p { color: var(--soft); }
+.footer { padding-block: 28px; background: var(--brand-dark); color: var(--on-brand); font-size: .9375rem; }
+.footer .wrap { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 16px 48px; align-items: start; }
+.footer p { max-width: 68ch; }
+.footer ul { display: flex; flex-wrap: wrap; gap: 4px 24px; }
+.footer a { display: inline-flex; align-items: center; min-height: 32px; color: var(--on-brand); }
+
+@media (max-width: 900px) {
+  .opening, .pair { grid-template-columns: minmax(0, 1fr); gap: 40px; }
+  .pair { gap: 24px; }
+  .way ol { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px; }
+  .desk { grid-template-columns: minmax(0, 1fr); }
+  .list { position: static; max-height: 264px; }
+  .groups { grid-template-columns: minmax(0, 1fr); }
+  .group { border-inline-start: 0; border-top: 1px solid var(--line); }
+  .group:first-child { border-top: 0; }
+  .answers { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 640px) {
+  .wrap { width: calc(100% - 32px); }
+  .header .wrap { gap: 16px; }
+  .tools { width: 100%; }
+  .tool { flex: 1 1 auto; padding-inline: 10px; }
+  .nav .wrap { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .tab { min-height: 48px; padding: 6px 4px; font-size: .9375rem; line-height: 1.4; }
+  .main { padding-block: 32px 56px; }
+  .index { padding: 20px; }
+  .index ol { columns: 1; }
+  .way ol, .form, .footer .wrap { grid-template-columns: minmax(0, 1fr); }
+  .form, .sheet, .panel, .score, .origin, .empty { padding: 20px; }
+  .score { grid-template-columns: minmax(0, 1fr); }
+  .radar { height: 320px; }
+  .scores th, .scores td { padding: 10px 12px; }
+  .bar { grid-template-columns: 3rem; }
+  .bar i { display: none; }
+  .sources li { grid-template-columns: minmax(0, 1fr); }
+  .actions .btn { flex: 1 1 100%; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .progress .fill { transition: transform .25s ease-out; }
+}
+@media print {
+  .header .tools, .nav, .footer, #results .actions, .sq { display: none !important; }
+  body, .main { background: none; padding: 0; }
+  .pair { grid-template-columns: minmax(0, 1fr); }
+  .scores tr, .panel, .score { break-inside: avoid; }
+}
+</style>
+<link rel="stylesheet" href="about/guide.css">
+<meta property="og:image" content="https://siteq8.github.io/CIS-Kuwait-Assessment/about/share.jpg">
+<meta name="twitter:card" content="summary_large_image">
 </head>
-<body data-lang="ar">
-    <!-- Header -->
-    <header class="header">
-        <div class="container">
-            <div class="header-content">
-                <div class="logo-section">
-                    <h1 id="headerTitle">أداة التقييم الذاتي لضوابط إطار CIS 8.1</h1>
-                    <p id="headerSubtitle">للجهات الحكومية الكويتية - الإصدار 0.0.1</p>
-                </div>
-                <button class="lang-toggle" onclick="toggleLanguage()" id="langToggle">English</button>
+<body>
+<header class="header">
+  <div class="wrap">
+    <div class="title">
+      <img src="about/mark.svg" width="52" height="52" alt="">
+      <div>
+        <h1><span class="ar" lang="ar">التقييم الذاتي لضوابط CIS</span><span class="en" lang="en">CIS Controls self-assessment</span></h1>
+        <p><span class="ar" lang="ar">للجهات الحكومية في دولة الكويت</span><span class="en" lang="en">For government entities in Kuwait</span></p>
+      </div>
+    </div>
+    <div class="tools">
+      <a class="tool sq-l" href="about/"><span data-l="ar" lang="ar">عن الأداة</span><span data-l="en" lang="en">About</span></a>
+      <button type="button" class="tool sq-l" data-tour><span data-l="ar" lang="ar">جولة</span><span data-l="en" lang="en">Tour</span></button>
+      <button type="button" class="tool" id="langToggle" lang="en">English</button>
+    </div>
+  </div>
+</header>
+
+<nav class="nav" aria-label="أقسام الأداة | Parts of the tool">
+  <div class="wrap">
+    <button type="button" class="tab" id="navWelcome" data-go="welcome" aria-current="page"><span class="ar" lang="ar">الرئيسية</span><span class="en" lang="en">Home</span></button>
+    <button type="button" class="tab" id="navEntity" data-go="entity-info"><span class="ar" lang="ar">بيانات الجهة</span><span class="en" lang="en">Entity</span></button>
+    <button type="button" class="tab" id="navIG" data-go="ig-selection"><span class="ar" lang="ar">مجموعة التطبيق</span><span class="en" lang="en">Group</span></button>
+    <button type="button" class="tab" id="navAssessment" data-go="assessment"><span class="ar" lang="ar">التقييم</span><span class="en" lang="en">Assessment</span></button>
+    <button type="button" class="tab" id="navResults" data-go="results"><span class="ar" lang="ar">النتائج</span><span class="en" lang="en">Results</span></button>
+    <button type="button" class="tab" id="navResources" data-go="resources"><span class="ar" lang="ar">المصادر</span><span class="en" lang="en">Sources</span></button>
+  </div>
+</nav>
+
+<main class="main">
+  <div class="wrap">
+
+    <section id="welcome" class="section active">
+      <div class="opening">
+        <div>
+          <h2><span class="ar" lang="ar">أين تقف جهتك من ضوابط CIS</span><span class="en" lang="en">Where your entity stands on the CIS Controls</span></h2>
+          <p class="lead"><span class="ar" lang="ar">72 سؤالا عن الضوابط الثمانية عشر في إصدارها 8.1، أربعة لكل ضابط، ثم نسبة لكل منها وقائمة بما تبدأ به.</span><span class="en" lang="en">72 questions on the 18 controls of version 8.1, four for each, then a score for every control and a list of what to start with.</span></p>
+          <button type="button" class="btn main-action" id="startBtn" data-go="entity-info"><span class="ar" lang="ar">ابدأ التقييم</span><span class="en" lang="en">Start the assessment</span></button>
+          <p class="note"><span class="ar" lang="ar">لا تحتاج إلى حساب، وما تكتبه يبقى في متصفحك ويزول حين تغلق الصفحة.</span><span class="en" lang="en">No account needed. What you write stays in your browser and is gone when you close the page.</span></p>
+        </div>
+        <div class="index" id="controlsIndex">
+          <h3><span class="ar" lang="ar">الضوابط الثمانية عشر</span><span class="en" lang="en">The 18 controls</span></h3>
+          <p><span class="ar" lang="ar">أمام كل ضابط عدد إجراءاته الوقائية، ومجموعها 153</span><span class="en" lang="en">Beside each control is the number of its safeguards, 153 in all</span></p>
+          <ol id="indexList"></ol>
+        </div>
+      </div>
+
+      <div class="way" id="way">
+        <h3><span class="ar" lang="ar">كيف يسير التقييم</span><span class="en" lang="en">How the assessment runs</span></h3>
+        <ol>
+          <li><span class="no">1</span><b><span class="ar" lang="ar">بيانات الجهة</span><span class="en" lang="en">The entity</span></b><p><span class="ar" lang="ar">اسمها وقطاعها وحجمها والشخص المسؤول عن التقييم.</span><span class="en" lang="en">Its name, sector and size, and the person in charge of the assessment.</span></p></li>
+          <li><span class="no">2</span><b><span class="ar" lang="ar">مجموعة التطبيق</span><span class="en" lang="en">The implementation group</span></b><p><span class="ar" lang="ar">تختار الأقرب إلى جهتك للاسترشاد، والأسئلة واحدة في المجموعات الثلاث.</span><span class="en" lang="en">Pick the closest to your entity as a guide. The questions are the same for all three.</span></p></li>
+          <li><span class="no">3</span><b><span class="ar" lang="ar">الأسئلة</span><span class="en" lang="en">The questions</span></b><p><span class="ar" lang="ar">أربعة لكل ضابط، ومكان لملاحظاتك عليه.</span><span class="en" lang="en">Four for each control, with room for your notes on it.</span></p></li>
+          <li><span class="no">4</span><b><span class="ar" lang="ar">النتائج</span><span class="en" lang="en">The results</span></b><p><span class="ar" lang="ar">نسبة كل ضابط وأولويته ومستوى النضج العام، تصدر إلى Excel أو تطبع.</span><span class="en" lang="en">A score and a priority for each control and an overall maturity level, exported to Excel or printed.</span></p></li>
+        </ol>
+      </div>
+
+      <div class="origin">
+        <h3><span class="ar" lang="ar">أصل الأداة</span><span class="en" lang="en">Where the tool comes from</span></h3>
+        <p class="ar" lang="ar">بنيت الأداة على <a href="https://www.researchgate.net/publication/384449388">بحث منشور</a> عن تطبيق ضوابط CIS في الجهات الحكومية في الكويت، وتكملها <a href="https://www.cisecurity.org/insights/white-papers/cis-controls-v8-1-2-worksheet-arabic">ورقة العمل العربية للضوابط</a> التي أعدها علي العنزي بدعم من مركز أمن الإنترنت (CIS).</p>
+        <p class="en" lang="en">It is built on a <a href="https://www.researchgate.net/publication/384449388">published paper</a> about applying the CIS Controls in Kuwaiti government entities, and its companion is the <a href="https://www.cisecurity.org/insights/white-papers/cis-controls-v8-1-2-worksheet-arabic">Arabic worksheet of the controls</a>, which Ali AlEnezi made with the support of CIS.</p>
+      </div>
+    </section>
+
+    <section id="entity-info" class="section">
+      <h2><span class="ar" lang="ar">بيانات الجهة</span><span class="en" lang="en">The entity</span></h2>
+      <p class="under"><span class="ar" lang="ar">تظهر هذه البيانات في اسم الملف ورسالة النتائج فقط.</span><span class="en" lang="en">These details are used only in the name of the exported file and in the results message.</span></p>
+      <form id="entityForm" class="form">
+        <div class="field"><label for="entityNameAr"><span class="ar" lang="ar">اسم الجهة بالعربية</span><span class="en" lang="en">Name in Arabic</span></label><input type="text" id="entityNameAr" dir="rtl" required></div>
+        <div class="field"><label for="entityNameEn"><span class="ar" lang="ar">اسم الجهة بالإنجليزية</span><span class="en" lang="en">Name in English</span></label><input type="text" id="entityNameEn" dir="ltr" required></div>
+        <div class="field"><label for="sector"><span class="ar" lang="ar">القطاع</span><span class="en" lang="en">Sector</span></label>
+          <select id="sector" required>
+            <option value="" data-ar="اختر القطاع" data-en="Choose a sector">اختر القطاع</option>
+            <option value="ministry" data-ar="وزارة" data-en="Ministry">وزارة</option>
+            <option value="authority" data-ar="هيئة عامة" data-en="Public authority">هيئة عامة</option>
+            <option value="municipality" data-ar="بلدية" data-en="Municipality">بلدية</option>
+            <option value="agency" data-ar="جهاز مستقل" data-en="Independent agency">جهاز مستقل</option>
+            <option value="institution" data-ar="مؤسسة عامة" data-en="Public institution">مؤسسة عامة</option>
+            <option value="company" data-ar="شركة حكومية" data-en="State-owned company">شركة حكومية</option>
+            <option value="other" data-ar="أخرى" data-en="Other">أخرى</option>
+          </select></div>
+        <div class="field"><label for="entitySize"><span class="ar" lang="ar">حجم الجهة</span><span class="en" lang="en">Size</span></label>
+          <select id="entitySize" required>
+            <option value="" data-ar="اختر الحجم" data-en="Choose a size">اختر الحجم</option>
+            <option value="small" data-ar="صغيرة، أقل من 50 موظفا" data-en="Small, fewer than 50 employees">صغيرة، أقل من 50 موظفا</option>
+            <option value="medium" data-ar="متوسطة، من 50 إلى 500 موظف" data-en="Medium, 50 to 500 employees">متوسطة، من 50 إلى 500 موظف</option>
+            <option value="large" data-ar="كبيرة، أكثر من 500 موظف" data-en="Large, more than 500 employees">كبيرة، أكثر من 500 موظف</option>
+          </select></div>
+        <div class="field"><label for="contactName"><span class="ar" lang="ar">الشخص المسؤول</span><span class="en" lang="en">Person in charge</span></label><input type="text" id="contactName" required></div>
+        <div class="field"><label for="contactEmail"><span class="ar" lang="ar">البريد الإلكتروني</span><span class="en" lang="en">Email</span></label><input type="email" id="contactEmail" dir="ltr" required></div>
+        <div class="field"><label for="assessmentDate"><span class="ar" lang="ar">تاريخ التقييم</span><span class="en" lang="en">Date of the assessment</span></label><input type="date" id="assessmentDate" readonly></div>
+        <div class="actions"><button type="submit" class="btn main-action" id="saveEntityBtn"><span class="ar" lang="ar">التالي</span><span class="en" lang="en">Next</span></button></div>
+      </form>
+    </section>
+
+    <section id="ig-selection" class="section">
+      <h2><span class="ar" lang="ar">مجموعة التطبيق</span><span class="en" lang="en">The implementation group</span></h2>
+      <p class="under"><span class="ar" lang="ar">اختر المجموعة الأقرب إلى حجم جهتك ومتطلباتها الأمنية، وهي للاسترشاد عند قراءة النتائج.</span><span class="en" lang="en">Choose the group closest to the size of your entity and its security needs. It is a guide for reading the results.</span></p>
+      <div class="groups">
+        <button type="button" class="group" id="ig1Card" data-ig="ig1" aria-pressed="false">
+          <b><span class="ar" lang="ar">المجموعة الأولى (IG1)</span><span class="en" lang="en">Group 1 (IG1)</span></b>
+          <span class="count">56 <small><span class="ar" lang="ar">إجراء وقائيا</span><span class="en" lang="en">safeguards</span></small></span>
+          <span class="why"><span class="ar" lang="ar">للجهات الصغيرة والمتوسطة ذات الموارد المحدودة، وفيها أساسيات الحماية من الهجمات الشائعة.</span><span class="en" lang="en">For small and medium entities with limited resources. It covers the basics against common attacks.</span></span>
+          <span class="pick"><i></i><span class="ar" lang="ar">اختيار</span><span class="en" lang="en">Choose</span></span>
+        </button>
+        <button type="button" class="group" id="ig2Card" data-ig="ig2" aria-pressed="false">
+          <b><span class="ar" lang="ar">المجموعة الثانية (IG2)</span><span class="en" lang="en">Group 2 (IG2)</span></b>
+          <span class="count">130 <small><span class="ar" lang="ar">إجراء وقائيا</span><span class="en" lang="en">safeguards</span></small></span>
+          <span class="why"><span class="ar" lang="ar">للجهات المتوسطة ذات البيئات المعقدة والبيانات الحساسة، وتزيد على الأولى 74 إجراء.</span><span class="en" lang="en">For medium entities with complex environments and sensitive data. It adds 74 safeguards to the first group.</span></span>
+          <span class="pick"><i></i><span class="ar" lang="ar">اختيار</span><span class="en" lang="en">Choose</span></span>
+        </button>
+        <button type="button" class="group" id="ig3Card" data-ig="ig3" aria-pressed="false">
+          <b><span class="ar" lang="ar">المجموعة الثالثة (IG3)</span><span class="en" lang="en">Group 3 (IG3)</span></b>
+          <span class="count">153 <small><span class="ar" lang="ar">إجراء وقائيا</span><span class="en" lang="en">safeguards</span></small></span>
+          <span class="why"><span class="ar" lang="ar">للجهات الكبيرة والحساسة ذات المتطلبات الصارمة، وتزيد 23 إجراء فتشمل الضوابط كلها.</span><span class="en" lang="en">For large and sensitive entities with strict requirements. It adds 23 more and so covers every safeguard.</span></span>
+          <span class="pick"><i></i><span class="ar" lang="ar">اختيار</span><span class="en" lang="en">Choose</span></span>
+        </button>
+      </div>
+      <div class="actions"><button type="button" class="btn main-action" id="continueAssessmentBtn" disabled><span class="ar" lang="ar">إلى الأسئلة</span><span class="en" lang="en">Go to the questions</span></button></div>
+    </section>
+
+    <section id="assessment" class="section">
+      <h2 id="assessmentTitle"><span class="ar" lang="ar">التقييم</span><span class="en" lang="en">Assessment</span></h2>
+      <div class="empty" id="assessmentEmpty">
+        <p><span class="ar" lang="ar">تبدأ الأسئلة بعد اختيار مجموعة التطبيق.</span><span class="en" lang="en">The questions start once you have chosen an implementation group.</span></p>
+        <button type="button" class="btn" data-go="ig-selection"><span class="ar" lang="ar">اختر المجموعة</span><span class="en" lang="en">Choose a group</span></button>
+      </div>
+      <div id="assessmentBody" hidden>
+        <div class="progress">
+          <div class="track"><div class="fill" id="progressFill"></div></div>
+          <p id="progressText" aria-live="polite"></p>
+        </div>
+        <div class="desk">
+          <div class="list" id="controlsList"></div>
+          <div class="sheet">
+            <div id="controlContent"></div>
+            <div class="actions">
+              <button type="button" class="btn main-action" id="nextControlBtn"></button>
+              <button type="button" class="btn" id="prevControlBtn"><span class="ar" lang="ar">الضابط السابق</span><span class="en" lang="en">Previous control</span></button>
+              <button type="button" class="btn" id="saveProgressBtn"><span class="ar" lang="ar">حفظ الإجابات</span><span class="en" lang="en">Save these answers</span></button>
             </div>
+            <p class="note" id="savedNote" role="status"></p>
+          </div>
         </div>
-    </header>
+      </div>
+    </section>
 
-    <!-- Navigation -->
-    <nav class="nav-tabs">
-        <div class="nav-tabs-list">
-            <div class="nav-tab active" onclick="showSection('welcome')" id="navWelcome">الرئيسية</div>
-            <div class="nav-tab" onclick="showSection('entity-info')" id="navEntity">معلومات الجهة</div>
-            <div class="nav-tab" onclick="showSection('ig-selection')" id="navIG">اختيار المجموعة</div>
-            <div class="nav-tab" onclick="showSection('assessment')" id="navAssessment">التقييم</div>
-            <div class="nav-tab" onclick="showSection('results')" id="navResults">النتائج</div>
-            <div class="nav-tab" onclick="showSection('resources')" id="navResources">المصادر</div>
+    <section id="results" class="section">
+      <h2><span class="ar" lang="ar">النتائج</span><span class="en" lang="en">Results</span></h2>
+      <div class="empty" id="resultsEmpty">
+        <p><span class="ar" lang="ar">تظهر النتائج هنا بعد المرور على الضوابط الثمانية عشر.</span><span class="en" lang="en">The results appear here once you have gone through the 18 controls.</span></p>
+        <button type="button" class="btn" data-go="assessment"><span class="ar" lang="ar">إلى الأسئلة</span><span class="en" lang="en">Go to the questions</span></button>
+      </div>
+      <div id="resultsBody" hidden>
+        <div class="score">
+          <div>
+            <p><span class="ar" lang="ar">النتيجة العامة</span><span class="en" lang="en">Overall score</span></p>
+            <p class="big" id="overallScore">0%</p>
+            <p class="level" id="maturityLevel"></p>
+          </div>
+          <dl>
+            <div><dt><span class="ar" lang="ar">ضوابط أجيب عن أسئلتها كلها</span><span class="en" lang="en">Controls with every question answered</span></dt><dd id="implementedCount">0</dd></div>
+            <div><dt><span class="ar" lang="ar">ضوابط بقيت فيها أسئلة</span><span class="en" lang="en">Controls with questions left</span></dt><dd id="attentionCount">0</dd></div>
+          </dl>
         </div>
-    </nav>
-
-    <!-- Main Content -->
-    <main class="main-content">
-        <div class="container">
-            <!-- Welcome Section -->
-            <section id="welcome" class="section active">
-                <div class="welcome-hero">
-                    <h2 id="welcomeTitle">مرحباً بكم في أداة التقييم الذاتي لضوابط إطار CIS</h2>
-                    <p id="welcomeDesc">أداة شاملة مطورة خصيصاً للجهات الحكومية الكويتية لتقييم مستوى الامتثال لضوابط مركز أمان الإنترنت (CIS Controls v8) ورفع مستوى الاستعدادات الأمنية السيبرانية</p>
-                    <div class="stats-grid">
-                        <div class="stat-card">
-                            <span class="stat-number">18</span>
-                            <div class="stat-label" id="statControls">ضابط أمني</div>
-                        </div>
-                        <div class="stat-card">
-                            <span class="stat-number">153</span>
-                            <div class="stat-label" id="statSafeguards">ضمانة حماية</div>
-                        </div>
-                        <div class="stat-card">
-                            <span class="stat-number">3</span>
-                            <div class="stat-label" id="statGroups">مجموعات تنفيذية</div>
-                        </div>
-                        <div class="stat-card">
-                            <span class="stat-number">2035</span>
-                            <div class="stat-label" id="statVision">رؤية الكويت</div>
-                        </div>
-                    </div>
-                    <button class="btn btn-primary btn-lg" onclick="startAssessment()" id="startBtn">
-                        بدء التقييم
-                    </button>
-                </div>
-                
-                <div class="card mt-24">
-                    <h3 class="card-title" id="aboutTitle">حول هذه الأداة</h3>
-                    <p id="aboutText">تم تطوير هذه الأداة بناءً على البحث العلمي "رفع مستوى استعدادات الأمن السيبراني في الجهات الحكومية بدولة الكويت من خلال تطبيق ضوابط إطار مركز أمان الإنترنت (CIS)" والمنشور في ResearchGate. تهدف الأداة إلى مساعدة الجهات الحكومية الكويتية في:</p>
-                    <ul style="margin: 16px 0; padding-right: 24px;">
-                        <li id="objective1">تقييم مستوى النضج الأمني الحالي</li>
-                        <li id="objective2">تحديد الثغرات والمجالات التي تحتاج تحسين</li>
-                        <li id="objective3">وضع خطط التحسين وفقاً لأولويات واضحة</li>
-                        <li id="objective4">المساهمة في تحقيق أهداف رؤية الكويت 2035 الرقمية</li>
-                    </ul>
-                    <div class="mt-16">
-                        <a href="https://www.researchgate.net/publication/384449388" target="_blank" class="btn btn-outline">اطلع على البحث الأصلي</a>
-                    </div>
-                </div>
-                <div class="card mt-24">
-                    <h3 class="card-title" id="aboutTitle">الخصوصية وإخلاء المسؤولية</h3>
-                    <p id="aboutText">الأداة لا تخزن أي معلومات حيث أن جميع المعلومات تبقى على جهازك ولا يوجد تخزين للمعلومات ولا تحليل، هذه الأداة للتقييم الذاتي والأغراض التعليمية فقط وهي ليست بديلا عن التدقيق الأمني المهني أو شهادات الامتثال حيث أن نتائج الأداة إرشادية ويجب مراجعتها من قبل متخصصي الأمن المؤهلين.</p>
-                </div>
-
-            </section>
-
-            <!-- Entity Information Section -->
-            <section id="entity-info" class="section">
-                <div class="card">
-                    <h2 class="card-title" id="entityTitle">معلومات الجهة الحكومية</h2>
-                    <form id="entityForm">
-                        <div class="form-group">
-                            <label class="form-label" for="entityNameAr" id="labelEntityNameAr">اسم الجهة (عربي)</label>
-                            <input type="text" id="entityNameAr" class="form-input" required>
-                        </div>
-                        <div class="form-group">
-                            <label class="form-label" for="entityNameEn" id="labelEntityNameEn">اسم الجهة (English)</label>
-                            <input type="text" id="entityNameEn" class="form-input" required>
-                        </div>
-                        <div class="form-group">
-                            <label class="form-label" for="sector" id="labelSector">القطاع</label>
-                            <select id="sector" class="form-select" required>
-                                <option value="">اختر القطاع</option>
-                                <option value="ministry">وزارة</option>
-                                <option value="authority">هيئة عامة</option>
-                                <option value="municipality">بلدية</option>
-                                <option value="agency">جهاز مستقل</option>
-                                <option value="institution">مؤسسة عامة</option>
-                                <option value="company">شركة حكومية</option>
-                                <option value="other">أخرى</option>
-                            </select>
-                        </div>
-                        <div class="form-group">
-                            <label class="form-label" for="entitySize" id="labelSize">حجم الجهة</label>
-                            <select id="entitySize" class="form-select" required>
-                                <option value="">اختر حجم الجهة</option>
-                                <option value="small">صغيرة (أقل من 50 موظف)</option>
-                                <option value="medium">متوسطة (50-500 موظف)</option>
-                                <option value="large">كبيرة (أكثر من 500 موظف)</option>
-                            </select>
-                        </div>
-                        <div class="form-group">
-                            <label class="form-label" for="contactName" id="labelContact">اسم جهة الاتصال</label>
-                            <input type="text" id="contactName" class="form-input" required>
-                        </div>
-                        <div class="form-group">
-                            <label class="form-label" for="contactEmail" id="labelEmail">البريد الإلكتروني</label>
-                            <input type="email" id="contactEmail" class="form-input" value="Site@hotmail.com" required>
-                        </div>
-                        <div class="form-group">
-                            <label class="form-label" for="assessmentDate" id="labelDate">تاريخ التقييم</label>
-                            <input type="date" id="assessmentDate" class="form-input" readonly>
-                        </div>
-                        <div class="text-center">
-                            <button type="submit" class="btn btn-primary btn-lg" id="saveEntityBtn">حفظ والمتابعة</button>
-                        </div>
-                    </form>
-                </div>
-            </section>
-
-            <!-- Implementation Group Selection -->
-            <section id="ig-selection" class="section">
-                <div class="text-center mb-24">
-                    <h2 id="igTitle">اختيار المجموعة التنفيذية المناسبة</h2>
-                    <p class="text-secondary" id="igDesc">اختر المجموعة التنفيذية التي تتناسب مع حجم جهتك ومتطلباتها الأمنية</p>
-                </div>
-                
-                <div class="ig-selector">
-                    <div class="card ig-card" onclick="selectIG('ig1')" id="ig1Card">
-                        <div class="ig-badge">IG1</div>
-                        <h3 class="card-title" id="ig1Title">المجموعة التنفيذية 1</h3>
-                        <h4 id="ig1Subtitle">النظافة السيبرانية الأساسية</h4>
-                        <div class="safeguards-count">56 <span style="font-size: 14px; font-weight: normal;" id="ig1Safeguards">ضمانة حماية</span></div>
-                        <p id="ig1Desc">للمؤسسات الصغيرة والمتوسطة ذات الموارد المحدودة والخبرة الأمنية الأساسية. تركز على الضوابط الأساسية والأكثر فعالية في منع الهجمات الشائعة.</p>
-                        <ul style="text-align: right; margin-top: 16px;">
-                            <li id="ig1Feature1">تأمين الأصول والبيانات الأساسية</li>
-                            <li id="ig1Feature2">إدارة الهويات والوصول</li>
-                            <li id="ig1Feature3">الحماية من البرمجيات الخبيثة</li>
-                            <li id="ig1Feature4">النسخ الاحتياطية واستعادة البيانات</li>
-                        </ul>
-                    </div>
-                    
-                    <div class="card ig-card" onclick="selectIG('ig2')" id="ig2Card">
-                        <div class="ig-badge">IG2</div>
-                        <h3 class="card-title" id="ig2Title">المجموعة التنفيذية 2</h3>
-                        <h4 id="ig2Subtitle">الحماية المتقدمة</h4>
-                        <div class="safeguards-count">130 <span style="font-size: 14px; font-weight: normal;" id="ig2Safeguards">ضمانة حماية إجمالية</span></div>
-                        <p id="ig2Desc">للمؤسسات المتوسطة ذات البيئات المعقدة والبيانات الحساسة. تتضمن جميع ضوابط IG1 بالإضافة إلى 74 ضمانة إضافية للحماية المتقدمة.</p>
-                        <ul style="text-align: right; margin-top: 16px;">
-                            <li id="ig2Feature1">مراقبة الشبكة والكشف المتقدم</li>
-                            <li id="ig2Feature2">إدارة الثغرات الأمنية</li>
-                            <li id="ig2Feature3">الاستجابة للحوادث</li>
-                            <li id="ig2Feature4">التدريب والتوعية الأمنية</li>
-                        </ul>
-                    </div>
-                    
-                    <div class="card ig-card" onclick="selectIG('ig3')" id="ig3Card">
-                        <div class="ig-badge">IG3</div>
-                        <h3 class="card-title" id="ig3Title">المجموعة التنفيذية 3</h3>
-                        <h4 id="ig3Subtitle">الأمن الشامل</h4>
-                        <div class="safeguards-count">153 <span style="font-size: 14px; font-weight: normal;" id="ig3Safeguards">ضمانة حماية شاملة</span></div>
-                        <p id="ig3Desc">للمؤسسات الكبيرة والحساسة مع متطلبات أمنية صارمة. تشمل جميع ضوابط IG1 وIG2 بالإضافة إلى 23 ضمانة للأمن الشامل.</p>
-                        <ul style="text-align: right; margin-top: 16px;">
-                            <li id="ig3Feature1">اختبار الاختراق المتقدم</li>
-                            <li id="ig3Feature2">الأمن التطبيقي الشامل</li>
-                            <li id="ig3Feature3">إدارة موردي الخدمات</li>
-                            <li id="ig3Feature4">التدقيق والامتثال المستمر</li>
-                        </ul>
-                    </div>
-                </div>
-                
-                <div class="text-center mt-24">
-                    <button class="btn btn-primary btn-lg" onclick="continueToAssessment()" id="continueAssessmentBtn" disabled>متابعة التقييم</button>
-                </div>
-            </section>
-
-            <!-- Assessment Section -->
-            <section id="assessment" class="section">
-                <div class="progress-container">
-                    <div class="progress-bar">
-                        <div class="progress-fill" id="progressFill" style="width: 0%;"></div>
-                    </div>
-                    <div class="progress-text" id="progressText">0 من 18 ضابط مكتمل</div>
-                </div>
-                
-                <div class="assessment-container">
-                    <div class="controls-sidebar">
-                        <h3 id="controlsListTitle">قائمة الضوابط</h3>
-                        <div id="controlsList"></div>
-                    </div>
-                    
-                    <div class="control-assessment">
-                        <div id="controlContent"></div>
-                        <div class="text-center mt-24">
-                            <button class="btn btn-outline" onclick="previousControl()" id="prevControlBtn" style="margin-left: 16px;">الضابط السابق</button>
-                            <button class="btn btn-secondary" onclick="saveProgress()" id="saveProgressBtn">حفظ التقدم</button>
-                            <button class="btn btn-primary" onclick="nextControl()" id="nextControlBtn" style="margin-right: 16px;">الضابط التالي</button>
-                        </div>
-                    </div>
-                </div>
-            </section>
-
-            <!-- Results Section -->
-            <section id="results" class="section">
-                <div class="text-center mb-32">
-                    <h2 id="resultsTitle">نتائج تقييم الامتثال لضوابط CIS 8.1</h2>
-                </div>
-                
-                <div class="results-grid">
-                    <div class="card result-card">
-                        <h3 id="overallScoreTitle">النتيجة الإجمالية</h3>
-                        <div class="score-display" id="overallScore">0%</div>
-                        <div class="maturity-level" id="maturityLevel">مستوى أولي</div>
-                    </div>
-                    <div class="card result-card">
-                        <h3 id="implementedTitle">الضوابط المطبقة بالكامل</h3>
-                        <div class="score-display" id="implementedCount">0</div>
-                        <div class="text-secondary" id="implementedSub">من 18 ضابط</div>
-                    </div>
-                    <div class="card result-card">
-                        <h3 id="attentionTitle">تحتاج إلى اهتمام</h3>
-                        <div class="score-display" id="attentionCount">0</div>
-                        <div class="text-secondary" id="attentionSub">ضابط يحتاج تحسين</div>
-                    </div>
-                    <div class="card result-card">
-                        <h3 id="comparisonTitle">مقارنة بالمتوسط</h3>
-                        <div class="score-display" id="comparison">N/A</div>
-                        <div class="text-secondary" id="comparisonSub">تقييم أساسي</div>
-                    </div>
-                </div>
-                
-                <!-- Charts -->
-                <div class="chart-container">
-                    <h3 id="radarChartTitle">مستوى الامتثال للضوابط الـ18</h3>
-                    <div class="chart-wrapper">
-                        <canvas id="radarChart"></canvas>
-                    </div>
-                </div>
-                
-                <div class="chart-container">
-                    <h3 id="barChartTitle">مقارنة المجموعات التنفيذية</h3>
-                    <div class="chart-wrapper">
-                        <canvas id="barChart"></canvas>
-                    </div>
-                </div>
-                
-                <!-- Findings Table -->
-                <div class="card">
-                    <h3 class="card-title" id="findingsTitle">النتائج التفصيلية</h3>
-                    <table class="findings-table">
-                        <thead>
-                            <tr>
-                                <th id="thControl">الضابط</th>
-                                <th id="thCompliance">مستوى الامتثال</th>
-                                <th id="thStatus">الحالة</th>
-                                <th id="thPriority">الأولوية</th>
-                            </tr>
-                        </thead>
-                        <tbody id="findingsTableBody">
-                        </tbody>
-                    </table>
-                </div>
-                
-                <!-- Recommendations -->
-                <div class="card mt-24">
-                    <h3 class="card-title" id="recommendationsTitle">التوصيات والخطوات التالية</h3>
-                    <div id="recommendationsContent"></div>
-                </div>
-                
-                <!-- Export Actions -->
-                <div class="export-actions">
-                    <button class="btn btn-primary" onclick="exportPDF()" id="exportPDFBtn">تصدير تقرير PDF</button>
-                    <button class="btn btn-secondary" onclick="exportExcel()" id="exportExcelBtn">تصدير Excel</button>
-                    <button class="btn btn-outline" onclick="emailResults()" id="emailResultsBtn">إرسال بالبريد الإلكتروني</button>
-                    <button class="btn btn-outline" onclick="printResults()" id="printResultsBtn">طباعة النتائج</button>
-                </div>
-            </section>
-
-            <!-- Resources Section -->
-            <section id="resources" class="section">
-                <div class="text-center mb-32">
-                    <h2 id="resourcesTitle">المصادر والمراجع</h2>
-                </div>
-                
-                <div class="card mb-24">
-                    <h3 class="card-title" id="cisResourcesTitle">مصادر CIS Controls</h3>
-                    <ul style="line-height: 2;">
-                        <li><a href="https://www.cisecurity.org/controls" target="_blank" id="cisDocsLink">وثائق CIS Controls الرسمية</a></li>
-                        <li><a href="https://www.cisecurity.org/controls/implementation-guide" target="_blank" id="implementationGuideLink">دليل التطبيق</a></li>
-                        <li><a href="https://www.cisecurity.org/controls/cis-controls-list" target="_blank" id="controlsListLink">قائمة الضوابط الكاملة</a></li>
-                    </ul>
-                </div>
-                
-                <div class="card mb-24">
-                    <h3 class="card-title" id="kuwaitResourcesTitle">المصادر الكويتية</h3>
-                    <ul style="line-height: 2;">
-                        <li id="kuwaitCyberStrategy">الاستراتيجية الوطنية للأمن السيبراني - الكويت</li>
-                        <li id="cbkFramework">إطار الأمن السيبراني - بنك الكويت المركزي</li>
-                        <li id="vision2035">رؤية الكويت 2035 - التحول الرقمي</li>
-                        <li><a href="https://www.researchgate.net/publication/384449388" target="_blank" id="researchPaperLink">البحث الأصلي - ResearchGate</a></li>
-                    </ul>
-                </div>
-                
-                <div class="card mb-24">
-                    <h3 class="card-title" id="supportTitle">الدعم والمساعدة</h3>
-                    <p id="supportText">للحصول على الدعم الفني أو المساعدة في تطبيق الضوابط:</p>
-                    <ul style="line-height: 2;">
-                        <li id="contactInfo">البريد الإلكتروني: <a href="mailto:Site@hotmail.com">Site@hotmail.com</a></li>
-                        <li id="githubInfo">GitHub: <a href="https://github.com/SiteQ8" target="_blank">SiteQ8</a></li>
-                        <li id="developedBy">تم التطوير بواسطة: SiteQ8</li>
-                    </ul>
-                </div>
-            </section>
+        <div class="pair">
+          <div class="panel">
+            <h3><span class="ar" lang="ar">الضوابط على مخطط واحد</span><span class="en" lang="en">The controls on one chart</span></h3>
+            <div class="radar"><canvas id="radarChart" role="img" aria-label="نتيجة كل ضابط، والأرقام نفسها في الجدول | The score of each control, the same figures as the table"></canvas></div>
+          </div>
+          <div class="panel" id="recommendationsContent"></div>
         </div>
-    </main>
-
-    <!-- Footer -->
-    <footer class="footer">
-        <div class="container">
-            <p id="footerText1">تم تطوير هذه الأداة بناءً على البحث العلمي حول رفع مستوى استعدادات الأمن السيبراني في الجهات الحكومية الكويتية</p>
-            <p id="footerText2">Developed by SiteQ8 (Site@hotmail.com) | Based on CIS Controls v8 | Kuwait Government Entities</p>
+        <table class="scores">
+          <caption><span class="ar" lang="ar">نتيجة كل ضابط</span><span class="en" lang="en">The score of each control</span></caption>
+          <thead><tr><th scope="col"><span class="ar" lang="ar">الضابط</span><span class="en" lang="en">Control</span></th><th scope="col"><span class="ar" lang="ar">النتيجة</span><span class="en" lang="en">Score</span></th><th scope="col"><span class="ar" lang="ar">الأولوية</span><span class="en" lang="en">Priority</span></th></tr></thead>
+          <tbody id="findingsTableBody"></tbody>
+        </table>
+        <div class="actions">
+          <button type="button" class="btn main-action" id="exportExcelBtn"><span class="ar" lang="ar">تصدير إلى Excel</span><span class="en" lang="en">Export to Excel</span></button>
+          <button type="button" class="btn" id="printResultsBtn"><span class="ar" lang="ar">طباعة أو حفظ PDF</span><span class="en" lang="en">Print or save as PDF</span></button>
+          <button type="button" class="btn" id="emailResultsBtn"><span class="ar" lang="ar">إرسال الخلاصة بالبريد</span><span class="en" lang="en">Email the summary</span></button>
         </div>
-    </footer>
+      </div>
+    </section>
 
-    <script>
-        // Application State
-        const appState = {
-            currentLanguage: 'ar',
-            currentSection: 'welcome',
-            entityData: {},
-            selectedIG: null,
-            currentControl: 0,
-            assessmentData: {},
-            results: {}
-        };
+    <section id="resources" class="section">
+      <h2><span class="ar" lang="ar">المصادر</span><span class="en" lang="en">Sources</span></h2>
+      <ul class="sources">
+        <li><a href="https://www.cisecurity.org/controls"><span class="ar" lang="ar">ضوابط CIS</span><span class="en" lang="en">The CIS Controls</span></a><p><span class="ar" lang="ar">وثائق الضوابط من مركز أمن الإنترنت، وهي المرجع في نصها.</span><span class="en" lang="en">The documents of the Center for Internet Security, the reference for the text of the controls.</span></p></li>
+        <li><a href="https://www.cisecurity.org/controls/cis-controls-list"><span class="ar" lang="ar">قائمة الضوابط</span><span class="en" lang="en">The list of controls</span></a><p><span class="ar" lang="ar">الضوابط الثمانية عشر وما يندرج تحت كل منها.</span><span class="en" lang="en">The 18 controls and what each one covers.</span></p></li>
+        <li><a href="https://www.cisecurity.org/insights/white-papers/cis-controls-v8-1-2-worksheet-arabic"><span class="ar" lang="ar">ورقة العمل العربية</span><span class="en" lang="en">The Arabic worksheet</span></a><p><span class="ar" lang="ar">الضوابط في إصدارها 8.1.2 بالعربية، أعدها علي العنزي بدعم من المركز.</span><span class="en" lang="en">The controls of version 8.1.2 in Arabic, made by Ali AlEnezi with the support of CIS.</span></p></li>
+        <li><a href="https://www.researchgate.net/publication/384449388"><span class="ar" lang="ar">البحث المنشور</span><span class="en" lang="en">The published paper</span></a><p><span class="ar" lang="ar">رفع مستوى استعدادات الأمن السيبراني في الجهات الحكومية بدولة الكويت بتطبيق ضوابط CIS.</span><span class="en" lang="en">On raising the cybersecurity readiness of government entities in Kuwait by applying the CIS Controls.</span></p></li>
+        <li><a href="https://citra.gov.kw/sites/en/LegalReferences/English%20Cyber%20Security%20Strategy.pdf"><span class="ar" lang="ar">الاستراتيجية الوطنية للأمن السيبراني</span><span class="en" lang="en">The National Cyber Security Strategy</span></a><p><span class="ar" lang="ar">وثيقة الاستراتيجية الوطنية لدولة الكويت.</span><span class="en" lang="en">The strategy document of the State of Kuwait.</span></p></li>
+        <li><a href="https://knbcc.3li.info/"><span class="ar" lang="ar">الضوابط الوطنية الأساسية</span><span class="en" lang="en">The National Basic Controls</span></a><p><span class="ar" lang="ar">أداة أخرى للمؤلف تقيس الجاهزية للضوابط الوطنية الأساسية للأمن السيبراني.</span><span class="en" lang="en">Another tool by the author, for readiness against the National Basic Cybersecurity Controls.</span></p></li>
+      </ul>
+    </section>
 
-        // CIS Controls Data Structure
-        const cisControls = [
-            {
-                id: 1,
-                nameAr: 'جرد ومراقبة أصول المؤسسة',
-                nameEn: 'Inventory and Control of Enterprise Assets',
-                safeguards: { total: 5, ig1: 4, ig2: 1, ig3: 0 },
-                whyCriticalAr: 'لا يمكن حماية ما لا نعرفه. جرد الأصول هو الأساس لجميع الضوابط الأمنية الأخرى.',
-                whyCriticalEn: 'You cannot protect what you do not know exists. Asset inventory is the foundation for all other security controls.',
-                questions: [
-                    {
-                        textAr: 'هل لديكم جرد محدث ودقيق لجميع الأجهزة في الشبكة؟',
-                        textEn: 'Do you maintain an accurate, up-to-date inventory of all devices on the network?'
-                    },
-                    {
-                        textAr: 'هل يتم تحديث جرد الأصول تلقائياً عند إضافة أجهزة جديدة؟',
-                        textEn: 'Is the asset inventory automatically updated when new devices are added?'
-                    },
-                    {
-                        textAr: 'هل يتم تصنيف الأصول حسب الأهمية والحساسية؟',
-                        textEn: 'Are assets classified by criticality and sensitivity?'
-                    },
-                    {
-                        textAr: 'هل يتم إزالة الأجهزة غير المصرح بها من الشبكة؟',
-                        textEn: 'Are unauthorized devices removed from the network?'
-                    }
-                ]
-            },
-            {
-                id: 2,
-                nameAr: 'جرد ومراقبة الأصول البرمجية',
-                nameEn: 'Inventory and Control of Software Assets',
-                safeguards: { total: 7, ig1: 4, ig2: 3, ig3: 0 },
-                whyCriticalAr: 'البرمجيات غير المصرح بها تشكل مخاطر أمنية كبيرة وقد تحتوي على ثغرات أو برمجيات خبيثة.',
-                whyCriticalEn: 'Unauthorized software poses significant security risks and may contain vulnerabilities or malware.',
-                questions: [
-                    {
-                        textAr: 'هل لديكم قائمة محدثة بجميع البرمجيات المثبتة على الأنظمة؟',
-                        textEn: 'Do you maintain an updated list of all software installed on systems?'
-                    },
-                    {
-                        textAr: 'هل يتم حظر تثبيت البرمجيات غير المصرح بها؟',
-                        textEn: 'Is the installation of unauthorized software blocked?'
-                    },
-                    {
-                        textAr: 'هل يتم فحص البرمجيات للتأكد من خلوها من البرمجيات الخبيثة؟',
-                        textEn: 'Are software applications scanned for malware?'
-                    },
-                    {
-                        textAr: 'هل يتم تحديث سجل البرمجيات بانتظام؟',
-                        textEn: 'Is the software inventory updated regularly?'
-                    }
-                ]
-            },
-            {
-                id: 3,
-                nameAr: 'حماية البيانات',
-                nameEn: 'Data Protection',
-                safeguards: { total: 14, ig1: 6, ig2: 5, ig3: 3 },
-                whyCriticalAr: 'البيانات هي الأصل الأهم في المؤسسة وحمايتها أساسية للحفاظ على الخصوصية والامتثال.',
-                whyCriticalEn: 'Data is the most valuable asset and protecting it is essential for privacy and compliance.',
-                questions: [
-                    {
-                        textAr: 'هل يتم تصنيف البيانات حسب مستوى الحساسية؟',
-                        textEn: 'Are data classified by sensitivity levels?'
-                    },
-                    {
-                        textAr: 'هل يتم تشفير البيانات الحساسة أثناء التخزين والنقل؟',
-                        textEn: 'Are sensitive data encrypted during storage and transmission?'
-                    },
-                    {
-                        textAr: 'هل توجد سياسات واضحة للاحتفاظ بالبيانات وحذفها؟',
-                        textEn: 'Are there clear data retention and deletion policies?'
-                    },
-                    {
-                        textAr: 'هل يتم تسجيل ومراقبة الوصول إلى البيانات الحساسة؟',
-                        textEn: 'Is access to sensitive data logged and monitored?'
-                    }
-                ]
-            },
-            {
-                id: 4,
-                nameAr: 'التكوين الآمن للأصول والبرمجيات',
-                nameEn: 'Secure Configuration of Enterprise Assets and Software',
-                safeguards: { total: 12, ig1: 7, ig2: 4, ig3: 1 },
-                whyCriticalAr: 'التكوين الافتراضي للأنظمة غالباً ما يكون غير آمن ويتطلب تعديل لضمان الحماية.',
-                whyCriticalEn: 'Default system configurations are often insecure and require modification to ensure protection.',
-                questions: [
-                    {
-                        textAr: 'هل توجد معايير موثقة للتكوين الآمن للأنظمة؟',
-                        textEn: 'Are there documented secure configuration standards for systems?'
-                    },
-                    {
-                        textAr: 'هل يتم تعطيل الخدمات والبروتوكولات غير الضرورية؟',
-                        textEn: 'Are unnecessary services and protocols disabled?'
-                    },
-                    {
-                        textAr: 'هل يتم مراقبة الانحرافات عن التكوين الآمن؟',
-                        textEn: 'Are deviations from secure configurations monitored?'
-                    },
-                    {
-                        textAr: 'هل يتم مراجعة التكوينات الأمنية بانتظام؟',
-                        textEn: 'Are security configurations reviewed regularly?'
-                    }
-                ]
-            },
-            {
-                id: 5,
-                nameAr: 'إدارة الحسابات',
-                nameEn: 'Account Management',
-                safeguards: { total: 6, ig1: 4, ig2: 2, ig3: 0 },
-                whyCriticalAr: 'إدارة دورة حياة الحسابات بشكل صحيح يمنع الوصول غير المصرح به ويقلل من المخاطر.',
-                whyCriticalEn: 'Proper account lifecycle management prevents unauthorized access and reduces risks.',
-                questions: [
-                    {
-                        textAr: 'هل يتم تعطيل حسابات الموظفين المغادرين فوراً؟',
-                        textEn: 'Are departing employee accounts disabled immediately?'
-                    },
-                    {
-                        textAr: 'هل يتم مراجعة صلاحيات الحسابات بشكل دوري؟',
-                        textEn: 'Are account privileges reviewed periodically?'
-                    },
-                    {
-                        textAr: 'هل توجد سياسات قوية لكلمات المرور؟',
-                        textEn: 'Are there strong password policies in place?'
-                    },
-                    {
-                        textAr: 'هل يتم رصد محاولات الوصول المشبوهة؟',
-                        textEn: 'Are suspicious access attempts monitored?'
-                    }
-                ]
-            },
-            {
-                id: 6,
-                nameAr: 'إدارة التحكم في الوصول',
-                nameEn: 'Access Control Management',
-                safeguards: { total: 8, ig1: 5, ig2: 2, ig3: 1 },
-                whyCriticalAr: 'التحكم في الوصول يضمن أن المستخدمين يحصلون فقط على الصلاحيات اللازمة لأداء مهامهم.',
-                whyCriticalEn: 'Access control ensures users only have the necessary permissions to perform their duties.',
-                questions: [
-                    {
-                        textAr: 'هل يتم تطبيق مبدأ أقل الصلاحيات اللازمة؟',
-                        textEn: 'Is the principle of least privilege applied?'
-                    },
-                    {
-                        textAr: 'هل يتم استخدام المصادقة متعددة العوامل؟',
-                        textEn: 'Is multi-factor authentication used?'
-                    },
-                    {
-                        textAr: 'هل يتم مراقبة وتسجيل الصلاحيات الإدارية؟',
-                        textEn: 'Are administrative privileges monitored and logged?'
-                    },
-                    {
-                        textAr: 'هل توجد ضوابط خاصة للوصول عن بعد؟',
-                        textEn: 'Are there specific controls for remote access?'
-                    }
-                ]
-            },
-            {
-                id: 7,
-                nameAr: 'الإدارة المستمرة للثغرات',
-                nameEn: 'Continuous Vulnerability Management',
-                safeguards: { total: 7, ig1: 4, ig2: 3, ig3: 0 },
-                whyCriticalAr: 'اكتشاف ومعالجة الثغرات الأمنية بسرعة يمنع استغلالها من قبل المهاجمين.',
-                whyCriticalEn: 'Rapidly identifying and addressing security vulnerabilities prevents their exploitation by attackers.',
-                questions: [
-                    {
-                        textAr: 'هل يتم إجراء فحوصات دورية للثغرات الأمنية؟',
-                        textEn: 'Are regular vulnerability scans conducted?'
-                    },
-                    {
-                        textAr: 'هل يتم تحديد أولويات معالجة الثغرات حسب المخاطر؟',
-                        textEn: 'Are vulnerabilities prioritized for remediation based on risk?'
-                    },
-                    {
-                        textAr: 'هل يتم تطبيق التحديثات الأمنية في الوقت المناسب؟',
-                        textEn: 'Are security updates applied in a timely manner?'
-                    },
-                    {
-                        textAr: 'هل يتم تتبع حالة معالجة الثغرات المكتشفة؟',
-                        textEn: 'Is the status of vulnerability remediation tracked?'
-                    }
-                ]
-            },
-            {
-                id: 8,
-                nameAr: 'إدارة سجلات التدقيق',
-                nameEn: 'Audit Log Management',
-                safeguards: { total: 12, ig1: 5, ig2: 5, ig3: 2 },
-                whyCriticalAr: 'سجلات التدقيق ضرورية للكشف عن الأنشطة المشبوهة والاستجابة للحوادث الأمنية.',
-                whyCriticalEn: 'Audit logs are essential for detecting suspicious activities and responding to security incidents.',
-                questions: [
-                    {
-                        textAr: 'هل يتم تفعيل تسجيل الأحداث على جميع الأنظمة الحرجة؟',
-                        textEn: 'Is event logging enabled on all critical systems?'
-                    },
-                    {
-                        textAr: 'هل يتم حماية سجلات التدقيق من التلاعب؟',
-                        textEn: 'Are audit logs protected from tampering?'
-                    },
-                    {
-                        textAr: 'هل يتم مراجعة وتحليل السجلات بانتظام؟',
-                        textEn: 'Are logs regularly reviewed and analyzed?'
-                    },
-                    {
-                        textAr: 'هل تستخدم أدوات آلية لتحليل السجلات؟',
-                        textEn: 'Are automated tools used for log analysis?'
-                    }
-                ]
-            },
-            {
-                id: 9,
-                nameAr: 'حماية البريد الإلكتروني ومتصفح الويب',
-                nameEn: 'Email and Web Browser Protections',
-                safeguards: { total: 7, ig1: 5, ig2: 2, ig3: 0 },
-                whyCriticalAr: 'البريد الإلكتروني والتصفح هما أكثر نقاط الدخول شيوعاً للهجمات السيبرانية.',
-                whyCriticalEn: 'Email and web browsing are the most common attack vectors for cyber threats.',
-                questions: [
-                    {
-                        textAr: 'هل يتم فلترة البريد الإلكتروني للحماية من البرمجيات الخبيثة؟',
-                        textEn: 'Is email filtered for malware protection?'
-                    },
-                    {
-                        textAr: 'هل يتم حظر الروابط والمرفقات الخبيثة؟',
-                        textEn: 'Are malicious links and attachments blocked?'
-                    },
-                    {
-                        textAr: 'هل توجد ضوابط لتصفح الإنترنت؟',
-                        textEn: 'Are there web browsing controls in place?'
-                    },
-                    {
-                        textAr: 'هل يتم تحديث المتصفحات والإضافات بانتظام؟',
-                        textEn: 'Are browsers and plugins updated regularly?'
-                    }
-                ]
-            },
-            {
-                id: 10,
-                nameAr: 'الدفاعات ضد البرمجيات الخبيثة',
-                nameEn: 'Malware Defenses',
-                safeguards: { total: 7, ig1: 5, ig2: 2, ig3: 0 },
-                whyCriticalAr: 'البرمجيات الخبيثة تشكل تهديداً مستمراً وتتطلب دفاعات متعددة الطبقات.',
-                whyCriticalEn: 'Malware poses a persistent threat and requires multi-layered defenses.',
-                questions: [
-                    {
-                        textAr: 'هل يتم استخدام برامج مكافحة الفيروسات المحدثة؟',
-                        textEn: 'Are updated antivirus solutions deployed?'
-                    },
-                    {
-                        textAr: 'هل يتم فحص الملفات قبل فتحها أو تنفيذها؟',
-                        textEn: 'Are files scanned before opening or execution?'
-                    },
-                    {
-                        textAr: 'هل تستخدم أدوات الكشف المتقدمة عن التهديدات؟',
-                        textEn: 'Are advanced threat detection tools used?'
-                    },
-                    {
-                        textAr: 'هل يتم حظر تنفيذ البرمجيات في مواقع محددة؟',
-                        textEn: 'Is software execution blocked in specific locations?'
-                    }
-                ]
-            },
-            {
-                id: 11,
-                nameAr: 'استعادة البيانات',
-                nameEn: 'Data Recovery',
-                safeguards: { total: 5, ig1: 4, ig2: 1, ig3: 0 },
-                whyCriticalAr: 'القدرة على استعادة البيانات ضرورية لاستمرارية العمل بعد الحوادث الأمنية.',
-                whyCriticalEn: 'The ability to recover data is essential for business continuity after security incidents.',
-                questions: [
-                    {
-                        textAr: 'هل يتم إجراء نسخ احتياطية منتظمة للبيانات؟',
-                        textEn: 'Are regular data backups performed?'
-                    },
-                    {
-                        textAr: 'هل يتم تخزين النسخ الاحتياطية في مواقع منفصلة؟',
-                        textEn: 'Are backups stored in separate locations?'
-                    },
-                    {
-                        textAr: 'هل يتم اختبار عملية استعادة البيانات بانتظام؟',
-                        textEn: 'Is data recovery regularly tested?'
-                    },
-                    {
-                        textAr: 'هل النسخ الاحتياطية محمية من التشفير الخبيث؟',
-                        textEn: 'Are backups protected from ransomware encryption?'
-                    }
-                ]
-            },
-            {
-                id: 12,
-                nameAr: 'إدارة البنية التحتية للشبكة',
-                nameEn: 'Network Infrastructure Management',
-                safeguards: { total: 8, ig1: 4, ig2: 3, ig3: 1 },
-                whyCriticalAr: 'الشبكة هي العمود الفقري للمؤسسة وتأمينها ضروري لحماية جميع الأصول.',
-                whyCriticalEn: 'The network is the backbone of the organization and securing it is essential for protecting all assets.',
-                questions: [
-                    {
-                        textAr: 'هل يتم تقسيم الشبكة إلى قطاعات أمنية؟',
-                        textEn: 'Is the network segmented into security zones?'
-                    },
-                    {
-                        textAr: 'هل يتم استخدام الجدران النارية لحماية الشبكة؟',
-                        textEn: 'Are firewalls used to protect the network?'
-                    },
-                    {
-                        textAr: 'هل يتم تأمين أجهزة الشبكة وتحديثها؟',
-                        textEn: 'Are network devices secured and updated?'
-                    },
-                    {
-                        textAr: 'هل يتم مراقبة حركة المرور في الشبكة؟',
-                        textEn: 'Is network traffic monitored?'
-                    }
-                ]
-            },
-            {
-                id: 13,
-                nameAr: 'مراقبة الشبكة والدفاع عنها',
-                nameEn: 'Network Monitoring and Defense',
-                safeguards: { total: 11, ig1: 3, ig2: 5, ig3: 3 },
-                whyCriticalAr: 'المراقبة المستمرة للشبكة تمكن من الكشف المبكر للتهديدات والاستجابة السريعة.',
-                whyCriticalEn: 'Continuous network monitoring enables early threat detection and rapid response.',
-                questions: [
-                    {
-                        textAr: 'هل يتم استخدام أنظمة كشف التسلل؟',
-                        textEn: 'Are intrusion detection systems deployed?'
-                    },
-                    {
-                        textAr: 'هل توجد مراقبة مستمرة لحركة المرور؟',
-                        textEn: 'Is there continuous traffic monitoring?'
-                    },
-                    {
-                        textAr: 'هل يتم تحليل البيانات المشفرة؟',
-                        textEn: 'Is encrypted data analyzed?'
-                    },
-                    {
-                        textAr: 'هل توجد قدرة على الاستجابة السريعة للتهديدات؟',
-                        textEn: 'Is there rapid threat response capability?'
-                    }
-                ]
-            },
-            {
-                id: 14,
-                nameAr: 'التوعية الأمنية والتدريب على المهارات',
-                nameEn: 'Security Awareness and Skills Training',
-                safeguards: { total: 9, ig1: 5, ig2: 4, ig3: 0 },
-                whyCriticalAr: 'الموظفون هم خط الدفاع الأول وتدريبهم ضروري لمنع الهجمات الاجتماعية.',
-                whyCriticalEn: 'Employees are the first line of defense and their training is essential for preventing social attacks.',
-                questions: [
-                    {
-                        textAr: 'هل يتم تقديم تدريب أمني دوري للموظفين؟',
-                        textEn: 'Is regular security training provided to employees?'
-                    },
-                    {
-                        textAr: 'هل يتم إجراء تمارين محاكاة للهجمات الاجتماعية؟',
-                        textEn: 'Are social engineering simulation exercises conducted?'
-                    },
-                    {
-                        textAr: 'هل يغطي التدريب التهديدات الحديثة؟',
-                        textEn: 'Does training cover current threats?'
-                    },
-                    {
-                        textAr: 'هل يتم قياس فعالية برامج التوعية؟',
-                        textEn: 'Is the effectiveness of awareness programs measured?'
-                    }
-                ]
-            },
-            {
-                id: 15,
-                nameAr: 'إدارة مقدمي الخدمات',
-                nameEn: 'Service Provider Management',
-                safeguards: { total: 7, ig1: 3, ig2: 3, ig3: 1 },
-                whyCriticalAr: 'مقدمو الخدمات الخارجيون قد يشكلون مخاطر أمنية ويحتاجون لإدارة خاصة.',
-                whyCriticalEn: 'External service providers may pose security risks and require special management.',
-                questions: [
-                    {
-                        textAr: 'هل يتم تقييم الوضع الأمني لمقدمي الخدمات؟',
-                        textEn: 'Are service providers\' security postures assessed?'
-                    },
-                    {
-                        textAr: 'هل تتضمن العقود بنود أمنية واضحة؟',
-                        textEn: 'Do contracts include clear security clauses?'
-                    },
-                    {
-                        textAr: 'هل يتم مراقبة امتثال مقدمي الخدمات؟',
-                        textEn: 'Is service provider compliance monitored?'
-                    },
-                    {
-                        textAr: 'هل يتم مراجعة وصول مقدمي الخدمات بانتظام؟',
-                        textEn: 'Is service provider access regularly reviewed?'
-                    }
-                ]
-            },
-            {
-                id: 16,
-                nameAr: 'أمن البرمجيات التطبيقية',
-                nameEn: 'Application Software Security',
-                safeguards: { total: 14, ig1: 3, ig2: 7, ig3: 4 },
-                whyCriticalAr: 'التطبيقات تحتوي على ثغرات أمنية ويجب تأمينها في جميع مراحل تطويرها.',
-                whyCriticalEn: 'Applications contain security vulnerabilities and must be secured throughout their development lifecycle.',
-                questions: [
-                    {
-                        textAr: 'هل يتم دمج الأمن في عملية تطوير التطبيقات؟',
-                        textEn: 'Is security integrated into the application development process?'
-                    },
-                    {
-                        textAr: 'هل يتم إجراء فحوصات أمنية للتطبيقات؟',
-                        textEn: 'Are security assessments conducted for applications?'
-                    },
-                    {
-                        textAr: 'هل يتم تدريب المطورين على الممارسات الآمنة؟',
-                        textEn: 'Are developers trained on secure coding practices?'
-                    },
-                    {
-                        textAr: 'هل يتم إدارة المكتبات والمكونات الخارجية؟',
-                        textEn: 'Are third-party libraries and components managed?'
-                    }
-                ]
-            },
-            {
-                id: 17,
-                nameAr: 'إدارة الاستجابة للحوادث',
-                nameEn: 'Incident Response Management',
-                safeguards: { total: 9, ig1: 4, ig2: 4, ig3: 1 },
-                whyCriticalAr: 'الاستجابة السريعة والفعالة للحوادث تقلل من الأضرار وتساعد في التعافي.',
-                whyCriticalEn: 'Rapid and effective incident response reduces damage and aids in recovery.',
-                questions: [
-                    {
-                        textAr: 'هل توجد خطة موثقة للاستجابة للحوادث؟',
-                        textEn: 'Is there a documented incident response plan?'
-                    },
-                    {
-                        textAr: 'هل يوجد فريق مخصص للاستجابة للحوادث؟',
-                        textEn: 'Is there a dedicated incident response team?'
-                    },
-                    {
-                        textAr: 'هل يتم إجراء تمارين دورية لاختبار الاستجابة؟',
-                        textEn: 'Are regular incident response exercises conducted?'
-                    },
-                    {
-                        textAr: 'هل يتم توثيق وتحليل الحوادث للتعلم منها؟',
-                        textEn: 'Are incidents documented and analyzed for lessons learned?'
-                    }
-                ]
-            },
-            {
-                id: 18,
-                nameAr: 'اختبار الاختراق',
-                nameEn: 'Penetration Testing',
-                safeguards: { total: 5, ig1: 0, ig2: 2, ig3: 3 },
-                whyCriticalAr: 'اختبار الاختراق يكشف الثغرات الحقيقية ويساعد في التحقق من فعالية الضوابط الأمنية.',
-                whyCriticalEn: 'Penetration testing reveals real vulnerabilities and helps verify the effectiveness of security controls.',
-                questions: [
-                    {
-                        textAr: 'هل يتم إجراء اختبارات اختراق دورية؟',
-                        textEn: 'Are regular penetration tests conducted?'
-                    },
-                    {
-                        textAr: 'هل تغطي الاختبارات جميع الأنظمة والشبكات؟',
-                        textEn: 'Do tests cover all systems and networks?'
-                    },
-                    {
-                        textAr: 'هل يتم معالجة الثغرات المكتشفة؟',
-                        textEn: 'Are discovered vulnerabilities remediated?'
-                    },
-                    {
-                        textAr: 'هل يتم الاستعانة بجهات خارجية مستقلة؟',
-                        textEn: 'Are independent third parties engaged?'
-                    }
-                ]
-            }
-        ];
+  </div>
+</main>
 
-        // Translation data
-        const translations = {
-            ar: {
-                headerTitle: 'أداة التقييم الذاتي لضوابط إطار CIS 8.1',
-                headerSubtitle: 'للجهات الحكومية الكويتية - الإصدار 0.0.1',
-                navWelcome: 'الرئيسية',
-                navEntity: 'معلومات الجهة',
-                navIG: 'اختيار المجموعة',
-                navAssessment: 'التقييم',
-                navResults: 'النتائج',
-                navResources: 'المصادر',
-                welcomeTitle: 'مرحباً بكم في أداة التقييم الذاتي لضوابط إطار CIS',
-                welcomeDesc: 'أداة شاملة مطورة خصيصاً للجهات الحكومية الكويتية لتقييم مستوى الامتثال لضوابط مركز أمان الإنترنت (CIS Controls v8) ورفع مستوى الاستعدادات الأمنية السيبرانية',
-                startBtn: 'بدء التقييم',
-                statControls: 'ضابط أمني',
-                statSafeguards: 'ضمانة حماية',
-                statGroups: 'مجموعات تنفيذية',
-                statVision: 'رؤية الكويت'
-            },
-            en: {
-                headerTitle: 'CIS Controls Self-Assessment Tool',
-                headerSubtitle: 'For Kuwait Government Entities - Version 0.0.1',
-                navWelcome: 'Home',
-                navEntity: 'Entity Info',
-                navIG: 'Group Selection',
-                navAssessment: 'Assessment',
-                navResults: 'Results',
-                navResources: 'Resources',
-                welcomeTitle: 'Welcome to CIS Controls Self-Assessment Tool',
-                welcomeDesc: 'A comprehensive tool specifically developed for Kuwait government entities to assess compliance with CIS Controls v8 and enhance cybersecurity readiness',
-                startBtn: 'Start Assessment',
-                statControls: 'Security Controls',
-                statSafeguards: 'Safeguards',
-                statGroups: 'Implementation Groups',
-                statVision: 'Kuwait Vision'
-            }
-        };
+<footer class="footer">
+  <div class="wrap">
+    <p><span class="ar" lang="ar">عمل مستقل لعلي العنزي، ولا يمثل مركز أمن الإنترنت (CIS) ولا أي جهة حكومية.</span><span class="en" lang="en">Independent work by Ali AlEnezi. It does not represent the Center for Internet Security (CIS) or any government entity.</span></p>
+    <ul>
+      <li><a href="https://github.com/SiteQ8/CIS-Kuwait-Assessment">GitHub</a></li>
+      <li><a href="mailto:site@hotmail.com"><span class="ar" lang="ar">مراسلة</span><span class="en" lang="en">Contact</span></a></li>
+    </ul>
+  </div>
+</footer>
 
-        // Language Toggle Function
-        function toggleLanguage() {
-            const currentLang = appState.currentLanguage;
-            const newLang = currentLang === 'ar' ? 'en' : 'ar';
-            appState.currentLanguage = newLang;
-            
-            document.body.setAttribute('data-lang', newLang);
-            document.documentElement.setAttribute('lang', newLang);
-            document.documentElement.setAttribute('dir', newLang === 'ar' ? 'rtl' : 'ltr');
-            
-            updateTexts();
-            updateLangToggleButton();
-        }
+<script>
+const cisControls = [
+  {
+    id: 1, safeguards: 5,
+    ar: 'جرد أصول المؤسسة ومراقبتها',
+    en: 'Inventory and Control of Enterprise Assets',
+    whyAr: 'لا يمكن حماية ما لا نعرفه، وجرد الأصول هو الأساس الذي تقوم عليه الضوابط الأخرى كلها.',
+    whyEn: 'You cannot protect what you do not know exists. Asset inventory is the foundation for all other security controls.',
+    questions: [
+      { ar: 'هل لديكم جرد دقيق ومحدث بكل الأجهزة على الشبكة؟', en: 'Do you maintain an accurate, up-to-date inventory of all devices on the network?' },
+      { ar: 'هل يحدث الجرد تلقائيا عند إضافة جهاز جديد؟', en: 'Is the asset inventory automatically updated when new devices are added?' },
+      { ar: 'هل تصنفون الأصول حسب أهميتها وحساسيتها؟', en: 'Are assets classified by criticality and sensitivity?' },
+      { ar: 'هل تزيلون من الشبكة الأجهزة غير المصرح بها؟', en: 'Are unauthorized devices removed from the network?' }
+    ]
+  },
+  {
+    id: 2, safeguards: 7,
+    ar: 'جرد الأصول البرمجية ومراقبتها',
+    en: 'Inventory and Control of Software Assets',
+    whyAr: 'البرمجيات غير المصرح بها خطر أمني كبير، فقد تحمل ثغرات أو برمجيات خبيثة.',
+    whyEn: 'Unauthorized software poses significant security risks and may contain vulnerabilities or malware.',
+    questions: [
+      { ar: 'هل لديكم قائمة محدثة بكل البرمجيات المثبتة على الأنظمة؟', en: 'Do you maintain an updated list of all software installed on systems?' },
+      { ar: 'هل تمنعون تثبيت البرمجيات غير المصرح بها؟', en: 'Is the installation of unauthorized software blocked?' },
+      { ar: 'هل تفحصون البرمجيات للتأكد من خلوها من البرمجيات الخبيثة؟', en: 'Are software applications scanned for malware?' },
+      { ar: 'هل تحدثون سجل البرمجيات بانتظام؟', en: 'Is the software inventory updated regularly?' }
+    ]
+  },
+  {
+    id: 3, safeguards: 14,
+    ar: 'حماية البيانات',
+    en: 'Data Protection',
+    whyAr: 'البيانات أهم أصول المؤسسة، وحمايتها أساس الخصوصية والامتثال.',
+    whyEn: 'Data is the most valuable asset and protecting it is essential for privacy and compliance.',
+    questions: [
+      { ar: 'هل تصنفون البيانات حسب مستوى حساسيتها؟', en: 'Is data classified by sensitivity level?' },
+      { ar: 'هل تشفرون البيانات الحساسة أثناء التخزين والنقل؟', en: 'Is sensitive data encrypted during storage and transmission?' },
+      { ar: 'هل لديكم سياسات واضحة للاحتفاظ بالبيانات وحذفها؟', en: 'Are there clear data retention and deletion policies?' },
+      { ar: 'هل تسجلون الوصول إلى البيانات الحساسة وتراقبونه؟', en: 'Is access to sensitive data logged and monitored?' }
+    ]
+  },
+  {
+    id: 4, safeguards: 12,
+    ar: 'التهيئة الآمنة للأصول والبرمجيات',
+    en: 'Secure Configuration of Enterprise Assets and Software',
+    whyAr: 'الإعدادات الافتراضية للأنظمة غير آمنة في الغالب، ولا بد من تعديلها لضمان الحماية.',
+    whyEn: 'Default system configurations are often insecure and require modification to ensure protection.',
+    questions: [
+      { ar: 'هل لديكم معايير موثقة للتهيئة الآمنة للأنظمة؟', en: 'Are there documented secure configuration standards for systems?' },
+      { ar: 'هل تعطلون الخدمات والبروتوكولات غير الضرورية؟', en: 'Are unnecessary services and protocols disabled?' },
+      { ar: 'هل تراقبون الخروج عن التهيئة الآمنة المعتمدة؟', en: 'Are deviations from secure configurations monitored?' },
+      { ar: 'هل تراجعون الإعدادات الأمنية بانتظام؟', en: 'Are security configurations reviewed regularly?' }
+    ]
+  },
+  {
+    id: 5, safeguards: 6,
+    ar: 'إدارة الحسابات',
+    en: 'Account Management',
+    whyAr: 'إدارة الحساب من إنشائه إلى إلغائه تمنع الوصول غير المصرح به وتقلل المخاطر.',
+    whyEn: 'Proper account lifecycle management prevents unauthorized access and reduces risks.',
+    questions: [
+      { ar: 'هل تعطلون حسابات الموظفين المغادرين فورا؟', en: 'Are departing employee accounts disabled immediately?' },
+      { ar: 'هل تراجعون صلاحيات الحسابات دوريا؟', en: 'Are account privileges reviewed periodically?' },
+      { ar: 'هل لديكم سياسات قوية لكلمات المرور؟', en: 'Are there strong password policies in place?' },
+      { ar: 'هل ترصدون محاولات الوصول المشبوهة؟', en: 'Are suspicious access attempts monitored?' }
+    ]
+  },
+  {
+    id: 6, safeguards: 8,
+    ar: 'إدارة التحكم في الوصول',
+    en: 'Access Control Management',
+    whyAr: 'التحكم في الوصول يضمن ألا يحصل المستخدم إلا على الصلاحيات اللازمة لعمله.',
+    whyEn: 'Access control ensures users only have the necessary permissions to perform their duties.',
+    questions: [
+      { ar: 'هل تطبقون مبدأ الحد الأدنى من الصلاحيات؟', en: 'Is the principle of least privilege applied?' },
+      { ar: 'هل تستخدمون المصادقة متعددة العوامل؟', en: 'Is multi-factor authentication used?' },
+      { ar: 'هل تراقبون الصلاحيات الإدارية وتسجلون استخدامها؟', en: 'Are administrative privileges monitored and logged?' },
+      { ar: 'هل لديكم ضوابط خاصة بالوصول عن بعد؟', en: 'Are there specific controls for remote access?' }
+    ]
+  },
+  {
+    id: 7, safeguards: 7,
+    ar: 'الإدارة المستمرة للثغرات',
+    en: 'Continuous Vulnerability Management',
+    whyAr: 'سرعة اكتشاف الثغرات ومعالجتها تمنع المهاجمين من استغلالها.',
+    whyEn: 'Rapidly identifying and addressing security vulnerabilities prevents their exploitation by attackers.',
+    questions: [
+      { ar: 'هل تفحصون الأنظمة دوريا بحثا عن الثغرات؟', en: 'Are regular vulnerability scans conducted?' },
+      { ar: 'هل ترتبون معالجة الثغرات حسب خطورتها؟', en: 'Are vulnerabilities prioritized for remediation based on risk?' },
+      { ar: 'هل تثبتون التحديثات الأمنية في وقتها؟', en: 'Are security updates applied in a timely manner?' },
+      { ar: 'هل تتابعون حالة معالجة الثغرات المكتشفة؟', en: 'Is the status of vulnerability remediation tracked?' }
+    ]
+  },
+  {
+    id: 8, safeguards: 12,
+    ar: 'إدارة سجلات التدقيق',
+    en: 'Audit Log Management',
+    whyAr: 'سجلات التدقيق ضرورية لكشف النشاط المشبوه والاستجابة للحوادث.',
+    whyEn: 'Audit logs are essential for detecting suspicious activities and responding to security incidents.',
+    questions: [
+      { ar: 'هل تسجيل الأحداث مفعل على كل الأنظمة الحرجة؟', en: 'Is event logging enabled on all critical systems?' },
+      { ar: 'هل سجلات التدقيق محمية من التلاعب؟', en: 'Are audit logs protected from tampering?' },
+      { ar: 'هل تراجعون السجلات وتحللونها بانتظام؟', en: 'Are logs regularly reviewed and analyzed?' },
+      { ar: 'هل تستخدمون أدوات آلية لتحليل السجلات؟', en: 'Are automated tools used for log analysis?' }
+    ]
+  },
+  {
+    id: 9, safeguards: 7,
+    ar: 'حماية البريد الإلكتروني ومتصفح الويب',
+    en: 'Email and Web Browser Protections',
+    whyAr: 'البريد الإلكتروني والتصفح أكثر مداخل الهجمات السيبرانية شيوعا.',
+    whyEn: 'Email and web browsing are the most common attack vectors for cyber threats.',
+    questions: [
+      { ar: 'هل يمر البريد الإلكتروني بمرشح يمنع البرمجيات الخبيثة؟', en: 'Is email filtered for malware protection?' },
+      { ar: 'هل تحجبون الروابط والمرفقات الخبيثة؟', en: 'Are malicious links and attachments blocked?' },
+      { ar: 'هل لديكم ضوابط لتصفح الإنترنت؟', en: 'Are there web browsing controls in place?' },
+      { ar: 'هل تحدثون المتصفحات وإضافاتها بانتظام؟', en: 'Are browsers and plugins updated regularly?' }
+    ]
+  },
+  {
+    id: 10, safeguards: 7,
+    ar: 'الحماية من البرمجيات الخبيثة',
+    en: 'Malware Defenses',
+    whyAr: 'البرمجيات الخبيثة تهديد مستمر يحتاج إلى أكثر من طبقة دفاع.',
+    whyEn: 'Malware poses a persistent threat and requires multi-layered defenses.',
+    questions: [
+      { ar: 'هل تستخدمون برامج محدثة لمكافحة الفيروسات؟', en: 'Are updated antivirus solutions deployed?' },
+      { ar: 'هل تفحصون الملفات قبل فتحها أو تشغيلها؟', en: 'Are files scanned before opening or execution?' },
+      { ar: 'هل تستخدمون أدوات متقدمة لكشف التهديدات؟', en: 'Are advanced threat detection tools used?' },
+      { ar: 'هل تمنعون تشغيل البرمجيات من مواقع محددة؟', en: 'Is software execution blocked in specific locations?' }
+    ]
+  },
+  {
+    id: 11, safeguards: 5,
+    ar: 'استعادة البيانات',
+    en: 'Data Recovery',
+    whyAr: 'القدرة على استعادة البيانات شرط لاستمرار العمل بعد الحوادث الأمنية.',
+    whyEn: 'The ability to recover data is essential for business continuity after security incidents.',
+    questions: [
+      { ar: 'هل تأخذون نسخا احتياطية منتظمة للبيانات؟', en: 'Are regular data backups performed?' },
+      { ar: 'هل تحفظون النسخ الاحتياطية في مواقع منفصلة؟', en: 'Are backups stored in separate locations?' },
+      { ar: 'هل تختبرون استعادة البيانات بانتظام؟', en: 'Is data recovery regularly tested?' },
+      { ar: 'هل النسخ الاحتياطية محمية من برامج الفدية؟', en: 'Are backups protected from ransomware encryption?' }
+    ]
+  },
+  {
+    id: 12, safeguards: 8,
+    ar: 'إدارة البنية التحتية للشبكة',
+    en: 'Network Infrastructure Management',
+    whyAr: 'الشبكة عصب المؤسسة، وتأمينها ضروري لحماية أصولها كلها.',
+    whyEn: 'The network is the backbone of the organization and securing it is essential for protecting all assets.',
+    questions: [
+      { ar: 'هل الشبكة مقسمة إلى نطاقات أمنية؟', en: 'Is the network segmented into security zones?' },
+      { ar: 'هل تستخدمون جدران الحماية لحماية الشبكة؟', en: 'Are firewalls used to protect the network?' },
+      { ar: 'هل تؤمنون أجهزة الشبكة وتحدثونها؟', en: 'Are network devices secured and updated?' },
+      { ar: 'هل تراقبون حركة البيانات في الشبكة؟', en: 'Is network traffic monitored?' }
+    ]
+  },
+  {
+    id: 13, safeguards: 11,
+    ar: 'مراقبة الشبكة والدفاع عنها',
+    en: 'Network Monitoring and Defense',
+    whyAr: 'المراقبة المستمرة للشبكة تكشف التهديد مبكرا وتسرع الاستجابة له.',
+    whyEn: 'Continuous network monitoring enables early threat detection and rapid response.',
+    questions: [
+      { ar: 'هل تستخدمون أنظمة كشف التسلل؟', en: 'Are intrusion detection systems deployed?' },
+      { ar: 'هل تراقبون حركة الشبكة باستمرار؟', en: 'Is there continuous traffic monitoring?' },
+      { ar: 'هل تحللون البيانات المشفرة؟', en: 'Is encrypted data analyzed?' },
+      { ar: 'هل لديكم قدرة على الاستجابة السريعة للتهديدات؟', en: 'Is there rapid threat response capability?' }
+    ]
+  },
+  {
+    id: 14, safeguards: 9,
+    ar: 'التوعية الأمنية والتدريب على المهارات',
+    en: 'Security Awareness and Skills Training',
+    whyAr: 'الموظفون خط الدفاع الأول، وتدريبهم ضروري لمنع هجمات الهندسة الاجتماعية.',
+    whyEn: 'Employees are the first line of defense and their training is essential for preventing social engineering attacks.',
+    questions: [
+      { ar: 'هل تقدمون للموظفين تدريبا أمنيا دوريا؟', en: 'Is regular security training provided to employees?' },
+      { ar: 'هل تجرون محاكاة لهجمات الهندسة الاجتماعية؟', en: 'Are social engineering simulation exercises conducted?' },
+      { ar: 'هل يغطي التدريب التهديدات الحديثة؟', en: 'Does training cover current threats?' },
+      { ar: 'هل تقيسون أثر برامج التوعية؟', en: 'Is the effectiveness of awareness programs measured?' }
+    ]
+  },
+  {
+    id: 15, safeguards: 7,
+    ar: 'إدارة مقدمي الخدمات',
+    en: 'Service Provider Management',
+    whyAr: 'قد يأتي الخطر من مقدم خدمة خارجي، ولذلك يحتاج إلى إدارة خاصة.',
+    whyEn: 'External service providers may pose security risks and require special management.',
+    questions: [
+      { ar: 'هل تقيمون الوضع الأمني لمقدمي الخدمات؟', en: 'Is the security posture of service providers assessed?' },
+      { ar: 'هل في العقود بنود أمنية واضحة؟', en: 'Do contracts include clear security clauses?' },
+      { ar: 'هل تراقبون امتثال مقدمي الخدمات؟', en: 'Is service provider compliance monitored?' },
+      { ar: 'هل تراجعون صلاحيات وصول مقدمي الخدمات بانتظام؟', en: 'Is service provider access regularly reviewed?' }
+    ]
+  },
+  {
+    id: 16, safeguards: 14,
+    ar: 'أمن برمجيات التطبيقات',
+    en: 'Application Software Security',
+    whyAr: 'لا تخلو التطبيقات من الثغرات، فلا بد من تأمينها في كل مراحل تطويرها.',
+    whyEn: 'Applications contain security vulnerabilities and must be secured throughout their development lifecycle.',
+    questions: [
+      { ar: 'هل الأمن جزء من مراحل تطوير التطبيقات؟', en: 'Is security integrated into the application development process?' },
+      { ar: 'هل تفحصون أمن التطبيقات؟', en: 'Are security assessments conducted for applications?' },
+      { ar: 'هل يتدرب المطورون على الممارسات الآمنة؟', en: 'Are developers trained on secure coding practices?' },
+      { ar: 'هل تديرون المكتبات والمكونات الخارجية؟', en: 'Are third-party libraries and components managed?' }
+    ]
+  },
+  {
+    id: 17, safeguards: 9,
+    ar: 'إدارة الاستجابة للحوادث',
+    en: 'Incident Response Management',
+    whyAr: 'الاستجابة السريعة للحوادث تقلل الضرر وتعين على التعافي.',
+    whyEn: 'Rapid and effective incident response reduces damage and aids in recovery.',
+    questions: [
+      { ar: 'هل لديكم خطة موثقة للاستجابة للحوادث؟', en: 'Is there a documented incident response plan?' },
+      { ar: 'هل لديكم فريق مخصص للاستجابة للحوادث؟', en: 'Is there a dedicated incident response team?' },
+      { ar: 'هل تجرون تمارين دورية لاختبار الاستجابة؟', en: 'Are regular incident response exercises conducted?' },
+      { ar: 'هل توثقون الحوادث وتحللونها للتعلم منها؟', en: 'Are incidents documented and analyzed for lessons learned?' }
+    ]
+  },
+  {
+    id: 18, safeguards: 5,
+    ar: 'اختبار الاختراق',
+    en: 'Penetration Testing',
+    whyAr: 'اختبار الاختراق يكشف الثغرات الحقيقية ويبين هل تعمل الضوابط الأمنية فعلا.',
+    whyEn: 'Penetration testing reveals real vulnerabilities and helps verify the effectiveness of security controls.',
+    questions: [
+      { ar: 'هل تجرون اختبارات اختراق دورية؟', en: 'Are regular penetration tests conducted?' },
+      { ar: 'هل تغطي الاختبارات الأنظمة والشبكات كلها؟', en: 'Do tests cover all systems and networks?' },
+      { ar: 'هل تعالجون الثغرات المكتشفة؟', en: 'Are discovered vulnerabilities remediated?' },
+      { ar: 'هل تستعينون بجهات خارجية مستقلة؟', en: 'Are independent third parties engaged?' }
+    ]
+  }
+];
 
-        function updateTexts() {
-            const lang = appState.currentLanguage;
-            const t = translations[lang];
-            
-            // Update header
-            document.getElementById('headerTitle').textContent = t.headerTitle;
-            document.getElementById('headerSubtitle').textContent = t.headerSubtitle;
-            
-            // Update navigation
-            document.getElementById('navWelcome').textContent = t.navWelcome;
-            document.getElementById('navEntity').textContent = t.navEntity;
-            document.getElementById('navIG').textContent = t.navIG;
-            document.getElementById('navAssessment').textContent = t.navAssessment;
-            document.getElementById('navResults').textContent = t.navResults;
-            document.getElementById('navResources').textContent = t.navResources;
-            
-            // Update welcome section
-            document.getElementById('welcomeTitle').textContent = t.welcomeTitle;
-            document.getElementById('welcomeDesc').textContent = t.welcomeDesc;
-            document.getElementById('startBtn').textContent = t.startBtn;
-            document.getElementById('statControls').textContent = t.statControls;
-            document.getElementById('statSafeguards').textContent = t.statSafeguards;
-            document.getElementById('statGroups').textContent = t.statGroups;
-            document.getElementById('statVision').textContent = t.statVision;
-        }
+const state = { lang: 'ar', ig: null, current: 0, entity: {}, answers: null, results: null };
+let radar = null;
 
-        function updateLangToggleButton() {
-            const langToggle = document.getElementById('langToggle');
-            langToggle.textContent = appState.currentLanguage === 'ar' ? 'English' : 'عربي';
-        }
+const $ = (id) => document.getElementById(id);
+const say = (ar, en) => (state.lang === 'ar' ? ar : en);
+const nameOf = (control) => say(control.ar, control.en);
 
-        // Navigation Functions
-        function showSection(sectionId) {
-            // Hide all sections
-            const sections = document.querySelectorAll('.section');
-            sections.forEach(section => section.classList.remove('active'));
-            
-            // Show selected section
-            document.getElementById(sectionId).classList.add('active');
-            
-            // Update navigation active state
-            const navTabs = document.querySelectorAll('.nav-tab');
-            navTabs.forEach(tab => tab.classList.remove('active'));
-            
-            // Find and activate corresponding nav tab
-            const sectionToNavMap = {
-                'welcome': 'navWelcome',
-                'entity-info': 'navEntity',
-                'ig-selection': 'navIG',
-                'assessment': 'navAssessment',
-                'results': 'navResults',
-                'resources': 'navResources'
-            };
-            
-            if (sectionToNavMap[sectionId]) {
-                document.getElementById(sectionToNavMap[sectionId]).classList.add('active');
-            }
-            
-            appState.currentSection = sectionId;
-        }
+// 5 إجراءات, 11 إجراء
+function safeguards(n) {
+  return say(n < 11 ? `${n} إجراءات` : `${n} إجراء`, `${n} safeguards`);
+}
 
-        // Start Assessment Function
-        function startAssessment() {
-            showSection('entity-info');
-        }
+/* ---------- language ---------- */
+function toggleLanguage() {
+  if (state.answers) keepAnswers();
+  state.lang = state.lang === 'ar' ? 'en' : 'ar';
+  document.documentElement.lang = state.lang;
+  document.documentElement.dir = say('rtl', 'ltr');
+  document.title = say('التقييم الذاتي لضوابط CIS للجهات الحكومية في الكويت', 'CIS Controls self-assessment for government entities in Kuwait');
+  const toggle = $('langToggle');
+  toggle.textContent = say('English', 'العربية');
+  toggle.lang = say('en', 'ar');
+  document.querySelectorAll('option[data-ar]').forEach((o) => { o.textContent = o.dataset[state.lang]; });
+  showIndex();
+  if (state.answers) { listControls(); showControl(state.current); }
+  if (state.results) showResults();
+}
 
-        // Entity Form Handler
-        function initializeEntityForm() {
-            const form = document.getElementById('entityForm');
-            const dateField = document.getElementById('assessmentDate');
-            
-            // Set current date
-            const today = new Date().toISOString().split('T')[0];
-            dateField.value = today;
-            
-            form.addEventListener('submit', function(e) {
-                e.preventDefault();
-                
-                // Collect entity data
-                appState.entityData = {
-                    nameAr: document.getElementById('entityNameAr').value,
-                    nameEn: document.getElementById('entityNameEn').value,
-                    sector: document.getElementById('sector').value,
-                    size: document.getElementById('entitySize').value,
-                    contactName: document.getElementById('contactName').value,
-                    contactEmail: document.getElementById('contactEmail').value,
-                    assessmentDate: dateField.value
-                };
-                
-                // Move to IG selection
-                showSection('ig-selection');
-            });
-        }
+/* ---------- moving between the parts ---------- */
+function showSection(id) {
+  document.querySelectorAll('.section').forEach((s) => s.classList.toggle('active', s.id === id));
+  document.querySelectorAll('.tab').forEach((t) => {
+    if (t.dataset.go === id) t.setAttribute('aria-current', 'page'); else t.removeAttribute('aria-current');
+  });
+  scrollTo(0, 0);
+}
 
-        // Implementation Group Selection
-        function selectIG(igType) {
-            // Remove selection from all cards
-            const igCards = document.querySelectorAll('.ig-card');
-            igCards.forEach(card => card.classList.remove('selected'));
-            
-            // Add selection to clicked card
-            document.getElementById(igType + 'Card').classList.add('selected');
-            
-            appState.selectedIG = igType;
-            
-            // Enable continue button
-            document.getElementById('continueAssessmentBtn').disabled = false;
-        }
+function showIndex() {
+  $('indexList').innerHTML = cisControls.map((c) => `<li><span class="no">${c.id}</span><span>${nameOf(c)}</span><span class="count">${c.safeguards}</span></li>`).join('');
+}
 
-        function continueToAssessment() {
-            if (!appState.selectedIG) {
-                alert(appState.currentLanguage === 'ar' ? 
-                    'يرجى اختيار المجموعة التنفيذية المناسبة' : 
-                    'Please select the appropriate Implementation Group');
-                return;
-            }
-            
-            initializeAssessment();
-            showSection('assessment');
-        }
+/* ---------- the entity and its group ---------- */
+$('assessmentDate').value = new Date().toISOString().split('T')[0];
+$('entityForm').addEventListener('submit', (e) => {
+  e.preventDefault();
+  ['entityNameAr', 'entityNameEn', 'sector', 'entitySize', 'contactName', 'contactEmail', 'assessmentDate'].forEach((id) => { state.entity[id] = $(id).value; });
+  showSection('ig-selection');
+});
 
-        // Assessment Functions
-        function initializeAssessment() {
-            // Initialize assessment data structure
-            cisControls.forEach(control => {
-                appState.assessmentData[control.id] = {
-                    questions: {},
-                    notes: '',
-                    completed: false
-                };
-            });
-            
-            generateControlsList();
-            showControl(0);
-        }
+function selectIG(card) {
+  document.querySelectorAll('.group').forEach((g) => g.setAttribute('aria-pressed', String(g === card)));
+  state.ig = card.dataset.ig;
+  $('continueAssessmentBtn').disabled = false;
+}
 
-        function generateControlsList() {
-            const controlsList = document.getElementById('controlsList');
-            controlsList.innerHTML = '';
-            
-            cisControls.forEach((control, index) => {
-                const controlItem = document.createElement('div');
-                controlItem.className = 'control-item';
-                controlItem.id = `control-item-${index}`;
-                controlItem.onclick = () => showControl(index);
-                
-                const lang = appState.currentLanguage;
-                const controlName = lang === 'ar' ? control.nameAr : control.nameEn;
-                
-                controlItem.innerHTML = `
-                    <div style="font-weight: 600; margin-bottom: 4px;">${control.id}. ${controlName}</div>
-                    <div style="font-size: 11px; opacity: 0.8;">
-                        ${control.safeguards.total} ${lang === 'ar' ? 'ضمانة' : 'safeguards'}
-                    </div>
-                `;
-                
-                controlsList.appendChild(controlItem);
-            });
-        }
+function startAssessment() {
+  if (!state.answers) {
+    state.answers = {};
+    cisControls.forEach((c) => { state.answers[c.id] = { questions: {}, notes: '', completed: false }; });
+    $('assessmentEmpty').hidden = true;
+    $('assessmentBody').hidden = false;
+    listControls();
+    showControl(0);
+  }
+  showSection('assessment');
+}
 
-        function showControl(index) {
-            if (index < 0 || index >= cisControls.length) return;
-            
-            appState.currentControl = index;
-            const control = cisControls[index];
-            const lang = appState.currentLanguage;
-            
-            // Update sidebar selection
-            const controlItems = document.querySelectorAll('.control-item');
-            controlItems.forEach(item => item.classList.remove('active'));
-            document.getElementById(`control-item-${index}`).classList.add('active');
-            
-            // Generate control content
-            const controlContent = document.getElementById('controlContent');
-            controlContent.innerHTML = generateControlHTML(control, lang);
-            
-            // Load existing answers if any
-            loadControlAnswers(control.id);
-            
-            // Update navigation buttons
-            updateControlNavigation();
-            
-            // Update progress
-            updateProgress();
-        }
+/* ---------- the questions ---------- */
+function listControls() {
+  $('controlsList').innerHTML = cisControls.map((c, i) => `<button type="button" data-control="${i}" class="${state.answers[c.id].completed ? 'done' : ''}"><span class="no">${c.id}</span><span>${nameOf(c)}</span><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10.5l4 4 8-9"/></svg></button>`).join('');
+}
 
-        function generateControlHTML(control, lang) {
-            const controlName = lang === 'ar' ? control.nameAr : control.nameEn;
-            const whyCritical = lang === 'ar' ? control.whyCriticalAr : control.whyCriticalEn;
-            
-            let html = `
-                <div class="control-header">
-                    <h2 class="control-title">${control.id}. ${controlName}</h2>
-                    <div class="safeguard-badges">
-                        <span class="badge">الإجمالي: ${control.safeguards.total}</span>
-                        <span class="badge">IG1: ${control.safeguards.ig1}</span>
-                        <span class="badge">IG2: ${control.safeguards.ig2}</span>
-                        <span class="badge">IG3: ${control.safeguards.ig3}</span>
-                    </div>
-                </div>
-                
-                <div class="why-critical">
-                    <h4>${lang === 'ar' ? 'لماذا هذا الضابط حاسم؟' : 'Why is this Control Critical?'}</h4>
-                    <p>${whyCritical}</p>
-                </div>
-            `;
-            
-            // Add questions
-            control.questions.forEach((question, qIndex) => {
-                const questionText = lang === 'ar' ? question.textAr : question.textEn;
-                html += `
-                    <div class="question-group">
-                        <div class="question-title">${qIndex + 1}. ${questionText}</div>
-                        <div class="radio-options">
-                            <label class="radio-option">
-                                <input type="radio" name="q${control.id}_${qIndex}" value="100">
-                                <span>${lang === 'ar' ? 'مطبق بالكامل' : 'Fully Implemented'}</span>
-                            </label>
-                            <label class="radio-option">
-                                <input type="radio" name="q${control.id}_${qIndex}" value="50">
-                                <span>${lang === 'ar' ? 'مطبق جزئياً' : 'Partially Implemented'}</span>
-                            </label>
-                            <label class="radio-option">
-                                <input type="radio" name="q${control.id}_${qIndex}" value="0">
-                                <span>${lang === 'ar' ? 'غير مطبق' : 'Not Implemented'}</span>
-                            </label>
-                            <label class="radio-option">
-                                <input type="radio" name="q${control.id}_${qIndex}" value="na">
-                                <span>${lang === 'ar' ? 'غير قابل للتطبيق' : 'Not Applicable'}</span>
-                            </label>
-                        </div>
-                    </div>
-                `;
-            });
-            
-            // Add notes section
-            html += `
-                <div class="form-group mt-24">
-                    <label class="form-label">
-                        ${lang === 'ar' ? 'ملاحظات وتفاصيل إضافية' : 'Notes and Additional Details'}
-                    </label>
-                    <textarea class="notes-textarea" id="notes_${control.id}" 
-                        placeholder="${lang === 'ar' ? 'أدخل أي ملاحظات أو تفاصيل إضافية...' : 'Enter any notes or additional details...'}">
-                    </textarea>
-                </div>
-            `;
-            
-            return html;
-        }
+function showControl(i) {
+  if (i < 0 || i >= cisControls.length) return;
+  state.current = i;
+  const c = cisControls[i];
+  const saved = state.answers[c.id];
+  const choices = [['100', 'مطبق بالكامل', 'Fully in place'], ['50', 'مطبق جزئيا', 'Partly in place'], ['0', 'غير مطبق', 'Not in place'], ['na', 'لا ينطبق', 'Does not apply']];
+  const list = $('controlsList');
+  list.querySelectorAll('button').forEach((b, n) => { if (n === i) b.setAttribute('aria-current', 'true'); else b.removeAttribute('aria-current'); });
+  const row = list.children[i];
+  list.scrollTop = row.offsetTop - list.offsetTop - (list.clientHeight - row.offsetHeight) / 2;
+  $('controlContent').innerHTML = `
+    <h2>${c.id}. ${nameOf(c)}</h2>
+    <p class="meta">${safeguards(c.safeguards)} ${say('وقائية في هذا الضابط', 'in this control')}</p>
+    <p class="why">${say(c.whyAr, c.whyEn)}</p>
+    ${c.questions.map((question, n) => `<fieldset class="ask"><legend>${n + 1}. ${say(question.ar, question.en)}</legend><div class="answers">${choices.map(([value, ar, en]) => `<label><input type="radio" name="q${c.id}_${n}" value="${value}"${saved.questions[`q${c.id}_${n}`] === value ? ' checked' : ''}> ${say(ar, en)}</label>`).join('')}</div></fieldset>`).join('')}
+    <label class="notes-label" for="notes_${c.id}">${say('ملاحظات على الضابط', 'Notes on this control')}</label>
+    <textarea class="notes" id="notes_${c.id}"></textarea>`;
+  $(`notes_${c.id}`).value = saved.notes;
+  $('prevControlBtn').disabled = i === 0;
+  $('nextControlBtn').textContent = i === cisControls.length - 1 ? say('عرض النتائج', 'Show the results') : say('الضابط التالي', 'Next control');
+  $('savedNote').textContent = '';
+  showProgress();
+}
 
-        function loadControlAnswers(controlId) {
-            const assessmentData = appState.assessmentData[controlId];
-            if (!assessmentData) return;
-            
-            // Load radio button selections
-            Object.keys(assessmentData.questions).forEach(questionKey => {
-                const radioInputs = document.querySelectorAll(`input[name="${questionKey}"]`);
-                radioInputs.forEach(input => {
-                    if (input.value === assessmentData.questions[questionKey]) {
-                        input.checked = true;
-                    }
-                });
-            });
-            
-            // Load notes
-            const notesField = document.getElementById(`notes_${controlId}`);
-            if (notesField) {
-                notesField.value = assessmentData.notes || '';
-            }
-        }
+function keepAnswers() {
+  const c = cisControls[state.current];
+  const saved = state.answers[c.id];
+  c.questions.forEach((question, n) => {
+    const picked = document.querySelector(`input[name="q${c.id}_${n}"]:checked`);
+    if (picked) saved.questions[`q${c.id}_${n}`] = picked.value;
+  });
+  const notes = $(`notes_${c.id}`);
+  if (notes) saved.notes = notes.value;
+  saved.completed = Object.keys(saved.questions).length === c.questions.length;
+  const row = document.querySelector(`#controlsList [data-control="${state.current}"]`);
+  if (row) row.classList.toggle('done', saved.completed);
+}
 
-        function saveCurrentControlAnswers() {
-            const currentControlId = cisControls[appState.currentControl].id;
-            const assessmentData = appState.assessmentData[currentControlId];
-            
-            // Save radio button selections
-            const control = cisControls[appState.currentControl];
-            control.questions.forEach((question, qIndex) => {
-                const questionKey = `q${currentControlId}_${qIndex}`;
-                const selectedRadio = document.querySelector(`input[name="${questionKey}"]:checked`);
-                if (selectedRadio) {
-                    assessmentData.questions[questionKey] = selectedRadio.value;
-                }
-            });
-            
-            // Save notes
-            const notesField = document.getElementById(`notes_${currentControlId}`);
-            if (notesField) {
-                assessmentData.notes = notesField.value;
-            }
-            
-            // Check if control is completed
-            const totalQuestions = control.questions.length;
-            const answeredQuestions = Object.keys(assessmentData.questions).length;
-            assessmentData.completed = answeredQuestions === totalQuestions;
-            
-            // Update control item visual state
-            const controlItem = document.getElementById(`control-item-${appState.currentControl}`);
-            if (assessmentData.completed) {
-                controlItem.classList.add('completed');
-            } else {
-                controlItem.classList.remove('completed');
-            }
-        }
+function showProgress() {
+  const done = Object.values(state.answers).filter((a) => a.completed).length;
+  $('progressFill').style.transform = `scaleX(${done / cisControls.length})`;
+  $('progressText').textContent = say(`اكتمل ${done} من ${cisControls.length}`, `${done} of ${cisControls.length} done`);
+}
 
-        function updateControlNavigation() {
-            const prevBtn = document.getElementById('prevControlBtn');
-            const nextBtn = document.getElementById('nextControlBtn');
-            
-            prevBtn.disabled = appState.currentControl === 0;
-            nextBtn.textContent = appState.currentControl === cisControls.length - 1 ? 
-                (appState.currentLanguage === 'ar' ? 'عرض النتائج' : 'View Results') :
-                (appState.currentLanguage === 'ar' ? 'الضابط التالي' : 'Next Control');
-        }
+function nextControl() {
+  keepAnswers();
+  if (state.current < cisControls.length - 1) { showControl(state.current + 1); scrollTo(0, 0); return; }
+  state.results = true;
+  showResults();
+  showSection('results');
+}
 
-        function updateProgress() {
-            const completedControls = Object.values(appState.assessmentData)
-                .filter(data => data.completed).length;
-            const totalControls = cisControls.length;
-            const percentage = Math.round((completedControls / totalControls) * 100);
-            
-            document.getElementById('progressFill').style.width = percentage + '%';
-            document.getElementById('progressText').textContent = 
-                appState.currentLanguage === 'ar' ? 
-                `${completedControls} من ${totalControls} ضابط مكتمل` :
-                `${completedControls} of ${totalControls} controls completed`;
-        }
+/* ---------- the results ---------- */
+function calculate() {
+  let total = 0, questions = 0, completed = 0;
+  const scores = cisControls.map((c) => {
+    const saved = state.answers[c.id];
+    let sum = 0, counted = 0;
+    c.questions.forEach((question, n) => {
+      const answer = saved.questions[`q${c.id}_${n}`];
+      if (answer && answer !== 'na') { sum += parseInt(answer, 10); counted++; }
+    });
+    if (saved.completed) { completed++; total += sum; questions += counted; }
+    return { control: c, completed: saved.completed, score: counted ? Math.round(sum / counted) : 0 };
+  });
+  return { scores, completed, left: cisControls.length - completed, overall: questions ? Math.round(total / questions) : 0 };
+}
 
-        function previousControl() {
-            if (appState.currentControl > 0) {
-                saveCurrentControlAnswers();
-                showControl(appState.currentControl - 1);
-            }
-        }
+function maturity(score) {
+  if (score >= 91) return say('مستوى محسن', 'Optimized');
+  if (score >= 76) return say('مستوى مدار', 'Managed');
+  if (score >= 51) return say('مستوى محدد', 'Defined');
+  if (score >= 26) return say('مستوى قيد التطوير', 'Developing');
+  return say('مستوى أولي', 'Initial');
+}
 
-        function nextControl() {
-            saveCurrentControlAnswers();
-            
-            if (appState.currentControl < cisControls.length - 1) {
-                showControl(appState.currentControl + 1);
-            } else {
-                // All controls completed, show results
-                generateResults();
-                showSection('results');
-            }
-        }
+function showResults() {
+  const r = calculate();
+  $('resultsEmpty').hidden = true;
+  $('resultsBody').hidden = false;
+  $('overallScore').textContent = `${r.overall}%`;
+  $('maturityLevel').textContent = maturity(r.overall);
+  $('implementedCount').textContent = r.completed;
+  $('attentionCount').textContent = r.left;
 
-        function saveProgress() {
-            saveCurrentControlAnswers();
-            updateProgress();
-            
-            const message = appState.currentLanguage === 'ar' ? 
-                'تم حفظ التقدم بنجاح' : 'Progress saved successfully';
-            alert(message);
-        }
+  $('findingsTableBody').innerHTML = r.scores.map(({ control, score }) => {
+    const [cls, word] = score >= 75 ? ['p-low', say('منخفضة', 'Low')] : score >= 50 ? ['p-mid', say('متوسطة', 'Medium')] : ['p-high', say('عالية', 'High')];
+    return `<tr><th scope="row">${control.id}. ${nameOf(control)}</th><td><div class="bar"><span>${score}%</span><i style="--p:${score}%"></i></div></td><td class="${cls}">${word}</td></tr>`;
+  }).join('');
 
-        // Results Generation
-        function generateResults() {
-            const results = calculateResults();
-            appState.results = results;
-            
-            displayResultsSummary(results);
-            generateCharts(results);
-            generateFindingsTable(results);
-            generateRecommendations(results);
-        }
+  const first = r.scores.filter((s) => s.score < 50).sort((a, b) => a.score - b.score).slice(0, 5);
+  $('recommendationsContent').innerHTML = `
+    <h3>${say('ما تبدأ به', 'What to start with')}</h3>
+    <ul>${first.length ? first.map((s) => `<li>${nameOf(s.control)} (${s.score}%)</li>`).join('') : `<li>${say('كل الضوابط عند 50% أو أعلى، فلا أولوية عاجلة', 'Every control is at 50% or above, so nothing is urgent')}</li>`}</ul>
+    <h3>${say('في كل الأحوال', 'In any case')}</h3>
+    <ul>
+      <li>${say('راجع سياسات الأمن السيبراني وحدثها', 'Review and update the cybersecurity policies')}</li>
+      <li>${say('درب الموظفين على أحدث التهديدات', 'Train staff on the latest threats')}</li>
+      <li>${say('راقب الأنظمة باستمرار', 'Monitor the systems continuously')}</li>
+      <li>${say('قيم المخاطر دوريا', 'Assess the risks regularly')}</li>
+    </ul>`;
+  drawRadar(r);
+}
 
-        function calculateResults() {
-            let totalScore = 0;
-            let totalQuestions = 0;
-            let completedControls = 0;
-            let controlScores = [];
-            
-            cisControls.forEach(control => {
-                const assessmentData = appState.assessmentData[control.id];
-                let controlScore = 0;
-                let controlQuestions = 0;
-                
-                control.questions.forEach((question, qIndex) => {
-                    const questionKey = `q${control.id}_${qIndex}`;
-                    const answer = assessmentData.questions[questionKey];
-                    
-                    if (answer && answer !== 'na') {
-                        controlScore += parseInt(answer);
-                        controlQuestions++;
-                    }
-                });
-                
-                const controlPercentage = controlQuestions > 0 ? 
-                    Math.round((controlScore / (controlQuestions * 100)) * 100) : 0;
-                
-                controlScores.push({
-                    id: control.id,
-                    name: appState.currentLanguage === 'ar' ? control.nameAr : control.nameEn,
-                    score: controlPercentage,
-                    completed: assessmentData.completed
-                });
-                
-                if (assessmentData.completed) {
-                    completedControls++;
-                    totalScore += controlScore;
-                    totalQuestions += controlQuestions * 100;
-                }
-            });
-            
-            const overallScore = totalQuestions > 0 ? 
-                Math.round((totalScore / totalQuestions) * 100) : 0;
-            
-            return {
-                overallScore,
-                completedControls,
-                attentionNeeded: cisControls.length - completedControls,
-                controlScores,
-                maturityLevel: getMaturityLevel(overallScore)
-            };
-        }
+function drawRadar(r) {
+  if (!window.Chart) return;
+  if (radar) radar.destroy();
+  const css = getComputedStyle(document.documentElement);
+  const colour = (name) => css.getPropertyValue(name).trim();
+  Chart.defaults.font.family = colour('--font');
+  radar = new Chart($('radarChart').getContext('2d'), {
+    type: 'radar',
+    data: {
+      labels: r.scores.map((s) => s.control.id),
+      datasets: [{ label: say('النتيجة', 'Score'), data: r.scores.map((s) => s.score), backgroundColor: colour('--chart-fill'), borderColor: colour('--brand'), borderWidth: 2, pointBackgroundColor: colour('--brand'), pointRadius: 3 }]
+    },
+    options: {
+      locale: 'en',
+      responsive: true,
+      maintainAspectRatio: false,
+      plugins: { legend: { display: false }, tooltip: { callbacks: { title: (t) => nameOf(r.scores[t[0].dataIndex].control), label: (t) => `${t.raw}%` } } },
+      scales: { r: { min: 0, max: 100, ticks: { stepSize: 25, backdropColor: 'transparent' }, grid: { color: colour('--line') }, angleLines: { color: colour('--line') }, pointLabels: { font: { size: 14 } } } }
+    }
+  });
+}
 
-        function getMaturityLevel(score) {
-            if (score >= 91) return { ar: 'مستوى محسّن', en: 'Optimized Level' };
-            if (score >= 76) return { ar: 'مستوى مُدار', en: 'Managed Level' };
-            if (score >= 51) return { ar: 'مستوى محدد', en: 'Defined Level' };
-            if (score >= 26) return { ar: 'مستوى متطور', en: 'Developing Level' };
-            return { ar: 'مستوى أولي', en: 'Initial Level' };
-        }
+function exportExcel() {
+  if (!window.XLSX) return;
+  const rows = [[say('رقم الضابط', 'Control'), say('اسمه', 'Name'), say('النتيجة', 'Score'), say('الحالة', 'State')]]
+    .concat(calculate().scores.map((s) => [s.control.id, nameOf(s.control), `${s.score}%`, s.completed ? say('مكتمل', 'Complete') : say('غير مكتمل', 'Incomplete')]));
+  const book = XLSX.utils.book_new();
+  XLSX.utils.book_append_sheet(book, XLSX.utils.aoa_to_sheet(rows), say('نتائج التقييم', 'Assessment results'));
+  XLSX.writeFile(book, `CIS_Assessment_${state.entity.entityNameEn || 'Entity'}.xlsx`);
+}
 
-        function displayResultsSummary(results) {
-            const lang = appState.currentLanguage;
-            
-            document.getElementById('overallScore').textContent = results.overallScore + '%';
-            document.getElementById('maturityLevel').textContent = 
-                lang === 'ar' ? results.maturityLevel.ar : results.maturityLevel.en;
-            document.getElementById('implementedCount').textContent = results.completedControls;
-            document.getElementById('attentionCount').textContent = results.attentionNeeded;
-        }
+function emailResults() {
+  const r = calculate();
+  const subject = say('خلاصة تقييم ضوابط CIS', 'CIS Controls assessment summary');
+  const lines = [
+    say(`الجهة: ${state.entity.entityNameAr || ''}`, `Entity: ${state.entity.entityNameEn || ''}`),
+    say(`النتيجة العامة: ${r.overall}%`, `Overall score: ${r.overall}%`),
+    say(`الضوابط المكتملة: ${r.completed} من ${cisControls.length}`, `Controls completed: ${r.completed} of ${cisControls.length}`)
+  ];
+  open(`mailto:${encodeURIComponent(state.entity.contactEmail || '')}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(lines.join('\n'))}`);
+}
 
-        function generateCharts(results) {
-            generateRadarChart(results);
-            generateBarChart(results);
-        }
-
-        function generateRadarChart(results) {
-            const ctx = document.getElementById('radarChart').getContext('2d');
-            
-            const labels = results.controlScores.map(control => 
-                `${appState.currentLanguage === 'ar' ? 'ضابط' : 'Control'} ${control.id}`);
-            const data = results.controlScores.map(control => control.score);
-            
-            new Chart(ctx, {
-                type: 'radar',
-                data: {
-                    labels: labels,
-                    datasets: [{
-                        label: appState.currentLanguage === 'ar' ? 'مستوى الامتثال' : 'Compliance Level',
-                        data: data,
-                        backgroundColor: 'rgba(0, 51, 102, 0.2)',
-                        borderColor: 'rgba(0, 51, 102, 1)',
-                        pointBackgroundColor: 'rgba(212, 175, 55, 1)',
-                        pointBorderColor: 'rgba(212, 175, 55, 1)'
-                    }]
-                },
-                options: {
-                    responsive: true,
-                    maintainAspectRatio: false,
-                    scales: {
-                        r: {
-                            angleLines: {
-                                display: true
-                            },
-                            suggestedMin: 0,
-                            suggestedMax: 100
-                        }
-                    }
-                }
-            });
-        }
-
-        function generateBarChart(results) {
-            const ctx = document.getElementById('barChart').getContext('2d');
-            
-            // Calculate IG-specific scores
-            const igScores = calculateIGScores(results);
-            
-            new Chart(ctx, {
-                type: 'bar',
-                data: {
-                    labels: ['IG1', 'IG2', 'IG3'],
-                    datasets: [{
-                        label: appState.currentLanguage === 'ar' ? 'مستوى الامتثال %' : 'Compliance Level %',
-                        data: [igScores.ig1, igScores.ig2, igScores.ig3],
-                        backgroundColor: [
-                            'rgba(0, 51, 102, 0.8)',
-                            'rgba(212, 175, 55, 0.8)',
-                            'rgba(0, 51, 102, 0.6)'
-                        ],
-                        borderColor: [
-                            'rgba(0, 51, 102, 1)',
-                            'rgba(212, 175, 55, 1)',
-                            'rgba(0, 51, 102, 1)'
-                        ],
-                        borderWidth: 1
-                    }]
-                },
-                options: {
-                    responsive: true,
-                    maintainAspectRatio: false,
-                    scales: {
-                        y: {
-                            beginAtZero: true,
-                            max: 100
-                        }
-                    }
-                }
-            });
-        }
-
-        function calculateIGScores(results) {
-            // rough estimate, not per IG
-            return {
-                ig1: Math.max(0, results.overallScore - 10),
-                ig2: results.overallScore,
-                ig3: Math.min(100, results.overallScore + 5)
-            };
-        }
-
-        function generateFindingsTable(results) {
-            const tbody = document.getElementById('findingsTableBody');
-            tbody.innerHTML = '';
-            
-            results.controlScores.forEach(control => {
-                const row = document.createElement('tr');
-                
-                let status = 'status-low';
-                let priority = 'High';
-                if (control.score >= 75) {
-                    status = 'status-high';
-                    priority = 'Low';
-                } else if (control.score >= 50) {
-                    status = 'status-medium';
-                    priority = 'Medium';
-                }
-                
-                row.innerHTML = `
-                    <td>${control.name}</td>
-                    <td>${control.score}%</td>
-                    <td><span class="status-indicator ${status}"></span></td>
-                    <td>${appState.currentLanguage === 'ar' ? 
-                        (priority === 'High' ? 'عالي' : priority === 'Medium' ? 'متوسط' : 'منخفض') : priority}</td>
-                `;
-                
-                tbody.appendChild(row);
-            });
-        }
-
-        function generateRecommendations(results) {
-            const content = document.getElementById('recommendationsContent');
-            const lang = appState.currentLanguage;
-            
-            // Find top priority controls (lowest scores)
-            const lowScoreControls = results.controlScores
-                .filter(c => c.score < 50)
-                .sort((a, b) => a.score - b.score)
-                .slice(0, 5);
-            
-            let html = `<h4>${lang === 'ar' ? 'أولويات التحسين' : 'Improvement Priorities'}</h4><ul>`;
-            
-            if (lowScoreControls.length === 0) {
-                html += `<li>${lang === 'ar' ? 'أداء ممتاز! لا توجد أولويات عاجلة.' : 'Excellent performance! No urgent priorities.'}</li>`;
-            } else {
-                lowScoreControls.forEach(control => {
-                    html += `<li>${lang === 'ar' ? 'تحسين' : 'Improve'} ${control.name} (${control.score}%)</li>`;
-                });
-            }
-            
-            html += `</ul>`;
-            
-            // Add general recommendations
-            html += `<h4>${lang === 'ar' ? 'التوصيات العامة' : 'General Recommendations'}</h4>`;
-            html += `<ul>`;
-            html += `<li>${lang === 'ar' ? 'راجع وحدث سياسات الأمن السيبراني' : 'Review and update cybersecurity policies'}</li>`;
-            html += `<li>${lang === 'ar' ? 'قم بتدريب الموظفين على أحدث التهديدات' : 'Train staff on latest threats'}</li>`;
-            html += `<li>${lang === 'ar' ? 'تنفيذ مراقبة مستمرة للأنظمة' : 'Implement continuous system monitoring'}</li>`;
-            html += `<li>${lang === 'ar' ? 'إجراء تقييمات دورية للمخاطر' : 'Conduct regular risk assessments'}</li>`;
-            html += `</ul>`;
-            
-            content.innerHTML = html;
-        }
-
-        // Export Functions
-        function exportPDF() {
-            alert(appState.currentLanguage === 'ar' ? 
-                'جاري إنشاء تقرير PDF...' : 'Generating PDF report...');
-            // Note: Full PDF generation would require more complex implementation
-        }
-
-        function exportExcel() {
-            const wb = XLSX.utils.book_new();
-            const wsData = [];
-            
-            // Add headers
-            wsData.push(['Control ID', 'Control Name', 'Score', 'Status']);
-            
-            // Add data
-            appState.results.controlScores.forEach(control => {
-                wsData.push([
-                    control.id,
-                    control.name,
-                    control.score + '%',
-                    control.completed ? 'Completed' : 'Incomplete'
-                ]);
-            });
-            
-            const ws = XLSX.utils.aoa_to_sheet(wsData);
-            XLSX.utils.book_append_sheet(wb, ws, 'CIS Assessment Results');
-            
-            XLSX.writeFile(wb, `CIS_Assessment_${appState.entityData.nameEn || 'Entity'}.xlsx`);
-        }
-
-        function emailResults() {
-            const email = appState.entityData.contactEmail || 'Site@hotmail.com';
-            const subject = encodeURIComponent('CIS Controls Assessment Results');
-            const body = encodeURIComponent(
-                `Assessment completed for ${appState.entityData.nameEn || 'Entity'}\n` +
-                `Overall Score: ${appState.results.overallScore}%\n` +
-                `Completed Controls: ${appState.results.completedControls}/${cisControls.length}`
-            );
-            
-            window.open(`mailto:${email}?subject=${subject}&body=${body}`);
-        }
-
-        function printResults() {
-            window.print();
-        }
-
-        // Initialize Application
-        document.addEventListener('DOMContentLoaded', function() {
-            // Set initial language
-            document.body.setAttribute('data-lang', 'ar');
-            document.documentElement.setAttribute('lang', 'ar');
-            document.documentElement.setAttribute('dir', 'rtl');
-            
-            // Initialize texts
-            updateTexts();
-            updateLangToggleButton();
-            
-            // Initialize entity form
-            initializeEntityForm();
-            
-            // Show welcome section
-            showSection('welcome');
-        });
-    </script>
+/* ---------- wiring ---------- */
+document.addEventListener('click', (e) => {
+  const go = e.target.closest('[data-go]');
+  if (go) { if (state.answers) keepAnswers(); showSection(go.dataset.go); return; }
+  const group = e.target.closest('[data-ig]');
+  if (group) { selectIG(group); return; }
+  const control = e.target.closest('[data-control]');
+  if (control) { keepAnswers(); showControl(Number(control.dataset.control)); }
+});
+$('langToggle').addEventListener('click', toggleLanguage);
+$('continueAssessmentBtn').addEventListener('click', startAssessment);
+$('nextControlBtn').addEventListener('click', nextControl);
+$('prevControlBtn').addEventListener('click', () => { keepAnswers(); showControl(state.current - 1); scrollTo(0, 0); });
+$('saveProgressBtn').addEventListener('click', () => { keepAnswers(); showProgress(); $('savedNote').textContent = say('حفظت الإجابات، وتبقى إلى أن تغلق الصفحة', 'Saved. The answers stay until you close the page'); });
+$('exportExcelBtn').addEventListener('click', exportExcel);
+$('emailResultsBtn').addEventListener('click', emailResults);
+$('printResultsBtn').addEventListener('click', () => print());
+showIndex();
+</script>
+<!-- guide -->
+<dialog class="sq sq-notice" id="sq-notice" aria-labelledby="sq-nh" aria-describedby="sq-np">
+  <div class="sq-in">
+    <img src="about/mark.svg" width="52" height="52" alt="">
+    <h2 id="sq-nh"><span data-l="ar" lang="ar" dir="rtl">تنويه</span><span data-l="en" lang="en" dir="ltr">Disclaimer</span></h2>
+    <p id="sq-np"><span data-l="ar" lang="ar" dir="rtl">هذه الأداة عمل مستقل لعلي العنزي ولا تمثل مركز أمن الإنترنت (CIS) ولا أي جهة حكومية، ونتيجتها تقييم ذاتي للاسترشاد لا يغني عن تدقيق مستقل، فلا تكتب فيها معلومات سرية.</span><span data-l="en" lang="en" dir="ltr">This tool is independent work by Ali AlEnezi. It does not represent the Center for Internet Security (CIS) or any government entity. Its result is a self-assessment for guidance and does not replace an independent audit. Do not enter classified information.</span></p>
+    <div class="sq-go">
+      <button type="button" class="sq-btn" data-enter autofocus><span data-l="ar" lang="ar" dir="rtl">ابدأ الاستخدام</span><span data-l="en" lang="en" dir="ltr">Continue</span></button>
+      <button type="button" class="sq-text" data-tour><span data-l="ar" lang="ar" dir="rtl">جولة في الأداة</span><span data-l="en" lang="en" dir="ltr">Take the tour</span></button>
+    </div>
+  </div>
+</dialog>
+<dialog class="sq sq-tour" id="sq-tour" aria-label="جولة في الأداة | A tour of the tool">
+  <div class="sq-ring" aria-hidden="true"></div>
+  <div class="sq-card">
+    <p class="sq-n"></p>
+    <div aria-live="polite">
+      <div class="sq-step" data-at="#startBtn" hidden><h2><span data-l="ar" lang="ar" dir="rtl">البداية</span><span data-l="en" lang="en" dir="ltr">Start here</span></h2><p><span data-l="ar" lang="ar" dir="rtl">تدخل بيانات الجهة، ثم تختار مجموعة التطبيق، ثم تجيب عن الأسئلة.</span><span data-l="en" lang="en" dir="ltr">You enter the entity, choose an implementation group and then answer the questions.</span></p></div>
+      <div class="sq-step" data-at="#controlsIndex" hidden><h2><span data-l="ar" lang="ar" dir="rtl">الضوابط</span><span data-l="en" lang="en" dir="ltr">The controls</span></h2><p><span data-l="ar" lang="ar" dir="rtl">هذه الضوابط التي ستسأل عنها، وأمام كل ضابط عدد إجراءاته الوقائية.</span><span data-l="en" lang="en" dir="ltr">These are the controls you will be asked about, each with the number of its safeguards.</span></p></div>
+      <div class="sq-step" data-at="#way" hidden><h2><span data-l="ar" lang="ar" dir="rtl">خطوات التقييم</span><span data-l="en" lang="en" dir="ltr">The four steps</span></h2><p><span data-l="ar" lang="ar" dir="rtl">أربع خطوات بالترتيب، وتنتقل بينها متى شئت من القائمة في الأعلى.</span><span data-l="en" lang="en" dir="ltr">Four steps in order. You can move between them at any time from the menu at the top.</span></p></div>
+      <div class="sq-step" data-at="#navResults" hidden><h2><span data-l="ar" lang="ar" dir="rtl">النتائج</span><span data-l="en" lang="en" dir="ltr">The results</span></h2><p><span data-l="ar" lang="ar" dir="rtl">بعد آخر ضابط تجد هنا نسبة كل ضابط وما تبدأ به، ثم تصدرها إلى Excel أو تطبعها.</span><span data-l="en" lang="en" dir="ltr">After the last control you find every score here and what to start with, to export to Excel or print.</span></p></div>
+      <div class="sq-step" data-at="#navResources" hidden><h2><span data-l="ar" lang="ar" dir="rtl">المصادر</span><span data-l="en" lang="en" dir="ltr">The sources</span></h2><p><span data-l="ar" lang="ar" dir="rtl">هنا وثائق الضوابط والبحث المنشور وورقة العمل العربية.</span><span data-l="en" lang="en" dir="ltr">The documents of the controls, the published paper and the Arabic worksheet are here.</span></p></div>
+    </div>
+    <div class="sq-go">
+      <button type="button" class="sq-btn" data-next><span class="more"><span data-l="ar" lang="ar" dir="rtl">التالي</span><span data-l="en" lang="en" dir="ltr">Next</span></span><span class="last"><span data-l="ar" lang="ar" dir="rtl">إنهاء</span><span data-l="en" lang="en" dir="ltr">Done</span></span></button>
+      <button type="button" class="sq-text" data-back><span data-l="ar" lang="ar" dir="rtl">السابق</span><span data-l="en" lang="en" dir="ltr">Back</span></button>
+      <button type="button" class="sq-text" data-end><span data-l="ar" lang="ar" dir="rtl">إنهاء الجولة</span><span data-l="en" lang="en" dir="ltr">End the tour</span></button>
+    </div>
+  </div>
+</dialog>
+<script src="about/guide.js" data-key="cis-kuwait-assessment-notice" defer></script>
+<!-- /guide -->
 </body>
 </html>
