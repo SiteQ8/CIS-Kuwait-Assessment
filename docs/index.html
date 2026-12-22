@@ -154,7 +154,8 @@ html[lang='en'] .progress .fill { transform-origin: left; }
 .score .big { font-size: 4rem; font-weight: 600; line-height: 1.1; color: var(--brand); }
 .score .level { font-size: 1.125rem; font-weight: 600; }
 .score dl { display: grid; gap: 12px; }
-.score dl div { display: flex; justify-content: space-between; gap: 24px; padding-top: 12px; border-top: 1px solid var(--line); }
+.score dl div { display: flex; justify-content: space-between; gap: 24px; }
+.score dl div + div { padding-top: 12px; border-top: 1px solid var(--line); }
 .score dd { font-weight: 600; }
 .pair { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 32px; margin-top: 32px; align-items: start; }
 .panel { padding: 28px; border: 1px solid var(--line); background: var(--sheet); }
@@ -174,6 +175,7 @@ html[lang='en'] .progress .fill { transform-origin: left; }
 .p-high { color: var(--high); font-weight: 600; }
 .p-mid { color: var(--mid); font-weight: 600; }
 .p-low { color: var(--low); font-weight: 600; }
+.scores .none { color: var(--soft); }
 
 /* ---------- sources and footer ---------- */
 .sources { margin-top: 24px; border-top: 1px solid var(--line); }
@@ -226,9 +228,9 @@ html[lang='en'] .progress .fill { transform-origin: left; }
   .scores tr, .panel, .score { break-inside: avoid; }
 }
 </style>
-<link rel="stylesheet" href="about/guide.css">
 <meta property="og:image" content="https://siteq8.github.io/CIS-Kuwait-Assessment/about/share.jpg">
 <meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="about/guide.css">
 </head>
 <body>
 <header class="header">
@@ -283,7 +285,7 @@ html[lang='en'] .progress .fill { transform-origin: left; }
           <li><span class="no">1</span><b><span class="ar" lang="ar">بيانات الجهة</span><span class="en" lang="en">The entity</span></b><p><span class="ar" lang="ar">اسمها وقطاعها وحجمها والشخص المسؤول عن التقييم.</span><span class="en" lang="en">Its name, sector and size, and the person in charge of the assessment.</span></p></li>
           <li><span class="no">2</span><b><span class="ar" lang="ar">مجموعة التطبيق</span><span class="en" lang="en">The implementation group</span></b><p><span class="ar" lang="ar">تختار الأقرب إلى جهتك للاسترشاد، والأسئلة واحدة في المجموعات الثلاث.</span><span class="en" lang="en">Pick the closest to your entity as a guide. The questions are the same for all three.</span></p></li>
           <li><span class="no">3</span><b><span class="ar" lang="ar">الأسئلة</span><span class="en" lang="en">The questions</span></b><p><span class="ar" lang="ar">أربعة لكل ضابط، ومكان لملاحظاتك عليه.</span><span class="en" lang="en">Four for each control, with room for your notes on it.</span></p></li>
-          <li><span class="no">4</span><b><span class="ar" lang="ar">النتائج</span><span class="en" lang="en">The results</span></b><p><span class="ar" lang="ar">نسبة كل ضابط وأولويته ومستوى النضج العام، تصدر إلى Excel أو تطبع.</span><span class="en" lang="en">A score and a priority for each control and an overall maturity level, exported to Excel or printed.</span></p></li>
+          <li><span class="no">4</span><b><span class="ar" lang="ar">النتائج</span><span class="en" lang="en">The results</span></b><p><span class="ar" lang="ar">نسبة كل ضابط وأولويته ومستوى النضج العام، وتصدرها إلى Excel أو تطبعها.</span><span class="en" lang="en">A score and a priority for each control and an overall maturity level, to export to Excel or print.</span></p></li>
         </ol>
       </div>
 
@@ -320,7 +322,7 @@ html[lang='en'] .progress .fill { transform-origin: left; }
           </select></div>
         <div class="field"><label for="contactName"><span class="ar" lang="ar">الشخص المسؤول</span><span class="en" lang="en">Person in charge</span></label><input type="text" id="contactName" required></div>
         <div class="field"><label for="contactEmail"><span class="ar" lang="ar">البريد الإلكتروني</span><span class="en" lang="en">Email</span></label><input type="email" id="contactEmail" dir="ltr" required></div>
-        <div class="field"><label for="assessmentDate"><span class="ar" lang="ar">تاريخ التقييم</span><span class="en" lang="en">Date of the assessment</span></label><input type="date" id="assessmentDate" readonly></div>
+        <div class="field"><label for="assessmentDate"><span class="ar" lang="ar">تاريخ التقييم</span><span class="en" lang="en">Date of the assessment</span></label><input type="text" id="assessmentDate" readonly></div>
         <div class="actions"><button type="submit" class="btn main-action" id="saveEntityBtn"><span class="ar" lang="ar">التالي</span><span class="en" lang="en">Next</span></button></div>
       </form>
     </section>
@@ -447,7 +449,7 @@ const cisControls = [
     ar: 'جرد أصول المؤسسة ومراقبتها',
     en: 'Inventory and Control of Enterprise Assets',
     whyAr: 'لا يمكن حماية ما لا نعرفه، وجرد الأصول هو الأساس الذي تقوم عليه الضوابط الأخرى كلها.',
-    whyEn: 'You cannot protect what you do not know exists. Asset inventory is the foundation for all other security controls.',
+    whyEn: 'You cannot protect what you do not know you have. Every other control rests on this inventory.',
     questions: [
       { ar: 'هل لديكم جرد دقيق ومحدث بكل الأجهزة على الشبكة؟', en: 'Do you maintain an accurate, up-to-date inventory of all devices on the network?' },
       { ar: 'هل يحدث الجرد تلقائيا عند إضافة جهاز جديد؟', en: 'Is the asset inventory automatically updated when new devices are added?' },
@@ -460,11 +462,11 @@ const cisControls = [
     ar: 'جرد الأصول البرمجية ومراقبتها',
     en: 'Inventory and Control of Software Assets',
     whyAr: 'البرمجيات غير المصرح بها خطر أمني كبير، فقد تحمل ثغرات أو برمجيات خبيثة.',
-    whyEn: 'Unauthorized software poses significant security risks and may contain vulnerabilities or malware.',
+    whyEn: 'Software nobody approved is a serious risk, because it can carry vulnerabilities or malware.',
     questions: [
       { ar: 'هل لديكم قائمة محدثة بكل البرمجيات المثبتة على الأنظمة؟', en: 'Do you maintain an updated list of all software installed on systems?' },
       { ar: 'هل تمنعون تثبيت البرمجيات غير المصرح بها؟', en: 'Is the installation of unauthorized software blocked?' },
-      { ar: 'هل تفحصون البرمجيات للتأكد من خلوها من البرمجيات الخبيثة؟', en: 'Are software applications scanned for malware?' },
+      { ar: 'هل تفحصون البرامج بحثا عن البرمجيات الخبيثة؟', en: 'Are software applications scanned for malware?' },
       { ar: 'هل تحدثون سجل البرمجيات بانتظام؟', en: 'Is the software inventory updated regularly?' }
     ]
   },
@@ -473,7 +475,7 @@ const cisControls = [
     ar: 'حماية البيانات',
     en: 'Data Protection',
     whyAr: 'البيانات أهم أصول المؤسسة، وحمايتها أساس الخصوصية والامتثال.',
-    whyEn: 'Data is the most valuable asset and protecting it is essential for privacy and compliance.',
+    whyEn: 'Data is the most valuable thing an entity holds, and privacy and compliance rest on protecting it.',
     questions: [
       { ar: 'هل تصنفون البيانات حسب مستوى حساسيتها؟', en: 'Is data classified by sensitivity level?' },
       { ar: 'هل تشفرون البيانات الحساسة أثناء التخزين والنقل؟', en: 'Is sensitive data encrypted during storage and transmission?' },
@@ -485,8 +487,8 @@ const cisControls = [
     id: 4, safeguards: 12,
     ar: 'التهيئة الآمنة للأصول والبرمجيات',
     en: 'Secure Configuration of Enterprise Assets and Software',
-    whyAr: 'الإعدادات الافتراضية للأنظمة غير آمنة في الغالب، ولا بد من تعديلها لضمان الحماية.',
-    whyEn: 'Default system configurations are often insecure and require modification to ensure protection.',
+    whyAr: 'الإعدادات الافتراضية للأنظمة غير آمنة في الغالب، ولا بد من تعديلها.',
+    whyEn: 'Default settings are rarely secure, so they have to be changed.',
     questions: [
       { ar: 'هل لديكم معايير موثقة للتهيئة الآمنة للأنظمة؟', en: 'Are there documented secure configuration standards for systems?' },
       { ar: 'هل تعطلون الخدمات والبروتوكولات غير الضرورية؟', en: 'Are unnecessary services and protocols disabled?' },
@@ -498,12 +500,12 @@ const cisControls = [
     id: 5, safeguards: 6,
     ar: 'إدارة الحسابات',
     en: 'Account Management',
-    whyAr: 'إدارة الحساب من إنشائه إلى إلغائه تمنع الوصول غير المصرح به وتقلل المخاطر.',
-    whyEn: 'Proper account lifecycle management prevents unauthorized access and reduces risks.',
+    whyAr: 'إدارة الحساب من إنشائه إلى إلغائه تمنع دخول من لم تعد له صلاحية.',
+    whyEn: 'Managing an account from the day it is opened to the day it is closed keeps out people who should no longer have access.',
     questions: [
       { ar: 'هل تعطلون حسابات الموظفين المغادرين فورا؟', en: 'Are departing employee accounts disabled immediately?' },
       { ar: 'هل تراجعون صلاحيات الحسابات دوريا؟', en: 'Are account privileges reviewed periodically?' },
-      { ar: 'هل لديكم سياسات قوية لكلمات المرور؟', en: 'Are there strong password policies in place?' },
+      { ar: 'هل لديكم سياسة تلزم بكلمات مرور قوية؟', en: 'Is there a policy that enforces strong passwords?' },
       { ar: 'هل ترصدون محاولات الوصول المشبوهة؟', en: 'Are suspicious access attempts monitored?' }
     ]
   },
@@ -511,8 +513,8 @@ const cisControls = [
     id: 6, safeguards: 8,
     ar: 'إدارة التحكم في الوصول',
     en: 'Access Control Management',
-    whyAr: 'التحكم في الوصول يضمن ألا يحصل المستخدم إلا على الصلاحيات اللازمة لعمله.',
-    whyEn: 'Access control ensures users only have the necessary permissions to perform their duties.',
+    whyAr: 'لا يحتاج المستخدم إلا إلى الصلاحيات اللازمة لعمله، وما زاد عليها باب للخطر.',
+    whyEn: 'Each user should have only the permissions the job needs.',
     questions: [
       { ar: 'هل تطبقون مبدأ الحد الأدنى من الصلاحيات؟', en: 'Is the principle of least privilege applied?' },
       { ar: 'هل تستخدمون المصادقة متعددة العوامل؟', en: 'Is multi-factor authentication used?' },
@@ -524,8 +526,8 @@ const cisControls = [
     id: 7, safeguards: 7,
     ar: 'الإدارة المستمرة للثغرات',
     en: 'Continuous Vulnerability Management',
-    whyAr: 'سرعة اكتشاف الثغرات ومعالجتها تمنع المهاجمين من استغلالها.',
-    whyEn: 'Rapidly identifying and addressing security vulnerabilities prevents their exploitation by attackers.',
+    whyAr: 'كلما اكتشفت الثغرة وعولجت أسرع، ضاق الوقت أمام من يريد استغلالها.',
+    whyEn: 'The sooner a vulnerability is found and fixed, the less time an attacker has to use it.',
     questions: [
       { ar: 'هل تفحصون الأنظمة دوريا بحثا عن الثغرات؟', en: 'Are regular vulnerability scans conducted?' },
       { ar: 'هل ترتبون معالجة الثغرات حسب خطورتها؟', en: 'Are vulnerabilities prioritized for remediation based on risk?' },
@@ -537,8 +539,8 @@ const cisControls = [
     id: 8, safeguards: 12,
     ar: 'إدارة سجلات التدقيق',
     en: 'Audit Log Management',
-    whyAr: 'سجلات التدقيق ضرورية لكشف النشاط المشبوه والاستجابة للحوادث.',
-    whyEn: 'Audit logs are essential for detecting suspicious activities and responding to security incidents.',
+    whyAr: 'بلا سجلات يمر النشاط المشبوه دون أن يراه أحد، ولا يعرف كيف وقعت الحادثة.',
+    whyEn: 'Without logs suspicious activity goes unseen, and nobody can tell how an incident happened.',
     questions: [
       { ar: 'هل تسجيل الأحداث مفعل على كل الأنظمة الحرجة؟', en: 'Is event logging enabled on all critical systems?' },
       { ar: 'هل سجلات التدقيق محمية من التلاعب؟', en: 'Are audit logs protected from tampering?' },
@@ -551,7 +553,7 @@ const cisControls = [
     ar: 'حماية البريد الإلكتروني ومتصفح الويب',
     en: 'Email and Web Browser Protections',
     whyAr: 'البريد الإلكتروني والتصفح أكثر مداخل الهجمات السيبرانية شيوعا.',
-    whyEn: 'Email and web browsing are the most common attack vectors for cyber threats.',
+    whyEn: 'Email and the browser are the ways in that attackers use most.',
     questions: [
       { ar: 'هل يمر البريد الإلكتروني بمرشح يمنع البرمجيات الخبيثة؟', en: 'Is email filtered for malware protection?' },
       { ar: 'هل تحجبون الروابط والمرفقات الخبيثة؟', en: 'Are malicious links and attachments blocked?' },
@@ -564,12 +566,12 @@ const cisControls = [
     ar: 'الحماية من البرمجيات الخبيثة',
     en: 'Malware Defenses',
     whyAr: 'البرمجيات الخبيثة تهديد مستمر يحتاج إلى أكثر من طبقة دفاع.',
-    whyEn: 'Malware poses a persistent threat and requires multi-layered defenses.',
+    whyEn: 'Malware is a constant threat, and one layer of defense is not enough for it.',
     questions: [
       { ar: 'هل تستخدمون برامج محدثة لمكافحة الفيروسات؟', en: 'Are updated antivirus solutions deployed?' },
       { ar: 'هل تفحصون الملفات قبل فتحها أو تشغيلها؟', en: 'Are files scanned before opening or execution?' },
-      { ar: 'هل تستخدمون أدوات متقدمة لكشف التهديدات؟', en: 'Are advanced threat detection tools used?' },
-      { ar: 'هل تمنعون تشغيل البرمجيات من مواقع محددة؟', en: 'Is software execution blocked in specific locations?' }
+      { ar: 'هل تستخدمون أدوات تكشف البرمجيات الخبيثة من سلوكها؟', en: 'Are tools used that detect malware by its behavior?' },
+      { ar: 'هل تمنعون تشغيل البرامج من مجلدات التنزيل والأقراص الخارجية؟', en: 'Is running software from download folders and removable media blocked?' }
     ]
   },
   {
@@ -577,7 +579,7 @@ const cisControls = [
     ar: 'استعادة البيانات',
     en: 'Data Recovery',
     whyAr: 'القدرة على استعادة البيانات شرط لاستمرار العمل بعد الحوادث الأمنية.',
-    whyEn: 'The ability to recover data is essential for business continuity after security incidents.',
+    whyEn: 'Work resumes after an incident only if the data can be restored.',
     questions: [
       { ar: 'هل تأخذون نسخا احتياطية منتظمة للبيانات؟', en: 'Are regular data backups performed?' },
       { ar: 'هل تحفظون النسخ الاحتياطية في مواقع منفصلة؟', en: 'Are backups stored in separate locations?' },
@@ -589,13 +591,13 @@ const cisControls = [
     id: 12, safeguards: 8,
     ar: 'إدارة البنية التحتية للشبكة',
     en: 'Network Infrastructure Management',
-    whyAr: 'الشبكة عصب المؤسسة، وتأمينها ضروري لحماية أصولها كلها.',
-    whyEn: 'The network is the backbone of the organization and securing it is essential for protecting all assets.',
+    whyAr: 'أصول المؤسسة كلها تعمل على الشبكة، فإذا ضعفت الشبكة انكشفت كلها.',
+    whyEn: 'Everything an entity owns works over its network, so a weak network exposes all of it.',
     questions: [
       { ar: 'هل الشبكة مقسمة إلى نطاقات أمنية؟', en: 'Is the network segmented into security zones?' },
       { ar: 'هل تستخدمون جدران الحماية لحماية الشبكة؟', en: 'Are firewalls used to protect the network?' },
       { ar: 'هل تؤمنون أجهزة الشبكة وتحدثونها؟', en: 'Are network devices secured and updated?' },
-      { ar: 'هل تراقبون حركة البيانات في الشبكة؟', en: 'Is network traffic monitored?' }
+      { ar: 'هل لديكم مخطط محدث للشبكة؟', en: 'Is there an up-to-date diagram of the network?' }
     ]
   },
   {
@@ -603,11 +605,11 @@ const cisControls = [
     ar: 'مراقبة الشبكة والدفاع عنها',
     en: 'Network Monitoring and Defense',
     whyAr: 'المراقبة المستمرة للشبكة تكشف التهديد مبكرا وتسرع الاستجابة له.',
-    whyEn: 'Continuous network monitoring enables early threat detection and rapid response.',
+    whyEn: 'Watching the network at all times shows a threat early, while there is still time to respond.',
     questions: [
       { ar: 'هل تستخدمون أنظمة كشف التسلل؟', en: 'Are intrusion detection systems deployed?' },
       { ar: 'هل تراقبون حركة الشبكة باستمرار؟', en: 'Is there continuous traffic monitoring?' },
-      { ar: 'هل تحللون البيانات المشفرة؟', en: 'Is encrypted data analyzed?' },
+      { ar: 'هل تفحصون الحركة المشفرة في الشبكة؟', en: 'Is encrypted traffic inspected?' },
       { ar: 'هل لديكم قدرة على الاستجابة السريعة للتهديدات؟', en: 'Is there rapid threat response capability?' }
     ]
   },
@@ -615,8 +617,8 @@ const cisControls = [
     id: 14, safeguards: 9,
     ar: 'التوعية الأمنية والتدريب على المهارات',
     en: 'Security Awareness and Skills Training',
-    whyAr: 'الموظفون خط الدفاع الأول، وتدريبهم ضروري لمنع هجمات الهندسة الاجتماعية.',
-    whyEn: 'Employees are the first line of defense and their training is essential for preventing social engineering attacks.',
+    whyAr: 'الهندسة الاجتماعية تستهدف الموظف لا الجهاز، ولذلك يحتاج الموظف إلى تدريب.',
+    whyEn: 'Social engineering aims at the employee, not the device, so the employee needs training.',
     questions: [
       { ar: 'هل تقدمون للموظفين تدريبا أمنيا دوريا؟', en: 'Is regular security training provided to employees?' },
       { ar: 'هل تجرون محاكاة لهجمات الهندسة الاجتماعية؟', en: 'Are social engineering simulation exercises conducted?' },
@@ -629,7 +631,7 @@ const cisControls = [
     ar: 'إدارة مقدمي الخدمات',
     en: 'Service Provider Management',
     whyAr: 'قد يأتي الخطر من مقدم خدمة خارجي، ولذلك يحتاج إلى إدارة خاصة.',
-    whyEn: 'External service providers may pose security risks and require special management.',
+    whyEn: 'Risk can come in through an outside provider, so providers need managing of their own.',
     questions: [
       { ar: 'هل تقيمون الوضع الأمني لمقدمي الخدمات؟', en: 'Is the security posture of service providers assessed?' },
       { ar: 'هل في العقود بنود أمنية واضحة؟', en: 'Do contracts include clear security clauses?' },
@@ -642,12 +644,12 @@ const cisControls = [
     ar: 'أمن برمجيات التطبيقات',
     en: 'Application Software Security',
     whyAr: 'لا تخلو التطبيقات من الثغرات، فلا بد من تأمينها في كل مراحل تطويرها.',
-    whyEn: 'Applications contain security vulnerabilities and must be secured throughout their development lifecycle.',
+    whyEn: 'No application is free of vulnerabilities, so security belongs in every stage of building one.',
     questions: [
       { ar: 'هل الأمن جزء من مراحل تطوير التطبيقات؟', en: 'Is security integrated into the application development process?' },
       { ar: 'هل تفحصون أمن التطبيقات؟', en: 'Are security assessments conducted for applications?' },
       { ar: 'هل يتدرب المطورون على الممارسات الآمنة؟', en: 'Are developers trained on secure coding practices?' },
-      { ar: 'هل تديرون المكتبات والمكونات الخارجية؟', en: 'Are third-party libraries and components managed?' }
+      { ar: 'هل لديكم حصر بالمكتبات والمكونات الخارجية وثغراتها؟', en: 'Is there a list of third-party libraries and components and their vulnerabilities?' }
     ]
   },
   {
@@ -655,7 +657,7 @@ const cisControls = [
     ar: 'إدارة الاستجابة للحوادث',
     en: 'Incident Response Management',
     whyAr: 'الاستجابة السريعة للحوادث تقلل الضرر وتعين على التعافي.',
-    whyEn: 'Rapid and effective incident response reduces damage and aids in recovery.',
+    whyEn: 'A quick response limits the damage and shortens the recovery.',
     questions: [
       { ar: 'هل لديكم خطة موثقة للاستجابة للحوادث؟', en: 'Is there a documented incident response plan?' },
       { ar: 'هل لديكم فريق مخصص للاستجابة للحوادث؟', en: 'Is there a dedicated incident response team?' },
@@ -668,12 +670,12 @@ const cisControls = [
     ar: 'اختبار الاختراق',
     en: 'Penetration Testing',
     whyAr: 'اختبار الاختراق يكشف الثغرات الحقيقية ويبين هل تعمل الضوابط الأمنية فعلا.',
-    whyEn: 'Penetration testing reveals real vulnerabilities and helps verify the effectiveness of security controls.',
+    whyEn: 'A penetration test shows which weaknesses are real, and whether the controls work.',
     questions: [
       { ar: 'هل تجرون اختبارات اختراق دورية؟', en: 'Are regular penetration tests conducted?' },
       { ar: 'هل تغطي الاختبارات الأنظمة والشبكات كلها؟', en: 'Do tests cover all systems and networks?' },
       { ar: 'هل تعالجون الثغرات المكتشفة؟', en: 'Are discovered vulnerabilities remediated?' },
-      { ar: 'هل تستعينون بجهات خارجية مستقلة؟', en: 'Are independent third parties engaged?' }
+      { ar: 'هل تستعينون في الاختبار بجهة خارجية مستقلة؟', en: 'Is an independent third party used for the tests?' }
     ]
   }
 ];
@@ -685,9 +687,9 @@ const $ = (id) => document.getElementById(id);
 const say = (ar, en) => (state.lang === 'ar' ? ar : en);
 const nameOf = (control) => say(control.ar, control.en);
 
-// 5 إجراءات, 11 إجراء
+// 5 إجراءات وقائية, 11 إجراء وقائيا
 function safeguards(n) {
-  return say(n < 11 ? `${n} إجراءات` : `${n} إجراء`, `${n} safeguards`);
+  return say(n < 11 ? `${n} إجراءات وقائية` : `${n} إجراء وقائيا`, `${n} safeguards`);
 }
 
 /* ---------- language ---------- */
@@ -702,6 +704,7 @@ function toggleLanguage() {
   toggle.lang = say('en', 'ar');
   document.querySelectorAll('option[data-ar]').forEach((o) => { o.textContent = o.dataset[state.lang]; });
   showIndex();
+  showDate();
   if (state.answers) { listControls(); showControl(state.current); }
   if (state.results) showResults();
 }
@@ -720,7 +723,11 @@ function showIndex() {
 }
 
 /* ---------- the entity and its group ---------- */
-$('assessmentDate').value = new Date().toISOString().split('T')[0];
+const today = new Date();
+function showDate() {
+  $('assessmentDate').value = today.toLocaleDateString(say('ar-KW-u-nu-latn', 'en-GB'), { day: 'numeric', month: 'long', year: 'numeric' });
+}
+showDate();
 $('entityForm').addEventListener('submit', (e) => {
   e.preventDefault();
   ['entityNameAr', 'entityNameEn', 'sector', 'entitySize', 'contactName', 'contactEmail', 'assessmentDate'].forEach((id) => { state.entity[id] = $(id).value; });
@@ -762,7 +769,7 @@ function showControl(i) {
   list.scrollTop = row.offsetTop - list.offsetTop - (list.clientHeight - row.offsetHeight) / 2;
   $('controlContent').innerHTML = `
     <h2>${c.id}. ${nameOf(c)}</h2>
-    <p class="meta">${safeguards(c.safeguards)} ${say('وقائية في هذا الضابط', 'in this control')}</p>
+    <p class="meta">${safeguards(c.safeguards)} ${say('في هذا الضابط', 'in this control')}</p>
     <p class="why">${say(c.whyAr, c.whyEn)}</p>
     ${c.questions.map((question, n) => `<fieldset class="ask"><legend>${n + 1}. ${say(question.ar, question.en)}</legend><div class="answers">${choices.map(([value, ar, en]) => `<label><input type="radio" name="q${c.id}_${n}" value="${value}"${saved.questions[`q${c.id}_${n}`] === value ? ' checked' : ''}> ${say(ar, en)}</label>`).join('')}</div></fieldset>`).join('')}
     <label class="notes-label" for="notes_${c.id}">${say('ملاحظات على الضابط', 'Notes on this control')}</label>
@@ -813,17 +820,17 @@ function calculate() {
       if (answer && answer !== 'na') { sum += parseInt(answer, 10); counted++; }
     });
     if (saved.completed) { completed++; total += sum; questions += counted; }
-    return { control: c, completed: saved.completed, score: counted ? Math.round(sum / counted) : 0 };
+    return { control: c, completed: saved.completed, score: counted ? Math.round(sum / counted) : null };
   });
   return { scores, completed, left: cisControls.length - completed, overall: questions ? Math.round(total / questions) : 0 };
 }
 
 function maturity(score) {
-  if (score >= 91) return say('مستوى محسن', 'Optimized');
-  if (score >= 76) return say('مستوى مدار', 'Managed');
-  if (score >= 51) return say('مستوى محدد', 'Defined');
-  if (score >= 26) return say('مستوى قيد التطوير', 'Developing');
-  return say('مستوى أولي', 'Initial');
+  if (score >= 91) return say('في تحسين مستمر', 'optimized');
+  if (score >= 76) return say('مدار ومقيس', 'managed');
+  if (score >= 51) return say('محدد وموثق', 'defined');
+  if (score >= 26) return say('قيد التطوير', 'developing');
+  return say('أولي', 'initial');
 }
 
 function showResults() {
@@ -831,25 +838,25 @@ function showResults() {
   $('resultsEmpty').hidden = true;
   $('resultsBody').hidden = false;
   $('overallScore').textContent = `${r.overall}%`;
-  $('maturityLevel').textContent = maturity(r.overall);
+  $('maturityLevel').textContent = `${say('مستوى النضج', 'Maturity')}: ${maturity(r.overall)}`;
   $('implementedCount').textContent = r.completed;
   $('attentionCount').textContent = r.left;
 
-  $('findingsTableBody').innerHTML = r.scores.map(({ control, score }) => {
+  $('findingsTableBody').innerHTML = r.scores.map(({ control, score, completed }) => {
+    if (score === null) return `<tr><th scope="row">${control.id}. ${nameOf(control)}</th><td colspan="2" class="none">${completed ? say('لا ينطبق', 'Does not apply') : say('بلا إجابات', 'Not answered')}</td></tr>`;
     const [cls, word] = score >= 75 ? ['p-low', say('منخفضة', 'Low')] : score >= 50 ? ['p-mid', say('متوسطة', 'Medium')] : ['p-high', say('عالية', 'High')];
     return `<tr><th scope="row">${control.id}. ${nameOf(control)}</th><td><div class="bar"><span>${score}%</span><i style="--p:${score}%"></i></div></td><td class="${cls}">${word}</td></tr>`;
   }).join('');
 
-  const first = r.scores.filter((s) => s.score < 50).sort((a, b) => a.score - b.score).slice(0, 5);
+  const first = r.scores.filter((s) => s.score !== null && s.score < 50).sort((a, b) => a.score - b.score).slice(0, 5);
   $('recommendationsContent').innerHTML = `
     <h3>${say('ما تبدأ به', 'What to start with')}</h3>
-    <ul>${first.length ? first.map((s) => `<li>${nameOf(s.control)} (${s.score}%)</li>`).join('') : `<li>${say('كل الضوابط عند 50% أو أعلى، فلا أولوية عاجلة', 'Every control is at 50% or above, so nothing is urgent')}</li>`}</ul>
-    <h3>${say('في كل الأحوال', 'In any case')}</h3>
+    <ul>${first.length ? first.map((s) => `<li>${nameOf(s.control)} (${s.score}%)</li>`).join('') : `<li>${r.completed ? say('الضوابط التي أجبت عنها عند 50% أو أعلى، فلا أولوية عاجلة', 'Every control you answered is at 50% or above, so nothing is urgent') : say('أجب عن أسئلة ضابط واحد على الأقل', 'Answer the questions of at least one control')}</li>`}</ul>
+    <h3>${say('قبل أن تعتمد النتيجة', 'Before you rely on the result')}</h3>
     <ul>
-      <li>${say('راجع سياسات الأمن السيبراني وحدثها', 'Review and update the cybersecurity policies')}</li>
-      <li>${say('درب الموظفين على أحدث التهديدات', 'Train staff on the latest threats')}</li>
-      <li>${say('راقب الأنظمة باستمرار', 'Monitor the systems continuously')}</li>
-      <li>${say('قيم المخاطر دوريا', 'Assess the risks regularly')}</li>
+      <li>${say('اطلب دليلا على كل إجابة «مطبق بالكامل»، مثل سجل أو تقرير أو صورة من الإعدادات', 'Ask for evidence behind every “fully in place”, such as a log, a report or a screenshot of the settings')}</li>
+      <li>${say('ابدأ في كل ضابط بإجراءات المجموعة الأولى (IG1)، فالمجموعتان الأخريان تبنيان عليها', 'In each control start with the safeguards of group 1 (IG1), because the other two groups build on them')}</li>
+      <li>${say('احفظ ملف Excel، ثم أعد التقييم بعد ستة أشهر وقارن النتيجتين', 'Keep the Excel file, repeat the assessment in six months and compare the two results')}</li>
     </ul>`;
   drawRadar(r);
 }
@@ -864,7 +871,7 @@ function drawRadar(r) {
     type: 'radar',
     data: {
       labels: r.scores.map((s) => s.control.id),
-      datasets: [{ label: say('النتيجة', 'Score'), data: r.scores.map((s) => s.score), backgroundColor: colour('--chart-fill'), borderColor: colour('--brand'), borderWidth: 2, pointBackgroundColor: colour('--brand'), pointRadius: 3 }]
+      datasets: [{ label: say('النتيجة', 'Score'), spanGaps: true, data: r.scores.map((s) => s.score), backgroundColor: colour('--chart-fill'), borderColor: colour('--brand'), borderWidth: 2, pointBackgroundColor: colour('--brand'), pointRadius: 3 }]
     },
     options: {
       locale: 'en',
@@ -879,7 +886,7 @@ function drawRadar(r) {
 function exportExcel() {
   if (!window.XLSX) return;
   const rows = [[say('رقم الضابط', 'Control'), say('اسمه', 'Name'), say('النتيجة', 'Score'), say('الحالة', 'State')]]
-    .concat(calculate().scores.map((s) => [s.control.id, nameOf(s.control), `${s.score}%`, s.completed ? say('مكتمل', 'Complete') : say('غير مكتمل', 'Incomplete')]));
+    .concat(calculate().scores.map((s) => [s.control.id, nameOf(s.control), s.score === null ? '' : `${s.score}%`, s.completed ? say('مكتمل', 'Complete') : say('غير مكتمل', 'Incomplete')]));
   const book = XLSX.utils.book_new();
   XLSX.utils.book_append_sheet(book, XLSX.utils.aoa_to_sheet(rows), say('نتائج التقييم', 'Assessment results'));
   XLSX.writeFile(book, `CIS_Assessment_${state.entity.entityNameEn || 'Entity'}.xlsx`);
@@ -920,7 +927,7 @@ showIndex();
   <div class="sq-in">
     <img src="about/mark.svg" width="52" height="52" alt="">
     <h2 id="sq-nh"><span data-l="ar" lang="ar" dir="rtl">تنويه</span><span data-l="en" lang="en" dir="ltr">Disclaimer</span></h2>
-    <p id="sq-np"><span data-l="ar" lang="ar" dir="rtl">هذه الأداة عمل مستقل لعلي العنزي ولا تمثل مركز أمن الإنترنت (CIS) ولا أي جهة حكومية، ونتيجتها تقييم ذاتي للاسترشاد لا يغني عن تدقيق مستقل، فلا تكتب فيها معلومات سرية.</span><span data-l="en" lang="en" dir="ltr">This tool is independent work by Ali AlEnezi. It does not represent the Center for Internet Security (CIS) or any government entity. Its result is a self-assessment for guidance and does not replace an independent audit. Do not enter classified information.</span></p>
+    <p id="sq-np"><span data-l="ar" lang="ar" dir="rtl">هذه الأداة عمل مستقل لعلي العنزي ولا تمثل مركز أمن الإنترنت (CIS) ولا أي جهة حكومية، ونتيجتها تقييم ذاتي للاسترشاد لا يغني عن تدقيق مستقل، ولا تكتب فيها معلومات سرية.</span><span data-l="en" lang="en" dir="ltr">This tool is independent work by Ali AlEnezi. It does not represent the Center for Internet Security (CIS) or any government entity. Its result is a self-assessment for guidance and does not replace an independent audit. Do not enter classified information.</span></p>
     <div class="sq-go">
       <button type="button" class="sq-btn" data-enter autofocus><span data-l="ar" lang="ar" dir="rtl">ابدأ الاستخدام</span><span data-l="en" lang="en" dir="ltr">Continue</span></button>
       <button type="button" class="sq-text" data-tour><span data-l="ar" lang="ar" dir="rtl">جولة في الأداة</span><span data-l="en" lang="en" dir="ltr">Take the tour</span></button>

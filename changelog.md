@@ -8,6 +8,8 @@
 - The button that announced a PDF report without making one is gone. Printing saves a PDF.
 - The chart that compared the implementation groups is gone, because its figures did not come from the answers.
 - The contact email starts empty.
+- A control left without answers no longer shows 0% and a high priority.
+- Control 12 asks for a diagram of the network in place of a question that control 13 asks as well.
 
 ## 0.0.1, 24 October 2025
 

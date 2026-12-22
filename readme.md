@@ -67,7 +67,7 @@ Use it in the browser: https://siteq8.github.io/CIS-Kuwait-Assessment/
 
 <div dir="rtl">
 
-الإجابة «مطبق بالكامل» تساوي 100 و«مطبق جزئيا» تساوي 50 و«غير مطبق» تساوي صفرا، و«لا ينطبق» لا تدخل في الحساب، والنتيجة العامة تجمع الضوابط التي أجيب عن أسئلتها كلها.
+الإجابة «مطبق بالكامل» تساوي 100 و«مطبق جزئيا» تساوي 50 و«غير مطبق» تساوي صفرا، أما «لا ينطبق» فلا تدخل في الحساب، والنتيجة العامة تجمع الضوابط التي أجيب عن أسئلتها كلها.
 
 </div>
 
@@ -77,9 +77,9 @@ Fully in place counts 100, partly in place 50 and not in place 0. Answers of "do
 |---|---|---|
 | 0 to 25% | Initial | أولي |
 | 26 to 50% | Developing | قيد التطوير |
-| 51 to 75% | Defined | محدد |
-| 76 to 90% | Managed | مدار |
-| 91 to 100% | Optimized | محسن |
+| 51 to 75% | Defined | محدد وموثق |
+| 76 to 90% | Managed | مدار ومقيس |
+| 91 to 100% | Optimized | في تحسين مستمر |
 
 ## الحدود | Limits
 
@@ -118,7 +118,7 @@ Then open http://localhost:8000. The user manual is in [Arabic](docs/user-manual
 
 CIS Kuwait Assessment is by [Ali AlEnezi](https://3li.info), a senior security architect in Kuwait who leads security architecture at one of the largest financial institutions in the country and chairs cybersecurity risk committees in the financial sector in Kuwait and the Arabian Gulf.
 
-Its information is used to update his textbook, [Cybersecurity in the Gulf](https://cyberingulf.3li.info/). When the CIS Controls change, the questions are checked against them first, and then what the book tells its government readers. It adds:
+Its information is used to update his textbook, [Cybersecurity in the Gulf](https://cyberingulf.3li.info/). Each control has four questions. When a new version of the CIS Controls comes out, going through them shows what should change in the parts of the book written for government entities. It adds:
 
 - Starting with the inventory of devices and software, before any other control (chapter 4, Laws, Regulations, and Standards)
 - Questions on each CIS Control that readers can put to their own organisation (chapter 5, Principles of Security Engineering and Risk)
@@ -140,11 +140,11 @@ The [About page](https://siteq8.github.io/CIS-Kuwait-Assessment/about/en/) shows
 
 تستخدم معلومات الأداة في تحديث كتابه [«المرجع الخليجي الشامل في الأمن السيبراني»](https://gulfcyber.3li.info/).
 
-حين تتغير ضوابط CIS تراجع الأسئلة عليها أولا، ثم يراجع عليها ما يقوله الكتاب للجهات الحكومية.
+لكل ضابط أربعة أسئلة، فإذا صدرت نسخة جديدة من ضوابط CIS أظهرت مراجعة هذه الأسئلة ما ينبغي أن يتغير في كلام الكتاب للجهات الحكومية.
 
 - البدء بجرد الأجهزة والبرمجيات قبل أي ضابط آخر (الفصل 3، إدارة المخاطر)
-- أسئلة بالعربية عن كل ضابط من ضوابط CIS يطبقها القارئ على جهته (الفصل 4، الحوكمة والسياسات والأطر والامتثال)
-- تطبيق ضوابط CIS في الجهات الحكومية الكويتية كما عرضته ورقة المؤلف (الفصل 4، الحوكمة والسياسات والأطر والامتثال)
+- أسئلة بالعربية عن كل ضابط من ضوابط CIS يطرحها القارئ على جهته (الفصل 4، الحوكمة والسياسات والأطر والامتثال)
+- تطبيق ضوابط CIS في الجهات الحكومية الكويتية كما عرضه البحث المنشور (الفصل 4، الحوكمة والسياسات والأطر والامتثال)
 
 في [صفحة عن الأداة](https://siteq8.github.io/CIS-Kuwait-Assessment/about/) موضع كل إضافة من فصول الكتاب.
 
