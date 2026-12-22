@@ -1,45 +1,14 @@
 # Changelog
 
-All notable changes to CIS-Kuwait-Assessment will be documented here.
+## Unreleased
 
-## [0.0.1] - 2025-10-24
+- The page is laid out again and every part of it now reads in both languages.
+- The Arabic wording of the controls and questions is revised.
+- An About page, a notice on the first visit and a tour.
+- The button that announced a PDF report without making one is gone. Printing saves a PDF.
+- The chart that compared the implementation groups is gone, because its figures did not come from the answers.
+- The contact email starts empty.
 
-### Added
-- Initial release
-- CIS Controls v8 assessment framework
-- 18 security controls evaluation
-- 3 Implementation Groups (IG1, IG2, IG3)
-- Arabic and English language support
-- Real-time compliance dashboard
-- Results visualization
-- Recommendations engine
-- Export functionality
-- Responsive design
-- Complete documentation
+## 0.0.1, 24 October 2025
 
-### Privacy
-- No data storage implementation
-- Client-side only processing
-- No server communication
-
-### Documentation
-- Complete README
-- Security policy
-- Contributing guidelines
-- Code of conduct
-- Support documentation
-
-## [Upcoming]
-
-### Planned Features
-- PDF export
-- Comparison with previous assessments
-- More detailed recommendations
-- Industry benchmarks
-- Additional frameworks (optional)
-
----
-
-**Note:** This tool is based on academic research published on ResearchGate.
-
-For detailed changes, see [GitHub Releases](https://github.com/SiteQ8/CIS-Kuwait-Assessment/releases).
+- First release: the 18 CIS Controls with four questions each, the three implementation groups, results with a chart and priorities, and export to Excel.

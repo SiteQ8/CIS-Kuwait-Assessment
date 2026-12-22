@@ -1,340 +1,158 @@
-# أداة التقييم الذاتي لضوابط CIS للجهات الحكومية الكويتية
-# CIS Benchmark Compliance Checker for Kuwait Government Entities
+<!-- logo -->
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/about/logo-dark.svg">
+    <img src="docs/about/logo.svg" height="84" alt="CIS Kuwait Assessment">
+  </picture>
+</p>
+<!-- /logo -->
+
+# CIS-Kuwait-Assessment
 
 <div dir="rtl">
 
-## نظرة عامة
+أسئلة قصيرة بالعربية والإنجليزية تعرف بها الجهة الحكومية في الكويت موقعها من ضوابط CIS الثمانية عشر في إصدارها 8.1، ففيها أربعة أسئلة لكل ضابط، ثم نسبة لكل ضابط وقائمة بما تبدأ به الجهة.
 
-أداة تقييم ذاتي شاملة مصممة خصيصاً للجهات الحكومية الكويتية لتقييم جاهزيتها الأمنية السيبرانية وفقاً لإطار ضوابط مركز أمان الإنترنت (CIS Controls v8). تم تطوير هذه الأداة بناءً على البحث العلمي: ["رفع مستوى استعدادات الأمن السيبراني في الجهات الحكومية بدولة الكويت من خلال تطبيق ضوابط إطار مركز أمان الإنترنت (CIS)"](https://www.researchgate.net/publication/384449388).
+الأداة في المتصفح: https://siteq8.github.io/CIS-Kuwait-Assessment/
 
 </div>
 
-## Overview
+Short questions, in Arabic and English, that show a government entity in Kuwait where it stands on the 18 CIS Controls of version 8.1: four questions for each control, then a score for each and a list of what to start with.
 
-A self-assessment tool specifically designed for Kuwait government entities to evaluate their cybersecurity readiness according to the CIS Controls v8 framework. This tool is based on scientific research about elevating cybersecurity preparedness in Kuwait government agencies through CIS framework implementation.
+Use it in the browser: https://siteq8.github.io/CIS-Kuwait-Assessment/
 
----
+![The opening page, with the 18 controls and the number of safeguards in each](docs/about/shot-en.webp)
 
-## Key Features | المميزات الرئيسية
+## الاستخدام | How to use it
 
 <div dir="rtl">
 
-### للمستخدمين العرب:
-- **واجهة ثنائية اللغة**: دعم كامل للعربية والإنجليزية مع تصميم RTL احترافي
-- **18 ضابط أمني**: تقييم شامل لجميع ضوابط CIS Controls v8 (153 إجراء وقائي)
-- **ثلاث مجموعات تنفيذية**: IG1 (56 إجراء)، IG2 (74 إجراء)، IG3 (23 إجراء)
-- **تقييم مستوى النضج**: 5 مستويات من الأولي إلى المحسّن
-- **تقارير تفصيلية**: تقارير PDF واضحة باللغة العربية مع توصيات عملية
-- **سياق كويتي**: مواءمة مع رؤية الكويت 2035 والاستراتيجية الوطنية للأمن السيبراني
+1. أدخل بيانات الجهة: الاسم والقطاع والحجم والشخص المسؤول.
+2. اختر مجموعة التطبيق الأقرب إلى جهتك، وهي للاسترشاد فقط لأن الأسئلة واحدة في المجموعات الثلاث.
+3. أجب عن أسئلة كل ضابط: مطبق بالكامل، أو مطبق جزئيا، أو غير مطبق، أو لا ينطبق.
+4. اقرأ النتائج، ثم صدرها إلى Excel أو اطبعها أو أرسل خلاصتها بالبريد.
 
 </div>
 
-### For English Users:
-- **Bilingual Interface**: Full Arabic and English support with professional RTL design
-- **18 Security Controls**: Comprehensive assessment of all CIS Controls v8 (153 safeguards)
-- **Three Implementation Groups**: IG1 (56 safeguards), IG2 (74 safeguards), IG3 (23 safeguards)
-- **Maturity Assessment**: 5 levels from Initial to Optimized
-- **Detailed Reports**: Clear PDF reports in Arabic with actionable recommendations
-- **Kuwait Context**: Aligned with Kuwait Vision 2035 and National Cybersecurity Strategy
+1. Enter the entity: its name, sector and size, and the person in charge.
+2. Choose the implementation group closest to it. The group is only a guide, because the questions are the same for all three.
+3. Answer the questions of each control: fully in place, partly in place, not in place or does not apply.
+4. Read the results, then export them to Excel, print them or email the summary.
 
----
+## الضوابط | The controls
 
-## CIS Controls v8 Structure | هيكل ضوابط CIS
+| # | Control | الضابط | Safeguards |
+|---|---|---|---:|
+| 1 | Inventory and Control of Enterprise Assets | جرد أصول المؤسسة ومراقبتها | 5 |
+| 2 | Inventory and Control of Software Assets | جرد الأصول البرمجية ومراقبتها | 7 |
+| 3 | Data Protection | حماية البيانات | 14 |
+| 4 | Secure Configuration of Enterprise Assets and Software | التهيئة الآمنة للأصول والبرمجيات | 12 |
+| 5 | Account Management | إدارة الحسابات | 6 |
+| 6 | Access Control Management | إدارة التحكم في الوصول | 8 |
+| 7 | Continuous Vulnerability Management | الإدارة المستمرة للثغرات | 7 |
+| 8 | Audit Log Management | إدارة سجلات التدقيق | 12 |
+| 9 | Email and Web Browser Protections | حماية البريد الإلكتروني ومتصفح الويب | 7 |
+| 10 | Malware Defenses | الحماية من البرمجيات الخبيثة | 7 |
+| 11 | Data Recovery | استعادة البيانات | 5 |
+| 12 | Network Infrastructure Management | إدارة البنية التحتية للشبكة | 8 |
+| 13 | Network Monitoring and Defense | مراقبة الشبكة والدفاع عنها | 11 |
+| 14 | Security Awareness and Skills Training | التوعية الأمنية والتدريب على المهارات | 9 |
+| 15 | Service Provider Management | إدارة مقدمي الخدمات | 7 |
+| 16 | Application Software Security | أمن برمجيات التطبيقات | 14 |
+| 17 | Incident Response Management | إدارة الاستجابة للحوادث | 9 |
+| 18 | Penetration Testing | اختبار الاختراق | 5 |
+| | Total | المجموع | 153 |
 
-| # | Control (English) | الضابط (عربي) | Safeguards | IG1 | IG2 | IG3 |
-|---|---|---|:---:|:---:|:---:|:---:|
-| 1 | Inventory and Control of Enterprise Assets | جرد ومراقبة أصول المؤسسة | 5 | 4 | 1 | 0 |
-| 2 | Inventory and Control of Software Assets | جرد ومراقبة الأصول البرمجية | 7 | 4 | 3 | 0 |
-| 3 | Data Protection | حماية البيانات | 14 | 6 | 5 | 3 |
-| 4 | Secure Configuration | التكوين الآمن للأصول | 12 | 7 | 4 | 1 |
-| 5 | Account Management | إدارة الحسابات | 6 | 4 | 2 | 0 |
-| 6 | Access Control Management | إدارة التحكم في الوصول | 8 | 5 | 2 | 1 |
-| 7 | Continuous Vulnerability Management | الإدارة المستمرة للثغرات | 7 | 4 | 3 | 0 |
-| 8 | Audit Log Management | إدارة سجلات التدقيق | 12 | 5 | 5 | 2 |
-| 9 | Email and Web Browser Protections | حماية البريد والمتصفح | 7 | 5 | 2 | 0 |
-| 10 | Malware Defenses | الدفاعات ضد البرمجيات الخبيثة | 7 | 5 | 2 | 0 |
-| 11 | Data Recovery | استعادة البيانات | 5 | 4 | 1 | 0 |
-| 12 | Network Infrastructure Management | إدارة البنية التحتية للشبكة | 8 | 4 | 3 | 1 |
-| 13 | Network Monitoring and Defense | مراقبة الشبكة والدفاع | 11 | 3 | 5 | 3 |
-| 14 | Security Awareness and Training | التوعية الأمنية والتدريب | 9 | 5 | 4 | 0 |
-| 15 | Service Provider Management | إدارة مقدمي الخدمات | 7 | 3 | 3 | 1 |
-| 16 | Application Software Security | أمن البرمجيات التطبيقية | 14 | 3 | 7 | 4 |
-| 17 | Incident Response Management | إدارة الاستجابة للحوادث | 9 | 4 | 4 | 1 |
-| 18 | Penetration Testing | اختبار الاختراق | 5 | 0 | 2 | 3 |
-| **TOTAL** | | **المجموع** | **153** | **75** | **58** | **20** |
-
----
-
-## Getting Started | البدء السريع
-
-### Option 1: Web Application | التطبيق عبر الإنترنت
+## النتيجة | The score
 
 <div dir="rtl">
 
-**الطريقة الأسهل**: قم بزيارة الأداة مباشرة عبر الرابط:
-```
-https://siteq8.github.io/CIS-Kuwait-Assessment/
-```
+الإجابة «مطبق بالكامل» تساوي 100 و«مطبق جزئيا» تساوي 50 و«غير مطبق» تساوي صفرا، و«لا ينطبق» لا تدخل في الحساب، والنتيجة العامة تجمع الضوابط التي أجيب عن أسئلتها كلها.
 
 </div>
 
-**Easiest method**: Visit the tool directly at the link above.
+Fully in place counts 100, partly in place 50 and not in place 0. Answers of "does not apply" are left out. The overall score covers the controls whose questions are all answered.
 
-### Option 2: Local Installation | التثبيت المحلي
+| Score | Level | المستوى |
+|---|---|---|
+| 0 to 25% | Initial | أولي |
+| 26 to 50% | Developing | قيد التطوير |
+| 51 to 75% | Defined | محدد |
+| 76 to 90% | Managed | مدار |
+| 91 to 100% | Optimized | محسن |
+
+## الحدود | Limits
+
+<div dir="rtl">
+
+- لا تفحص الأداة أي نظام، فنتيجتها مبنية على إجابات من يعبئها.
+- تبقى الإجابات في الصفحة وحدها وتزول حين تغلقها، فصدر النتائج قبل ذلك.
+- يحتاج المخطط والتصدير إلى Excel إلى اتصال بالإنترنت لأن مكتبتيهما تحملان من موقعيهما.
+
+</div>
+
+- The tool checks no systems. The result is only as good as the answers.
+- The answers live in the page and are gone when it is closed, so export them first.
+- The chart and the Excel export need an internet connection, because their libraries load from their own sites.
+
+## التشغيل على جهازك | Run it locally
 
 ```bash
-# Clone the repository
 git clone https://github.com/SiteQ8/CIS-Kuwait-Assessment.git
-
-# Navigate to directory
 cd CIS-Kuwait-Assessment
-
-# Open in browser
-open index.html
-# Or for Windows:
-start index.html
+python3 -m http.server --directory docs 8000
 ```
 
----
+Then open http://localhost:8000. The user manual is in [Arabic](docs/user-manual-ar.md) and [English](docs/user-manual-en.md).
 
-## How to Use | كيفية الاستخدام
+## المصادر | Sources
 
-<div dir="rtl">
+- [CIS Critical Security Controls](https://www.cisecurity.org/controls), the reference for the text of the controls
+- [رفع مستوى استعدادات الأمن السيبراني في الجهات الحكومية بدولة الكويت من خلال تطبيق ضوابط إطار مركز أمان الإنترنت (CIS)](https://www.researchgate.net/publication/384449388), the paper by Ali AlEnezi that the tool is built on
+- [The Arabic worksheet of the CIS Controls v8.1.2](https://www.cisecurity.org/insights/white-papers/cis-controls-v8-1-2-worksheet-arabic), made by Ali AlEnezi with the support of CIS
 
-### خطوات التقييم:
+<!-- about -->
+## The author and the book
 
-1. **معلومات الجهة**: أدخل اسم الجهة، القطاع، الحجم، ومعلومات الاتصال
-2. **اختيار المجموعة التنفيذية**: حدد IG1، IG2، أو IG3 بناءً على حجم ومتطلبات جهتك
-3. **التقييم الذاتي**: أجب على أسئلة التقييم الرئيسية لكل من الضوابط الـ18
-4. **عرض النتائج**: اطلع على لوحة النتائج الشاملة مع الرسوم البيانية
-5. **التوصيات**: راجع التوصيات ذات الأولوية لتحسين الوضع الأمني
-6. **التصدير**: احفظ التقرير بصيغة PDF أو Excel أو أرسله بالبريد الإلكتروني
+<a href="https://cyberingulf.3li.info/"><img src="docs/about/books-en.webp" width="360" align="right" alt="The two books standing side by side, the English textbook in front and the Arabic reference behind it"></a>
 
-</div>
+CIS Kuwait Assessment is by [Ali AlEnezi](https://3li.info), a senior security architect in Kuwait who leads security architecture at one of the largest financial institutions in the country and chairs cybersecurity risk committees in the financial sector in Kuwait and the Arabian Gulf.
 
-### Assessment Steps:
+Its information is used to update his textbook, [Cybersecurity in the Gulf](https://cyberingulf.3li.info/). When the CIS Controls change, the questions are checked against them first, and then what the book tells its government readers. It adds:
 
-1. **Entity Information**: Enter entity name, sector, size, and contact information
-2. **Implementation Group Selection**: Choose IG1, IG2, or IG3 based on your entity's size and requirements
-3. **Self-Assessment**: Answer key assessment questions for each of the 18 controls
-4. **View Results**: Review results dashboard with visualizations
-5. **Recommendations**: Review prioritized recommendations for security improvement
-6. **Export**: Save report as PDF or Excel, or email results
+- Starting with the inventory of devices and software, before any other control (chapter 4, Laws, Regulations, and Standards)
+- Questions on each CIS Control that readers can put to their own organisation (chapter 5, Principles of Security Engineering and Risk)
+- How the CIS Controls apply in Kuwaiti government entities, from the author’s paper (chapter 18, Government, Smart Cities and Digital Services)
 
----
+The [About page](https://siteq8.github.io/CIS-Kuwait-Assessment/about/en/) shows where each of these lands in the book.
 
-## Implementation Groups Guide | دليل المجموعات التنفيذية
+<br clear="both">
 
 <div dir="rtl">
 
-### المجموعة التنفيذية 1 (IG1) - النظافة السيبرانية الأساسية
-- **الجهات المستهدفة**: المؤسسات الصغيرة والمتوسطة (<500 موظف)
-- **الإجراءات الوقائية**: 56 إجراء أساسي
-- **التركيز**: النظافة السيبرانية الأساسية والحماية من الهجمات الشائعة
-- **الموارد**: محدودة، خبرة أمنية أساسية
+## عن الأداة والكتاب
 
-### المجموعة التنفيذية 2 (IG2) - الحماية المتقدمة
-- **الجهات المستهدفة**: المؤسسات المتوسطة (500-2000 موظف)
-- **الإجراءات الوقائية**: 130 إجراء (IG1 + 74 إجراء إضافي)
-- **التركيز**: بيئات معقدة، بيانات حساسة، هجمات متطورة
-- **الموارد**: موارد معتدلة، فريق أمن مخصص
+<a href="https://gulfcyber.3li.info/"><img src="docs/about/books-ar.webp" width="360" align="left" alt="الكتابان واقفان جنبا إلى جنب، المرجع العربي في الأمام والكتاب الإنجليزي خلفه"></a>
 
-### المجموعة التنفيذية 3 (IG3) - الأمن الشامل
-- **الجهات المستهدفة**: المؤسسات الكبيرة والحساسة (>2000 موظف)
-- **الإجراءات الوقائية**: 153 إجراء (جميع الإجراءات)
-- **التركيز**: بيانات عالية الحساسية، هجمات موجهة ومتقدمة
-- **الموارد**: موارد كبيرة، خبراء أمن متخصصون
+أسئلة قصيرة بالعربية والإنجليزية تعرف بها الجهة الحكومية في الكويت موقعها من ضوابط CIS الثمانية عشر.
 
-</div>
+أعدها [علي العنزي](https://3li.info)، وهو مهندس وقيادي في أمن المعلومات يقود هندسة الأمن في إحدى كبرى المؤسسات المالية في الكويت، ويرأس لجانا لمخاطر الأمن السيبراني في القطاع المالي في الكويت والخليج العربي.
 
----
+تستخدم معلومات الأداة في تحديث كتابه [«المرجع الخليجي الشامل في الأمن السيبراني»](https://gulfcyber.3li.info/).
 
-## Kuwait Context | السياق الكويتي
+حين تتغير ضوابط CIS تراجع الأسئلة عليها أولا، ثم يراجع عليها ما يقوله الكتاب للجهات الحكومية.
 
-<div dir="rtl">
+- البدء بجرد الأجهزة والبرمجيات قبل أي ضابط آخر (الفصل 3، إدارة المخاطر)
+- أسئلة بالعربية عن كل ضابط من ضوابط CIS يطبقها القارئ على جهته (الفصل 4، الحوكمة والسياسات والأطر والامتثال)
+- تطبيق ضوابط CIS في الجهات الحكومية الكويتية كما عرضته ورقة المؤلف (الفصل 4، الحوكمة والسياسات والأطر والامتثال)
 
-### مواءمة مع الاستراتيجيات الوطنية:
+في [صفحة عن الأداة](https://siteq8.github.io/CIS-Kuwait-Assessment/about/) موضع كل إضافة من فصول الكتاب.
 
-#### رؤية الكويت 2035
-- تحول رقمي شامل للخدمات الحكومية
-- تعزيز البنية التحتية للأمن السيبراني
-- بناء قدرات وطنية في مجال الأمن السيبراني
-
-#### الاستراتيجية الوطنية للأمن السيبراني
-- إنشاء المركز الوطني للأمن السيبراني (NCSC) - 2022
-- الوصول إلى مستوى نضج 5 في الأمن السيبراني
-- استثمار مليار دولار على مدى 5 سنوات
-
-#### إطار البنك المركزي الكويتي (CBK CSF)
-- متطلبات خاصة للقطاع المصرفي والمالي
-- توافق مع ضوابط CIS للمؤسسات المالية
+<br clear="both">
 
 </div>
+<!-- /about -->
 
----
+## الرخصة | License
 
-## Maturity Levels | مستويات النضج
-
-| Score | Level | المستوى | Description الوصف |
-|:---:|---|---|---|
-| 0-25% | Initial | أولي | Ad-hoc processes, no formal controls قليل من الضوابط الرسمية |
-| 26-50% | Developing | متطور | Some documented processes بعض العمليات الموثقة |
-| 51-75% | Defined | محدد | Standardized, documented processes عمليات موحدة وموثقة |
-| 76-90% | Managed | مُدار | Measured and monitored controls ضوابط مقاسة ومراقبة |
-| 91-100% | Optimized | محسّن | Continuous improvement culture ثقافة التحسين المستمر |
-
----
-
-## Technical Implementation | التنفيذ التقني
-
-### Technologies Used:
-- **Frontend**: HTML5, CSS3, JavaScript (ES6+)
-- **Styling**: CSS Grid, Flexbox, RTL Support
-- **Charts**: Chart.js for data visualization
-- **PDF Export**: jsPDF with Arabic support
-- **Storage**: Client-side JavaScript objects (no localStorage/cookies due to sandbox)
-
-### File Structure:
-```
-CIS-Kuwait-Assessment/
-├── README.md              # This file
-├── docs/
-│   ├── implementation-guide.csv
-|   ├── index.html              # Main application file
-│   ├── user-manual-ar.md
-│   └── user-manual-en.md
-└── assets/
-    ├── images/
-    └── data/
-```
-
----
-
-## Resources | المصادر
-
-<div dir="rtl">
-
-### المراجع الأساسية:
-
-1. **البحث الأساسي**: 
-   - [رفع مستوى استعدادات الأمن السيبراني في الجهات الحكومية الكويتية](https://www.researchgate.net/publication/384449388)
-
-2. **إطار CIS Controls**:
-   - [CIS Controls v8 Official Documentation](https://www.cisecurity.org/controls/v8)
-   - [CIS Implementation Groups](https://www.cisecurity.org/controls/implementation-groups)
-
-3. **الاستراتيجية الوطنية**:
-   - [Kuwait National Cybersecurity Strategy](https://citra.gov.kw/sites/en/LegalReferences/English%20Cyber%20Security%20Strategy.pdf)
-   - [المركز الوطني للأمن السيبراني NCSC](https://ncsc.gov.kw)
-
-4. **أدوات مساعدة**:
-   - [CIS CSAT - Self-Assessment Tool](https://www.cisecurity.org/insights/blog/cis-csat-free-tool-assessing-implementation-of-cis-controls)
-   - [OpenSCAP - Open Source Security Automation](https://www.open-scap.org)
-
-</div>
-
----
-
-## Contributing | المساهمة
-
-<div dir="rtl">
-
-نرحب بالمساهمات من المجتمع! إذا كنت ترغب في المساهمة:
-
-1. Fork المستودع
-2. أنشئ فرع للميزة الجديدة (`git checkout -b feature/AmazingFeature`)
-3. Commit التغييرات (`git commit -m 'Add some AmazingFeature'`)
-4. Push إلى الفرع (`git push origin feature/AmazingFeature`)
-5. افتح Pull Request
-
-</div>
-
-We welcome contributions from the community! Please follow the steps above to contribute.
-
----
-
-## Contact | التواصل
-
-**Developer | المطور**: SiteQ8  
-**Email | البريد الإلكتروني**: Site@hotmail.com  
-**GitHub**: [@SiteQ8](https://github.com/SiteQ8)
-
-<div dir="rtl">
-
-### للدعم والاستفسارات:
-- افتح issue في GitHub
-- راسلنا على البريد الإلكتروني
-- انضم إلى مجتمع الأمن السيبراني الكويتي
-
-</div>
-
----
-
-## License | الترخيص
-
-This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
-
-<div dir="rtl">
-
-هذا المشروع مرخص بموجب ترخيص MIT - انظر ملف الترخيص للتفاصيل.
-
-</div>
-
----
-
-## Acknowledgments | شكر وتقدير
-
-<div dir="rtl">
-
-- **مركز أمان الإنترنت (CIS)** لتطوير وصيانة إطار الضوابط الأمنية
-- **الباحثون والمساهمون** في البحث العلمي الأساسي
-- **الجهات الحكومية الكويتية** التي قدمت ملاحظات قيمة
-- **بنك الكويت المركزي** على الإرشادات
-- **الهيئة العامة للاتصالات وتقنية المعلومات**
-- **المركز الوطني للأمن السيبراني**
-
-</div>
-
-- **Center for Internet Security (CIS)** for developing and maintaining the Controls framework
-- **Researchers and contributors** to the foundational research
-- **Kuwait government entities** that provided valuable feedback
-
----
-
-## Security Notice | ملاحظة أمنية
-
-<div dir="rtl">
-
-**مهم**: هذه الأداة للتقييم الذاتي فقط. لا تدخل معلومات حساسة أو سرية. البيانات المدخلة تبقى في متصفحك ولا يتم إرسالها إلى أي خادم خارجي.
-
-</div>
-
-**Important**: This tool is for self-assessment only. Do not enter sensitive or classified information. All data remains in your browser and is not transmitted to external servers.
-
----
-
-## Roadmap | خارطة الطريق
-
-<div dir="rtl">
-
-### المزايا المستقبلية:
-- [ ] تكامل مع أنظمة SIEM
-- [ ] API للتكامل مع أدوات أخرى
-- [ ] قاعدة بيانات للمقارنات القياسية
-- [ ] تقارير متقدمة بالذكاء الاصطناعي
-- [ ] تطبيق جوال (iOS & Android)
-- [ ] نظام إدارة المخاطر المتكامل
-
-</div>
-
-### Future Features:
-- [ ] Integration with SIEM systems
-- [ ] API for integration with other tools
-- [ ] Benchmark database
-- [ ] AI-powered advanced reporting
-- [ ] Mobile app (iOS & Android)
-- [ ] Integrated risk management system
-
----
-
-<div align="center" dir="rtl">
+MIT. See [LICENSE](LICENSE).
