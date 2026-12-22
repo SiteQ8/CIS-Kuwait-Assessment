@@ -7,19 +7,19 @@
 </p>
 <!-- /logo -->
 
-# CIS-Kuwait-Assessment
+# CIS Kuwait Assessment
 
 <div dir="rtl">
 
 أسئلة قصيرة بالعربية والإنجليزية تعرف بها الجهة الحكومية في الكويت موقعها من ضوابط CIS الثمانية عشر في إصدارها 8.1، ففيها أربعة أسئلة لكل ضابط، ثم نسبة لكل ضابط وقائمة بما تبدأ به الجهة.
 
-الأداة في المتصفح: https://siteq8.github.io/CIS-Kuwait-Assessment/
+الأداة في المتصفح: [siteq8.github.io/CIS-Kuwait-Assessment](https://siteq8.github.io/CIS-Kuwait-Assessment/)
 
 </div>
 
 Short questions, in Arabic and English, that show a government entity in Kuwait where it stands on the 18 CIS Controls of version 8.1: four questions for each control, then a score for each and a list of what to start with.
 
-Use it in the browser: https://siteq8.github.io/CIS-Kuwait-Assessment/
+Use it in the browser: [siteq8.github.io/CIS-Kuwait-Assessment](https://siteq8.github.io/CIS-Kuwait-Assessment/)
 
 ![The opening page, with the 18 controls and the number of safeguards in each](docs/about/shot-en.webp)
 
@@ -67,7 +67,7 @@ Use it in the browser: https://siteq8.github.io/CIS-Kuwait-Assessment/
 
 <div dir="rtl">
 
-الإجابة «مطبق بالكامل» تساوي 100 و«مطبق جزئيا» تساوي 50 و«غير مطبق» تساوي صفرا، أما «لا ينطبق» فلا تدخل في الحساب، والنتيجة العامة تجمع الضوابط التي أجيب عن أسئلتها كلها.
+الإجابة «مطبق بالكامل» تساوي 100 و«مطبق جزئيا» تساوي 50 و«غير مطبق» تساوي صفرا، أما «لا ينطبق» فلا تدخل في الحساب، وتحسب النتيجة العامة من الضوابط التي أجيب عن أسئلتها كلها.
 
 </div>
 
@@ -108,7 +108,7 @@ Then open http://localhost:8000. The user manual is in [Arabic](docs/user-manual
 ## المصادر | Sources
 
 - [CIS Critical Security Controls](https://www.cisecurity.org/controls), the reference for the text of the controls
-- [رفع مستوى استعدادات الأمن السيبراني في الجهات الحكومية بدولة الكويت من خلال تطبيق ضوابط إطار مركز أمان الإنترنت (CIS)](https://www.researchgate.net/publication/384449388), the paper by Ali AlEnezi that the tool is built on
+- The paper by Ali AlEnezi that the tool is built on: [رفع مستوى استعدادات الأمن السيبراني في الجهات الحكومية بدولة الكويت من خلال تطبيق ضوابط إطار مركز أمان الإنترنت (CIS)](https://www.researchgate.net/publication/384449388)
 - [The Arabic worksheet of the CIS Controls v8.1.2](https://www.cisecurity.org/insights/white-papers/cis-controls-v8-1-2-worksheet-arabic), made by Ali AlEnezi with the support of CIS
 
 <!-- about -->
