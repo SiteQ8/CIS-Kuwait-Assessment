@@ -33,7 +33,7 @@ a { color: var(--link); text-decoration-thickness: 1px; text-underline-offset: .
 h1, h2 { font-weight: 600; text-wrap: balance; }
 h2 { font-size: clamp(1.5rem, 1.25rem + 1vw, 2rem); line-height: 1.35; }
 :lang(ar) h2 { line-height: 1.55; }
-p { text-wrap: pretty; }
+p, dd, li { text-wrap: pretty; }
 .small { font-size: .875rem; }
 .soft { color: var(--soft); }
 .skip { position: absolute; inset-inline-start: 12px; top: -80px; z-index: 5; padding: 10px 16px; background: var(--accent); color: var(--on); }
@@ -136,9 +136,10 @@ h1.longer, :lang(en) h1.longer { font-size: clamp(1.75rem, 1.1rem + 1.7vw, 2.5re
   .stage { padding-bottom: 26%; }
   .screen { width: 100%; }
   .stage .books { width: 66%; }
-  .ends { gap: 8px 16px; }
-  .ends .open { padding-inline: 12px; }
-  .mark { font-size: .9375rem; }
+  .top .wrap { column-gap: 12px; }
+  .ends { gap: 8px 12px; }
+  .ends .open { padding-inline: 10px; font-size: .875rem; }
+  .mark { gap: 10px; font-size: .875rem; }
 }
 @media (prefers-reduced-motion: no-preference) {
   .screen { animation: rise .7s var(--ease) both; }
