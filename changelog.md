@@ -10,6 +10,7 @@
 - The contact email starts empty.
 - A control left without answers no longer shows 0% and a high priority.
 - Control 12 asks for a diagram of the network in place of a question that control 13 asks as well.
+- The results are worked out again when an answer changes after the last control. The screen kept the old figures while the Excel file had the new ones.
 
 ## 0.0.1, 24 October 2025
 

@@ -906,7 +906,12 @@ function emailResults() {
 /* ---------- wiring ---------- */
 document.addEventListener('click', (e) => {
   const go = e.target.closest('[data-go]');
-  if (go) { if (state.answers) keepAnswers(); showSection(go.dataset.go); return; }
+  if (go) {
+    if (state.answers) keepAnswers();
+    if (go.dataset.go === 'results' && state.results) showResults();   // an answer may have changed since the last time
+    showSection(go.dataset.go);
+    return;
+  }
   const group = e.target.closest('[data-ig]');
   if (group) { selectIG(group); return; }
   const control = e.target.closest('[data-control]');
