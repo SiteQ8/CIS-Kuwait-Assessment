@@ -33,7 +33,7 @@ The tool keeps nothing after the page is closed, so finish the assessment in one
 - The controls with the lowest scores, which are the ones to start with.
 - A table with the score and the priority of each control: high below 50%, medium from 50 to 74%, low from 75% up. A control with no answers has no score.
 
-Export the results to Excel, print them, save them as a PDF from the print window, or send the summary from your mail program.
+Export the results to Excel, where each control has its score and your notes, print them, save them as a PDF from the print window, or send the summary from your mail program.
 
 ## Common questions
 

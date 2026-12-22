@@ -20,8 +20,10 @@ function open() {
     querySelectorAll: () => [],
     addEventListener: (type, fn) => { if (type === 'click') click = fn; }
   };
-  const world = vm.createContext({ document, window: {}, scrollTo() {} });
-  vm.runInContext(`${script}\nthis.tool = { state, cisControls, calculate, nextControl };`, world);
+  const sheets = [];
+  const XLSX = { utils: { book_new: () => ({}), aoa_to_sheet: (rows) => sheets.push(rows), book_append_sheet() {} }, writeFile() {} };
+  const world = vm.createContext({ document, XLSX, window: { XLSX }, scrollTo() {} });
+  vm.runInContext(`${script}\nthis.tool = { state, cisControls, calculate, nextControl, exportExcel };`, world);
   const { tool } = world;
   tool.state.answers = {};
   tool.cisControls.forEach((c) => { tool.state.answers[c.id] = { questions: {}, notes: '', completed: false }; });
@@ -30,7 +32,7 @@ function open() {
     tool.state.answers[id].completed = values.length === 4;
   };
   const press = (where) => click({ target: { closest: (q) => (q === '[data-go]' ? { dataset: { go: where } } : null) } });
-  return { ...tool, parts, answer, press };
+  return { ...tool, parts, sheets, answer, press };
 }
 
 test('eighteen controls with four questions each, in both languages', () => {
@@ -72,4 +74,14 @@ test('the results follow an answer that changes after the last control', () => {
   t.answer(15, ['100', '100', '100', '100']);
   t.press('results');
   assert.equal(t.parts.overallScore.textContent, '6%');
+});
+
+test('the Excel file has a line for each control, with its score and the notes', () => {
+  const t = open();
+  t.answer(11, ['100', '50', '0', '0']);
+  t.state.answers[11].notes = 'Last restore test two years ago';
+  t.exportExcel();
+  const rows = t.sheets[0];
+  assert.equal(rows.length, 19);
+  assert.deepEqual([...rows[11]].slice(2), ['38%', 'مكتمل', 'Last restore test two years ago']);
 });

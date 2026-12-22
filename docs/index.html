@@ -885,8 +885,8 @@ function drawRadar(r) {
 
 function exportExcel() {
   if (!window.XLSX) return;
-  const rows = [[say('رقم الضابط', 'Control'), say('اسمه', 'Name'), say('النتيجة', 'Score'), say('الحالة', 'State')]]
-    .concat(calculate().scores.map((s) => [s.control.id, nameOf(s.control), s.score === null ? '' : `${s.score}%`, s.completed ? say('مكتمل', 'Complete') : say('غير مكتمل', 'Incomplete')]));
+  const rows = [[say('رقم الضابط', 'Control'), say('اسمه', 'Name'), say('النتيجة', 'Score'), say('الحالة', 'State'), say('الملاحظات', 'Notes')]]
+    .concat(calculate().scores.map((s) => [s.control.id, nameOf(s.control), s.score === null ? '' : `${s.score}%`, s.completed ? say('مكتمل', 'Complete') : say('غير مكتمل', 'Incomplete'), state.answers[s.control.id].notes]));
   const book = XLSX.utils.book_new();
   XLSX.utils.book_append_sheet(book, XLSX.utils.aoa_to_sheet(rows), say('نتائج التقييم', 'Assessment results'));
   XLSX.writeFile(book, `CIS_Assessment_${state.entity.entityNameEn || 'Entity'}.xlsx`);
