@@ -4,7 +4,7 @@
 
 - The page is laid out again and every part of it now reads in both languages.
 - The Arabic wording of the controls and questions is revised.
-- An About page, a notice on the first visit and a tour.
+- A page that shows how four answers become the score of a control, a film of the tool at work, a notice on the first visit and a tour. The tool has the same look, a white sheet on sage with petrol for what is chosen.
 - The button that announced a PDF report without making one is gone. Printing saves a PDF.
 - The chart that compared the implementation groups is gone, because its figures did not come from the answers.
 - The contact email starts empty.

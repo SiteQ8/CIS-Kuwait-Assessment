@@ -1,43 +1,44 @@
-<!-- logo -->
-<p align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="docs/about/logo-dark.svg">
-    <img src="docs/about/logo.svg" height="84" alt="CIS Kuwait Assessment">
-  </picture>
-</p>
-<!-- /logo -->
+# <img src="docs/about/mark.svg" width="36" height="36" alt="" align="center"> CIS Kuwait Assessment
 
-# CIS Kuwait Assessment
+<!-- film -->
+![Ten seconds of the tool: a made-up authority answers the questions on service providers, and its score of 47% appears with the five controls to start with](docs/about/flow-en.gif)
+
+Short questions that show a government body in Kuwait where it stands on the CIS Controls.
+
+**[Open it](https://siteq8.github.io/CIS-Kuwait-Assessment/)** | [How it works](https://siteq8.github.io/CIS-Kuwait-Assessment/about/en/) | [بالعربية](#الاستخدام--how-to-use-it)
+<!-- /film -->
 
 <div dir="rtl">
 
-أسئلة قصيرة بالعربية والإنجليزية تعرف بها الجهة الحكومية في الكويت موقعها من ضوابط CIS الثمانية عشر في إصدارها 8.1، ففيها أربعة أسئلة لكل ضابط، ثم نسبة لكل ضابط وقائمة بما تبدأ به الجهة.
-
-الأداة في المتصفح: [siteq8.github.io/CIS-Kuwait-Assessment](https://siteq8.github.io/CIS-Kuwait-Assessment/)
+لكل ضابط من الضوابط الثمانية عشر في إصدارها 8.1 أربعة أسئلة، وهي 72 سؤالا بالعربية والإنجليزية، ثم تظهر نسبة كل ضابط والخمسة التي تبدأ بها الجهة، ولا يغادر متصفحك شيء مما تكتبه.
 
 </div>
 
-Short questions, in Arabic and English, that show a government entity in Kuwait where it stands on the 18 CIS Controls of version 8.1: four questions for each control, then a score for each and a list of what to start with.
-
-Use it in the browser: [siteq8.github.io/CIS-Kuwait-Assessment](https://siteq8.github.io/CIS-Kuwait-Assessment/)
-
-![The opening page, with the 18 controls and the number of safeguards in each](docs/about/shot-en.webp)
+Four questions for each of the 18 controls of version 8.1, 72 in all, in Arabic and English. Every control gets a score, the five lowest are listed as the place to start, and nothing you write leaves the browser.
 
 ## الاستخدام | How to use it
 
 <div dir="rtl">
 
+<!-- film-ar -->
+![عشر ثوان من الأداة، جهة مختلقة تجيب عن أسئلة مقدمي الخدمات فتظهر نتيجتها 47% ومعها الضوابط الخمسة التي تبدأ بها](docs/about/flow.gif)
+
+أسئلة قصيرة تعرف منها الجهة الحكومية موقعها من ضوابط CIS.
+
+**[افتحها](https://siteq8.github.io/CIS-Kuwait-Assessment/)** | [شرحها](https://siteq8.github.io/CIS-Kuwait-Assessment/about/)
+<!-- /film-ar -->
+
 1. أدخل بيانات الجهة: الاسم والقطاع والحجم والشخص المسؤول.
 2. اختر مجموعة التطبيق الأقرب إلى جهتك، وهي للاسترشاد فقط لأن الأسئلة واحدة في المجموعات الثلاث.
 3. أجب عن أسئلة كل ضابط: مطبق بالكامل، أو مطبق جزئيا، أو غير مطبق، أو لا ينطبق.
-4. اقرأ النتائج، ثم صدرها إلى Excel أو اطبعها أو أرسل خلاصتها بالبريد.
+4. اقرأ النتائج، ثم صدرها مع ملاحظاتك إلى Excel أو اطبعها أو أرسل خلاصتها بالبريد.
 
 </div>
 
 1. Enter the entity: its name, sector and size, and the person in charge.
 2. Choose the implementation group closest to it. The group is only a guide, because the questions are the same for all three.
 3. Answer the questions of each control: fully in place, partly in place, not in place or does not apply.
-4. Read the results, then export them to Excel, print them or email the summary.
+4. Read the results, then export them to Excel with your notes, print them or email the summary.
 
 ## الضوابط | The controls
 
@@ -112,41 +113,25 @@ Then open http://localhost:8000. The user manual is in [Arabic](docs/user-manual
 - [The Arabic worksheet of the CIS Controls v8.1.2](https://www.cisecurity.org/insights/white-papers/cis-controls-v8-1-2-worksheet-arabic), made by Ali AlEnezi with the support of CIS
 
 <!-- about -->
-## The author and the book
+## In my textbook
 
-<a href="https://cyberingulf.3li.info/"><img src="docs/about/books-en.webp" width="360" align="right" alt="The two books standing side by side, the English textbook in front and the Arabic reference behind it"></a>
+<a href="https://cyberingulf.3li.info/"><img src="docs/about/books-en.webp" width="280" align="right" alt="The two books standing side by side, the English textbook in front and the Arabic reference behind it"></a>
 
-CIS Kuwait Assessment is by [Ali AlEnezi](https://3li.info), a senior security architect in Kuwait who leads security architecture at one of the largest financial institutions in the country and chairs cybersecurity risk committees in the financial sector in Kuwait and the Arabian Gulf.
+The questions rest on [my published paper](https://www.researchgate.net/publication/384449388) on applying the CIS Controls in government bodies in Kuwait. Chapter 18 of my textbook, [Cybersecurity in the Gulf](https://cyberingulf.3li.info/), is about government, and shows that Kuwait’s own basic controls are written to the first implementation group of the CIS Controls. When a new version comes out I go through these questions first, then the chapter.
 
-Its information is used to update his textbook, [Cybersecurity in the Gulf](https://cyberingulf.3li.info/). Each control has four questions. When a new version of the CIS Controls comes out, going through them shows what should change in the parts of the book written for government entities. It adds:
-
-- Starting with the inventory of devices and software, before any other control (chapter 4, Laws, Regulations, and Standards)
-- Questions on each CIS Control that readers can put to their own organisation (chapter 5, Principles of Security Engineering and Risk)
-- How the CIS Controls apply in Kuwaiti government entities, from the author’s paper (chapter 18, Government, Smart Cities and Digital Services)
-
-The [About page](https://siteq8.github.io/CIS-Kuwait-Assessment/about/en/) shows where each of these lands in the book.
+CIS Kuwait Assessment is the work of [Ali AlEnezi](https://3li.info), a senior security architect in Kuwait. [My other tools](https://github.3li.info/)
 
 <br clear="both">
 
 <div dir="rtl">
 
-## عن الأداة والكتاب
+## في كتابي
 
-<a href="https://gulfcyber.3li.info/"><img src="docs/about/books-ar.webp" width="360" align="left" alt="الكتابان واقفان جنبا إلى جنب، المرجع العربي في الأمام والكتاب الإنجليزي خلفه"></a>
+<a href="https://gulfcyber.3li.info/"><img src="docs/about/books-ar.webp" width="280" align="left" alt="الكتابان واقفان جنبا إلى جنب، المرجع العربي في الأمام والكتاب الإنجليزي خلفه"></a>
 
-أسئلة قصيرة بالعربية والإنجليزية تعرف بها الجهة الحكومية في الكويت موقعها من ضوابط CIS الثمانية عشر.
+بنيت الأسئلة على [بحثي المنشور](https://www.researchgate.net/publication/384449388) عن تطبيق ضوابط CIS في الجهات الحكومية في الكويت، وهو ما يعرضه فصل الحوكمة في كتابي [«المرجع الخليجي الشامل في الأمن السيبراني»](https://gulfcyber.3li.info/)، وإذا صدرت نسخة جديدة من الضوابط راجعت الأسئلة أولا ثم الفصل.
 
-الأداة من إعداد [علي العنزي](https://3li.info)، وهو مهندس وقيادي في أمن المعلومات يقود هندسة الأمن في إحدى كبرى المؤسسات المالية في الكويت، ويرأس لجانا لمخاطر الأمن السيبراني في القطاع المالي في الكويت والخليج العربي.
-
-تستخدم معلومات الأداة في تحديث كتابه [«المرجع الخليجي الشامل في الأمن السيبراني»](https://gulfcyber.3li.info/).
-
-لكل ضابط أربعة أسئلة، فإذا صدرت نسخة جديدة من ضوابط CIS أظهرت مراجعة هذه الأسئلة ما ينبغي أن يتغير في كلام الكتاب للجهات الحكومية.
-
-- البدء بجرد الأجهزة والبرمجيات قبل أي ضابط آخر (الفصل 3، إدارة المخاطر)
-- أسئلة بالعربية عن كل ضابط من ضوابط CIS يطرحها القارئ على جهته (الفصل 4، الحوكمة والسياسات والأطر والامتثال)
-- تطبيق ضوابط CIS في الجهات الحكومية الكويتية كما عرضه البحث المنشور (الفصل 4، الحوكمة والسياسات والأطر والامتثال)
-
-في [صفحة عن الأداة](https://siteq8.github.io/CIS-Kuwait-Assessment/about/) موضع كل إضافة من فصول الكتاب.
+&rlm;CIS Kuwait Assessment من عمل [علي العنزي](https://3li.info)، وهو مهندس وقيادي في أمن المعلومات في الكويت، و[هذه بقية أدواتي](https://github.3li.info/ar/).
 
 <br clear="both">
 
